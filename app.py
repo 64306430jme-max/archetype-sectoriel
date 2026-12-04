@@ -157,6 +157,7 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "autofin_subv_type_ke": 180.0,
             "fp_moyen_ke": 320.0,
             "dette_moyenne_ke": 120.0,
+            "intensite_immo": False,
             "exposition_ia_admin_pct": 22.0,
             "exposition_ia_coeur_pct": 18.0,
             "taux_adoption_ia_filiere_pct": 14.0,
@@ -195,6 +196,7 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "autofin_subv_type_ke": 220.0,
             "fp_moyen_ke": 450.0,
             "dette_moyenne_ke": 160.0,
+            "intensite_immo": False,
             "exposition_ia_admin_pct": 35.0,
             "exposition_ia_coeur_pct": 45.0,
             "taux_adoption_ia_filiere_pct": 32.0,
@@ -233,6 +235,7 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "autofin_subv_type_ke": 250.0,
             "fp_moyen_ke": 300.0,
             "dette_moyenne_ke": 130.0,
+            "intensite_immo": True,
             "exposition_ia_admin_pct": 28.0,
             "exposition_ia_coeur_pct": 22.0,
             "taux_adoption_ia_filiere_pct": 24.0,
@@ -271,6 +274,7 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "autofin_subv_type_ke": 240.0,
             "fp_moyen_ke": 350.0,
             "dette_moyenne_ke": 150.0,
+            "intensite_immo": True,
             "exposition_ia_admin_pct": 25.0,
             "exposition_ia_coeur_pct": 12.0,
             "taux_adoption_ia_filiere_pct": 12.0,
@@ -308,6 +312,7 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "autofin_subv_type_ke": 350.0,
             "fp_moyen_ke": 950.0,
             "dette_moyenne_ke": 850.0,
+            "intensite_immo": True,
             "exposition_ia_admin_pct": 30.0,
             "exposition_ia_coeur_pct": 15.0,
             "taux_adoption_ia_filiere_pct": 18.0,
@@ -347,6 +352,7 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "autofin_subv_type_ke": 300.0,
             "fp_moyen_ke": 950.0,
             "dette_moyenne_ke": 450.0,
+            "intensite_immo": False,
             "exposition_ia_admin_pct": 32.0,
             "exposition_ia_coeur_pct": 26.0,
             "taux_adoption_ia_filiere_pct": 21.0,
@@ -384,6 +390,7 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "autofin_subv_type_ke": 180.0,
             "fp_moyen_ke": 520.0,
             "dette_moyenne_ke": 140.0,
+            "intensite_immo": False,
             "exposition_ia_admin_pct": 45.0,
             "exposition_ia_coeur_pct": 55.0,
             "taux_adoption_ia_filiere_pct": 48.0,
@@ -423,6 +430,7 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "autofin_subv_type_ke": 400.0,
             "fp_moyen_ke": 1100.0,
             "dette_moyenne_ke": 900.0,
+            "intensite_immo": True,
             "exposition_ia_admin_pct": 28.0,
             "exposition_ia_coeur_pct": 16.0,
             "taux_adoption_ia_filiere_pct": 16.0,
@@ -460,6 +468,7 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "autofin_subv_type_ke": 350.0,
             "fp_moyen_ke": 850.0,
             "dette_moyenne_ke": 650.0,
+            "intensite_immo": True,
             "exposition_ia_admin_pct": 34.0,
             "exposition_ia_coeur_pct": 24.0,
             "taux_adoption_ia_filiere_pct": 22.0,
@@ -573,9 +582,9 @@ TABLE_FORMULES_CALCUL = [
     },
     {
         "Bloc": "3 bis. Financement (Mode Filière)",
-        "Indicateur": "Besoin a priori (Bilanciel) & Pondération Benchmark",
-        "Formule exacte": "Cap. bancaire = max(0, FP moy. × Gearing - Dette moy.) ; Besoin a priori = max(50, Projet type - Autofin./Subv. - Cap. bancaire) ; Besoin retenu = Besoin a priori × (1 + Pondération benchmark %)",
-        "Règle / Seuil": "Equity Gap (M€) = (Nb structures × Besoin retenu k€) / 1 000 ; Enveloppe CDC = Equity Gap × Part pari-passu CDC.",
+        "Indicateur": "Besoin a priori (Bilanciel), Pondération & Véhicules",
+        "Formule exacte": "Cap. bancaire = max(0, FP moy. × Gearing - Dette moy.) ; Besoin a priori = max(50, Projet type - Autofin./Subv. - Cap. bancaire) ; Besoin retenu = Besoin a priori × (1 + Pondération %)",
+        "Règle / Seuil": "Véhicules recommandés automatiquement selon statut dominant (ESS/Privé), intensité immobilière (Foncière) et niveau de gearing/EBITDA.",
     },
     {
         "Bloc": "4. Prospective IA (3-5 ans)",
@@ -626,19 +635,19 @@ LEXIQUE_SECTORIEL: List[Tuple[str, str, str]] = [
         "À retenir : les deux modes partagent les mêmes bases statistiques françaises mais adaptent intégralement leurs indicateurs et leurs livrables.",
     ),
     (
+        "Recommandation automatique des véhicules financiers (Mode 2)",
+        "Croise le statut juridique dominant du secteur (ESS/associatif/SCIC vs sociétés commerciales), l'intensité immobilière (dissociation Murs/Exploitation en Foncière) et la capacité d'endettement (gearing / EBITDA) pour préconiser les instruments adaptés.",
+        "À retenir : la recommandation automatique est explicite et peut être affinée et commentée librement par l'analyste.",
+    ),
+    (
         "Objectivation de la maturité IA par taux d'adoption (Mode 2)",
-        "En Mode Filière, plutôt que de reposer sur une appréciation subjective, la maturité IA est dérivée du taux d'adoption réel observé dans le secteur (enquêtes INSEE TIC, France Num, Bpifrance Le Lab) et complétée par le cadre de souveraineté / AI Act.",
+        "En Mode Filière, la maturité IA est dérivée du taux d'adoption réel observé dans le secteur (enquêtes INSEE TIC, France Num, Bpifrance Le Lab) et complétée par le cadre de souveraineté / AI Act.",
         "À retenir : les sources d'exposition (OIT / DARES / France Stratégie) et d'adoption (INSEE TIC / France Num) figurent dans tous les comptes rendus.",
     ),
     (
         "Besoin moyen non servi a priori (Approche bilancielle) & Pondération Benchmark",
         "En Mode 2, l'outil estime d'abord un besoin non servi a priori à partir du bilan moyen sectoriel (Projet type - Autofinancement/Subventions - Capacité bancaire résiduelle liée au gearing), puis vous appliquez un coefficient de pondération (-50 % à +50 %) issu de votre benchmark terrain.",
         "À retenir : cette double étape rend le chiffrage de l'Equity Gap traçable et défendable devant le comité d'engagement.",
-    ),
-    (
-        "Renouvellement de l'appareil de production vs Conquête de nouveaux marchés",
-        "En Mode 1, un investissement peut viser à moderniser un outil vieillissant (taux d'usure = amortissements cumulés / immobilisations brutes > 70 %) ou à conquérir de nouveaux marchés. Financer une conquête commerciale sur un outil obsolète sans budget de renouvellement déclenche une alerte de fuite en avant.",
-        "À retenir : pour un projet de modernisation, l'outil neutralise l'exigence de forte croissance du CA et juge la sécurisation de la marge (EBITDA).",
     ),
 ]
 
@@ -770,7 +779,7 @@ def render_archetype_banner(
 
 
 # =============================================================================
-# UTILITAIRES, OPEN DATA ANTI-429 & SUPABASE
+# UTILITAIRES, RECOMMANDATION VÉHICULES, OPEN DATA & SUPABASE
 # =============================================================================
 def s_float(val: Any, default: float = 0.0) -> float:
     try:
@@ -819,7 +828,6 @@ def palier_pts(cle: str, idx: int) -> float:
 
 
 def maturite_ia_depuis_adoption(taux_pct: float) -> Tuple[int, str, float]:
-    """Convertit un taux d'adoption IA sectoriel (%) en niveau objectif (0..4, libellé, points)."""
     if taux_pct < 10.0:
         return 0, "Niveau 1 — Adoption embryonnaire (< 10 %)", 20.0
     if taux_pct < 20.0:
@@ -829,6 +837,43 @@ def maturite_ia_depuis_adoption(taux_pct: float) -> Tuple[int, str, float]:
     if taux_pct < 55.0:
         return 3, "Niveau 4 — Adoption avancée (35 à 54 %)", 80.0
     return 4, "Niveau 5 — Adoption généralisée (>= 55 %)", 95.0
+
+
+def recommander_vehicules_filiere(
+    famille: str,
+    s_meta: Dict[str, Any],
+    gearing_soutenable_x: float,
+) -> Tuple[List[str], str]:
+    """Détermine automatiquement les véhicules financiers recommandés pour une filière et explique la règle."""
+    recos: List[str] = []
+    raisons: List[str] = []
+    est_ess = "ESS" in famille
+    immo = bool(s_meta.get("intensite_immo", False))
+    ebitda = float(s_meta.get("ebitda_median_pct", 8.0))
+
+    if immo:
+        recos.append(VEHICULES_FILIERE[2])
+        raisons.append("Forte intensité immobilière : dissociation Murs (Foncière) / Exploitation pour éviter d'alourdir le bilan des opérateurs.")
+
+    if est_ess:
+        recos.append(VEHICULES_FILIERE[1])
+        raisons.append("Prédominance de statuts associatifs et coopératifs (SCIC/SCOP) : les titres associatifs et participatifs renforcent le haut de bilan sans diluer la gouvernance.")
+        if not immo or ebitda >= 7.0:
+            recos.append(VEHICULES_FILIERE[0])
+            raisons.append("Fonds propres en pari-passu adaptés aux filiales commerciales (SAS ESUS) et réseaux en changement d'échelle.")
+    else:
+        recos.append(VEHICULES_FILIERE[0])
+        raisons.append("Statuts capitalistiques (SAS/SA/SPV) permettant une entrée au capital en pari-passu avec perspective de liquidité.")
+        if ebitda >= 9.0 and gearing_soutenable_x >= 0.8:
+            recos.append(VEHICULES_FILIERE[3])
+            raisons.append(f"Rentabilité brute médiane solide ({ebitda:.1f} %) et gearing soutenable ({gearing_soutenable_x:.2f}x) autorisant un complément en prêts subordonnés / CCA.")
+        else:
+            recos.append(VEHICULES_FILIERE[1])
+            raisons.append("Quasi-fonds propres (OC / titres participatifs) recommandés pour sécuriser le haut de bilan sans surendetter la structure.")
+
+    # Dédoublonnage en gardant l'ordre
+    recos_uniques = list(dict.fromkeys(recos))
+    return recos_uniques, " ".join(raisons)
 
 
 def normaliser_poids(raw_p: Dict[str, Any], defaut_p: Dict[str, float]) -> Dict[str, float]:
@@ -923,7 +968,7 @@ def requete_api_entreprises_cachee(
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "Mozilla/5.0 ArchetypeSectoriel-Analytics/2.5", "Accept": "application/json"},
+                headers={"User-Agent": "Mozilla/5.0 ArchetypeSectoriel-Analytics/2.6", "Accept": "application/json"},
             )
             with urllib.request.urlopen(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
@@ -1067,12 +1112,15 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d["filiere_ponderation_bench_pct"] = s_float(d.get("filiere_ponderation_bench_pct"), 0.0)
     d.setdefault("motif_ponderation_bench", "")
 
+    veh_auto, _ = recommander_vehicules_filiere(d["famille_cible"], s_meta, d["gearing_soutenable_filiere_x"])
     if not isinstance(d.get("vehicules_recommandes"), list) or not d["vehicules_recommandes"]:
-        d["vehicules_recommandes"] = [VEHICULES_FILIERE[0], VEHICULES_FILIERE[1]]
+        d["vehicules_recommandes"] = veh_auto
+    d.setdefault("commentaire_vehicules", "")
+
     etp_fil_def = max(200, int(round(s_meta.get("etp_national_filiere", 100000) * POIDS_REGIONS_INSEE.get(d["region"], 0.05))))
     d["etp_totaux_filiere"] = max(10, s_int(d.get("etp_totaux_filiere"), etp_fil_def))
 
-    # IA (Exposition & Taux d'adoption filière objectivé)
+    # IA
     d["etp_totaux"] = s_float(d.get("etp_totaux"), 32.0)
     d["masse_salariale_ke_an"] = s_float(d.get("masse_salariale_ke_an"), 1150.0)
     d["part_etp_admin_support_pct"] = s_float(d.get("part_etp_admin_support_pct"), float(s_meta["exposition_ia_admin_pct"]))
@@ -1293,7 +1341,9 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         nb_str = max(1, s_int(d["nb_structures_financables_filiere"], 30))
         gear_fil = s_float(d["gearing_soutenable_filiere_x"], float(s_meta["gearing_median_x"]))
 
-        # Maturité IA objectivée par le taux d'adoption observé dans la filière
+        veh_auto, motif_veh_auto = recommander_vehicules_filiere(d["famille_cible"], s_meta, gear_fil)
+        c_veh = str(d.get("commentaire_vehicules") or "").strip()
+
         taux_adp_ia = s_float(d["taux_adoption_ia_filiere_pct"], float(s_meta["taux_adoption_ia_filiere_pct"]))
         _, lbl_mat_ia_fil, pts_mat_ia_fil = maturite_ia_depuis_adoption(taux_adp_ia)
         axe_ia = round(min(95.0, max(20.0, 0.80 * pts_mat_ia_fil + 10.0 + bonus_souv)), 1)
@@ -1403,11 +1453,12 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
 
         explication_note = f"Doctrine filière ({poids_resume}) -> score brut {score_brut:.1f}/100 - retenues {total_ret:.1f} pt = {score_final:.1f}/100."
         veh_txt = " ; ".join(d["vehicules_recommandes"])
+        note_veh_txt = f" — Précision analyste : {c_veh}" if c_veh else ""
         synthese_retenir = (
             f"• THÈSE DE FILIÈRE : « {d['nom_etude']} » ({d['secteur']} • {d['region']}) représente un marché adressable (SAM) de {d['sam_adressable_me']:.0f} M€ en croissance de +{croiss_m:.1f} %/an (sources : {s_meta['source_stat']}).\n"
             f"• EQUITY GAP AGRÉGÉ (BILANCIEL + BENCHMARK) : Besoin non servi a priori calculé à {besoin_apriori_ke:.0f} k€/structure (pondération benchmark : {pond_bench_pct:+.0f} % -> {gap_unit_ke:.0f} k€ retenus). Sur {nb_str} structures finançables, l'Equity Gap atteint {equity_gap_filiere_me:.1f} M€ (enveloppe CDC : {enveloppe_cdc_me:.1f} M€ + {enveloppe_coinv_me:.1f} M€ co-investisseurs).\n"
             f"• PROSPECTIVE EMPLOIS & MATURITÉ IA : Taux d'adoption observé de {taux_adp_ia:.0f} % ({lbl_mat_ia_fil} — sources : {src_ia_adp}). Sur {etp_fil} ETP, {int(etp_exposes_ia)} ETP ({pct_etp_exposes:.0f} %) exposés (sources : {src_ia_exp}), budget de {investissement_total_ia_me:.1f} M€.\n"
-            f"• DOCTRINE RECOMMANDÉE : « {statut} » ({score_final:.1f}/100) — Véhicules prioritaires : {veh_txt}."
+            f"• DOCTRINE & VÉHICULES : « {statut} » ({score_final:.1f}/100) — Véhicules retenus : {veh_txt}{note_veh_txt}."
         )
 
         motif_b = str(d.get("motif_ponderation_bench") or "").strip()
@@ -1416,11 +1467,12 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             f"- Périmètre filière : {d['secteur']} sur {d['zone_chalandise']} ({d['region']}). Sources marché/bilans : {s_meta['source_stat']}.\n"
             f"- Dynamique & Modèles : TAM {d['tam_zone_me']:.0f} M€, SAM {d['sam_adressable_me']:.0f} M€, maturité Palier N{d['palier_maturite_filiere_idx']+1}. Note marché : {c_mar}\n"
             f"- Besoins de financement non servis : approche bilancielle a priori = {besoin_apriori_ke:.0f} k€ (cap. bancaire {cap_banque_res_ke:.0f} k€), pondération benchmark {pond_bench_pct:+.0f}%{ligne_b} -> {gap_unit_ke:.0f} k€ × {nb_str} structures = {equity_gap_filiere_me:.1f} M€ (part CDC : {enveloppe_cdc_me:.1f} M€). Note financement : {c_fin}\n"
+            f"- Véhicules financiers : {veh_txt} (Logique auto : {motif_veh_auto}){note_veh_txt}.\n"
             f"- Impact & Maturité IA ({d['scenario_ia']}) : taux d'adoption {taux_adp_ia:.0f} % ({src_ia_adp}) ; {int(etp_exposes_ia)} ETP exposés ({src_ia_exp}), besoin global de {investissement_total_ia_me:.1f} M€. Note IA : {c_ia}"
         )
         recos_defaut = (
             f"- [Ciblage des modèles] Concentrer l'investissement sur les modèles hybrides réplicables et les montages dissociés (murs/exploitation).\n"
-            f"- [Déploiement d'enveloppe] Calibrer une enveloppe de {enveloppe_cdc_me:.1f} M€ en pari-passu via : {veh_txt}.\n"
+            f"- [Déploiement d'enveloppe & Véhicules] Calibrer une enveloppe de {enveloppe_cdc_me:.1f} M€ en pari-passu via : {veh_txt}{note_veh_txt}.\n"
             f"- [Accompagnement IA] Conditionner les interventions à un volet formation/équipement IA souverain (enveloppe filière estimée à {investissement_total_ia_me:.1f} M€)."
         )
         vig_str = " ; ".join(vigilances) if vigilances else "Aucun point critique."
@@ -1430,7 +1482,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             f"Orientation doctrine : « {statut} » — Score filière : {score_final:.1f}/100.\n"
             f"Règle d'évaluation : {explication_note}\n"
             f"Sources : Marché/Bilans ({s_meta['source_stat']}) | Exposition IA ({src_ia_exp}) | Adoption IA ({src_ia_adp}).\n\n"
-            f"1. Panorama filière, equity gap & prospective IA :\n{diag_defaut}\n\n"
+            f"1. Panorama filière, equity gap, véhicules & prospective IA :\n{diag_defaut}\n\n"
             f"2. Points de vigilance macro : {vig_str}\n\n"
             f"3. Recommandations de doctrine & véhicules d'intervention :\n{recos_defaut}\n\n"
             f"{MENTION_IDENTITE}"
@@ -1444,6 +1496,8 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             "poids_resume": poids_resume,
             "score_median_pairs": score_median_pairs,
             "ecart_pairs": ecart_pairs,
+            "vehicules_auto": veh_auto,
+            "motif_vehicules_auto": motif_veh_auto,
             "lbl_mat_ia_fil": lbl_mat_ia_fil,
             "cap_banque_res_ke": cap_banque_res_ke,
             "besoin_apriori_ke": besoin_apriori_ke,
@@ -1757,6 +1811,8 @@ def build_excel_sectoriel(d: Dict[str, Any], b: Dict[str, Any]) -> bytes:
             "Besoin retenu / structure (k€)": b["gap_unit_retenu_ke"],
             "Equity Gap agrégé (M€)": b["equity_gap_filiere_me"],
             "Enveloppe CDC estimée (M€)": b["enveloppe_cdc_me"],
+            "Véhicules financiers": " ; ".join(d["vehicules_recommandes"]),
+            "Commentaire véhicules": d.get("commentaire_vehicules", ""),
             "Gearing soutenable (x)": b["gearing_soutenable_filiere_x"],
             "Taux adoption IA filière (%)": d["taux_adoption_ia_filiere_pct"],
             "ETP filière exposés IA": b["etp_exposes_ia"],
@@ -2076,7 +2132,9 @@ else:
             d["filiere_autofin_subv_ke"] = float(sm0["autofin_subv_type_ke"])
             d["filiere_fp_moyen_ke"] = float(sm0["fp_moyen_ke"])
             d["filiere_dette_moyenne_ke"] = float(sm0["dette_moyenne_ke"])
+            d["gearing_soutenable_filiere_x"] = float(sm0["gearing_median_x"])
             d["taux_adoption_ia_filiere_pct"] = float(sm0["taux_adoption_ia_filiere_pct"])
+            d["vehicules_recommandes"], _ = recommander_vehicules_filiere(new_f, sm0, float(sm0["gearing_median_x"]))
             d["poids_personnalises"] = False
             st.rerun()
 
@@ -2092,7 +2150,9 @@ else:
             d["filiere_autofin_subv_ke"] = float(sm_n["autofin_subv_type_ke"])
             d["filiere_fp_moyen_ke"] = float(sm_n["fp_moyen_ke"])
             d["filiere_dette_moyenne_ke"] = float(sm_n["dette_moyenne_ke"])
+            d["gearing_soutenable_filiere_x"] = float(sm_n["gearing_median_x"])
             d["taux_adoption_ia_filiere_pct"] = float(sm_n["taux_adoption_ia_filiere_pct"])
+            d["vehicules_recommandes"], _ = recommander_vehicules_filiere(d["famille_cible"], sm_n, float(sm_n["gearing_median_x"]))
             d["poids_personnalises"] = False
             st.rerun()
 
@@ -2188,7 +2248,7 @@ else:
         d["commentaire_marche"] = st.text_area("Observations Marché :", value=str(d["commentaire_marche"]), height=70, key=f"s1_cm_{d['id']}")
 
     # -------------------------------------------------------------------------
-    # ONGLET 2 : CONDITIONNEL (EQUITY GAP FILIÈRE A PRIORI + BENCHMARK VS CIBLE)
+    # ONGLET 2 : CONDITIONNEL (EQUITY GAP + VÉHICULES AUTO EN MODE 2 VS CIBLE)
     # -------------------------------------------------------------------------
     with t2:
         s_meta_2 = SECTEURS_REFERENTIEL[d["famille_cible"]][d["secteur"]]
@@ -2230,18 +2290,37 @@ else:
                 key=f"s2_mpb_{d['id']}",
             )
 
-            d["vehicules_recommandes"] = st.multiselect(
-                "Véhicules financiers recommandés pour cette filière :",
-                options=VEHICULES_FILIERE,
-                default=[v for v in d["vehicules_recommandes"] if v in VEHICULES_FILIERE],
-                key=f"s2_veh_{d['id']}",
-            )
             b_f2 = evaluer_etude_sectorielle(d)
             kf1, kf2, kf3, kf4 = st.columns(4)
             kf1.metric("Besoin a priori (Bilanciel)", f"{b_f2['besoin_apriori_ke']:.0f} k€", f"Cap. bancaire : {b_f2['cap_banque_res_ke']:.0f} k€", delta_color="off")
             kf2.metric("Besoin retenu (après bench.)", f"{b_f2['gap_unit_retenu_ke']:.0f} k€", f"Pondération : {d['filiere_ponderation_bench_pct']:+.0f} %", delta_color="off")
             kf3.metric("Equity Gap agrégé filière", f"{b_f2['equity_gap_filiere_me']:.1f} M€", f"{d['nb_structures_financables_filiere']} structures", delta_color="off")
             kf4.metric("Enveloppe potentielle CDC", f"{b_f2['enveloppe_cdc_me']:.1f} M€", f"+ {b_f2['enveloppe_coinv_me']:.1f} M€ co-inv.", delta_color="off")
+
+            st.markdown("---")
+            st.subheader("3. Recommandation automatique des véhicules financiers")
+            v_col1, v_col2 = st.columns([3.2, 1.0])
+            v_col1.info(
+                f"**Préconisation automatique ({d['secteur']}) :** {' + '.join(b_f2['vehicules_auto'])}  \n"
+                f"**Pourquoi :** {b_f2['motif_vehicules_auto']}"
+            )
+            if v_col2.button("Appliquer la recommandation auto", key=f"s2_btn_va_{d['id']}"):
+                d["vehicules_recommandes"] = list(b_f2["vehicules_auto"])
+                st.rerun()
+
+            d["vehicules_recommandes"] = st.multiselect(
+                "Véhicules financiers retenus pour cette filière (modifiables) :",
+                options=VEHICULES_FILIERE,
+                default=[v for v in d["vehicules_recommandes"] if v in VEHICULES_FILIERE],
+                key=f"s2_veh_{d['id']}",
+            )
+            d["commentaire_vehicules"] = st.text_area(
+                "Commentaire / Nuance sur les véhicules financiers retenus (optionnel) :",
+                value=str(d.get("commentaire_vehicules", "")),
+                placeholder="Ex. Privilégier les titres associatifs sur les structures loi 1901 et les actions en pari-passu sur les SAS ESUS…",
+                height=68,
+                key=f"s2_cveh_{d['id']}",
+            )
         else:
             st.subheader("2. Nature de l'investissement, État de l'outil productif & Modèle de la cible")
             ni1, ni2, ni3 = st.columns([1.3, 1.0, 1.0])
@@ -2277,7 +2356,7 @@ else:
                 d["ticket_cdc_envisage_ke"] = st.number_input("Ticket CDC envisagé (k€)", min_value=0.0, value=float(d["ticket_cdc_envisage_ke"]), step=50.0, key=f"s2_cdc_{d['id']}")
                 d["co_investisseur_pari_passu_ke"] = st.number_input("Co-investisseurs pari-passu (k€)", min_value=0.0, value=float(d["co_investisseur_pari_passu_ke"]), step=50.0, key=f"s2_coi_{d['id']}")
 
-        d["commentaire_financement"] = st.text_area("Commentaire Financement & Modèles :", value=str(d["commentaire_financement"]), height=70, key=f"s2_cf_{d['id']}")
+        d["commentaire_financement"] = st.text_area("Commentaire général Financement & Modèles :", value=str(d["commentaire_financement"]), height=70, key=f"s2_cf_{d['id']}")
 
     # -------------------------------------------------------------------------
     # ONGLET 3 : PROSPECTIVE IA (SOURCES EXPLICITES + TAUX D'ADOPTION EN MODE 2)
