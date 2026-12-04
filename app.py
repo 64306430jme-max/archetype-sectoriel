@@ -486,6 +486,68 @@ TABLE_SEUILS_FILIERE = [
     {"Tranche (/100)": "85 / 100 et plus", "Doctrine Filière": "Filière stratégique à fort effet de levier", "Lecture": "Forte réplicabilité territoriale et effet d'entraînement élevé en pari-passu."},
 ]
 
+TABLE_FORMULES_CALCUL = [
+    {
+        "Bloc": "1. Marché (TAM / SAM)",
+        "Indicateur": "TAM zone & SAM adressable",
+        "Formule exacte": "TAM = Marché national × Poids PIB/démog. région × k_échelle (0,25 / 0,45 / 1,00) ; SAM = TAM × k_créneau (8 % / 20 % / 38 % / 65 %)",
+        "Règle / Seuil": "PdM cible = CA visé / SAM. Malus réalisme : -8 pt si PdM > 25 %, -18 pt si PdM > 35 % (neutralisé en cas de projet de renouvellement d'outil).",
+    },
+    {
+        "Bloc": "2. Modèle & Outil productif",
+        "Indicateur": "Usure outil & Cohérence investissement",
+        "Formule exacte": "Taux d'usure = Amortissements cumulés / Immobilisations brutes ; Score Modèle = 65 % Rentabilité/Prix + 35 % État outil - Malus usure",
+        "Règle / Seuil": "Red Flag 'Fuite en avant' si conquête commerciale visée avec usure >= 70 % (ou outil N1/N2) et part CAPEX renouvellement < 30 %.",
+    },
+    {
+        "Bloc": "3. Financement (Mode Cible)",
+        "Indicateur": "Gap non servi & Gearing post-opération",
+        "Formule exacte": "Gap non servi = max(0, CAPEX + BFR/Immat. - Autofin./Subv. - Dette bancaire) ; Gearing = (Dette T0 + Nouvelle dette) / (FP T0 + Ticket CDC + Co-inv.)",
+        "Règle / Seuil": "Plafonds prudentiels de Gearing par gabarit : 0,8x (amorçage), 1,3x (développement), 1,8x (opérateur structurant).",
+    },
+    {
+        "Bloc": "3 bis. Financement (Mode Filière)",
+        "Indicateur": "Equity Gap agrégé & Enveloppe CDC",
+        "Formule exacte": "Equity Gap (M€) = (Nb structures finançables × Besoin moyen non servi en k€) / 1 000 ; Enveloppe CDC = Equity Gap × Part pari-passu CDC",
+        "Règle / Seuil": "Permet de dimensionner la thèse d'investissement territoriale et l'effet de levier co-investisseurs (BDC 3).",
+    },
+    {
+        "Bloc": "4. Prospective IA (3-5 ans)",
+        "Indicateur": "ETP exposés, Budgets & Capacité dégagée",
+        "Formule exacte": "ETP exposés = ETP × min(0,95, (p_admin + 0,75 × p_coeur) × m_scénario) ; Budget IA = ETP exposés × (coût formation + coût équipement)",
+        "Règle / Seuil": "Multiplicateurs scénarios : 0,65 (Prudent), 1,00 (Central), 1,35 (Accéléré). Capacité dégagée = (p_admin × g_admin + p_coeur × g_coeur) × m_scénario.",
+    },
+    {
+        "Bloc": "5. Scoring & Verrou",
+        "Indicateur": "Note globale pondérée (/100)",
+        "Formule exacte": "Score final = Somme(w_i × Axe_i) - (10 × nb Red Flags) - min(10, 2 × nb Vigilances) - (4 si sources non vérifiées)",
+        "Règle / Seuil": "Seuil Positif >= 65/100. Verrou de sécurité : note plafonnée à 59/100 dès qu'un Red Flag bloquant est détecté.",
+    },
+]
+
+TABLE_SOURCES_STATISTIQUES = [
+    {
+        "Bloc de données": "Recensement d'acteurs (Étape B)",
+        "Sources publiques de référence": "API Recherche d'Entreprises (État / DINUM) : Base Sirene INSEE, Registre ESS, Liste Qualiopi & SIAE",
+        "Statut méthodologique & Clause de transparence": "Donnée officielle en temps réel. En cas de limitation temporaire d'API (HTTP 429), le panel de repli est marqué [Profil type INSEE] et doit être complété par un export terrain/Sirene en mission réelle.",
+    },
+    {
+        "Bloc de données": "Clés de répartition régionale",
+        "Sources publiques de référence": "INSEE — Comptes régionaux (PIB régional & démographie, 18 régions Métropole et DROM)",
+        "Statut méthodologique & Clause de transparence": "Clé macro-économique officielle pour territorialiser les tailles de marché nationales.",
+    },
+    {
+        "Bloc de données": "Ratios sectoriels & Tailles nationales",
+        "Sources publiques de référence": "Banque de France (FIBEN), INSEE (Ésane), DARES (IAE/Formation), DREES (Médico-social), France Compétences, CNAF, ESS France, France Tiers-Lieux, Atout France",
+        "Statut méthodologique & Clause de transparence": "Ordres de grandeur médians de cadrage. Lors d'une instruction BDC réelle, l'analyste peut actualiser chaque paramètre avec le millésime le plus récent et ses entretiens terrain.",
+    },
+    {
+        "Bloc de données": "Exposition métiers & Coûts IA",
+        "Sources publiques de référence": "DARES / France Stratégie / OIT (études d'exposition des métiers à l'IA générative), barèmes OPCO",
+        "Statut méthodologique & Clause de transparence": "Hypothèses paramétriques de simulation sur 3 scénarios (Prudent, Central, Accéléré), intégralement modifiables et documentées dans l'Excel ouvert.",
+    },
+]
+
 LEXIQUE_SECTORIEL: List[Tuple[str, str, str]] = [
     (
         "Mode 1 (Entité Cible) vs Mode 2 (Étude Stratégique de Filière)",
@@ -777,7 +839,7 @@ def requete_api_entreprises_cachee(
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "Mozilla/5.0 ArchetypeSectoriel-Analytics/2.2", "Accept": "application/json"},
+                headers={"User-Agent": "Mozilla/5.0 ArchetypeSectoriel-Analytics/2.3", "Accept": "application/json"},
             )
             with urllib.request.urlopen(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
@@ -870,7 +932,6 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d["poids_custom"] = normaliser_poids(d.get("poids_custom", {}), s_meta["poids"])
     d.setdefault("motif_poids_custom", "")
 
-    # Commun Marché
     tam_def, sam_def = calculer_tam_sam_auto(s_meta, d["region"], d["echelle_zone"], d["creneau_sam"])
     d["tam_zone_me"] = s_float(d.get("tam_zone_me"), tam_def)
     d["sam_adressable_me"] = s_float(d.get("sam_adressable_me"), sam_def)
@@ -881,7 +942,6 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d["total_open_data_zone"] = s_int(d.get("total_open_data_zone"), 0)
     d.setdefault("commentaire_marche", "")
 
-    # Champs spécifiques Mode 1 (Entité Cible)
     d["ca_actuel_ke"] = s_float(d.get("ca_actuel_ke"), 1250.0)
     d["ca_cible_horizon_ke"] = s_float(d.get("ca_cible_horizon_ke"), 2100.0)
     tar_med = float(s_meta["tarif_median_fr"])
@@ -909,7 +969,6 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d["co_investisseur_pari_passu_ke"] = s_float(d.get("co_investisseur_pari_passu_ke"), 250.0)
     d.setdefault("commentaire_financement", "")
 
-    # Champs spécifiques Mode 2 (Étude Stratégique de Filière — Macro)
     d["palier_maturite_filiere_idx"] = max(0, min(4, s_int(d.get("palier_maturite_filiere_idx"), 3)))
     d["nb_structures_financables_filiere"] = max(1, s_int(d.get("nb_structures_financables_filiere"), 35))
     d["besoin_moyen_non_servi_par_structure_ke"] = s_float(d.get("besoin_moyen_non_servi_par_structure_ke"), 450.0)
@@ -920,7 +979,6 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     etp_fil_def = max(200, int(round(s_meta.get("etp_national_filiere", 100000) * POIDS_REGIONS_INSEE.get(d["region"], 0.05))))
     d["etp_totaux_filiere"] = max(10, s_int(d.get("etp_totaux_filiere"), etp_fil_def))
 
-    # Champs IA (partagés, échelle adaptée au mode)
     d["etp_totaux"] = s_float(d.get("etp_totaux"), 32.0)
     d["masse_salariale_ke_an"] = s_float(d.get("masse_salariale_ke_an"), 1150.0)
     d["part_etp_admin_support_pct"] = s_float(d.get("part_etp_admin_support_pct"), float(s_meta["exposition_ia_admin_pct"]))
@@ -1132,9 +1190,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
     c_fin = str(d.get("commentaire_financement") or "").strip() or "RAS"
     c_ia = str(d.get("commentaire_ia") or "").strip() or "RAS"
 
-    # =========================================================================
     # BRANCHE 2 : MOTEUR ÉTUDE STRATÉGIQUE DE FILIÈRE (BDC 3 — MACRO)
-    # =========================================================================
     if mode_fil:
         croiss_m = s_float(d["croissance_marche_locale_pct"])
         pts_mat_fil = palier_pts("maturite_filiere", d["palier_maturite_filiere_idx"])
@@ -1146,7 +1202,6 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         enveloppe_coinv_me = round(equity_gap_filiere_me - enveloppe_cdc_me, 2)
         gear_fil = s_float(d["gearing_soutenable_filiere_x"], float(s_meta["gearing_median_x"]))
 
-        # Effectifs & budgets IA à l'échelle de la filière
         etp_fil = max(10, s_int(d["etp_totaux_filiere"], 5000))
         etp_exposes_ia = round(etp_fil * min(0.95, (part_adm + part_coeur * 0.75) * float(sc_ia["mult_adoption"])), 0)
         pct_etp_exposes = round((etp_exposes_ia / float(etp_fil)) * 100.0, 1)
@@ -1166,7 +1221,6 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
                 "Capacité opérationnelle dégagée (%)": f"+{gp_sc:.1f} %",
             })
 
-        # 5 axes macro-sectoriels
         axe_marche = round(min(95.0, max(25.0, 58.0 + croiss_m * 4.2 + (8.0 if d["sam_adressable_me"] >= 20.0 else 0.0))), 1)
         axe_modele = round(min(95.0, max(20.0, pts_mat_fil)), 1)
         axe_pipeline = round(min(95.0, max(25.0, 0.55 * float(s_meta["recurrence_mediane_pct"]) + 38.0)), 1)
@@ -1256,13 +1310,15 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             f"- [Déploiement d'enveloppe] Calibrer une enveloppe de {enveloppe_cdc_me:.1f} M€ en pari-passu via : {veh_txt}.\n"
             f"- [Accompagnement IA] Conditionner les interventions à un volet formation/équipement IA souverain (enveloppe filière estimée à {investissement_total_ia_me:.1f} M€)."
         )
+        vig_str = " ; ".join(vigilances) if vigilances else "Aucun point critique."
         avis_defaut = (
             f"{NOM_SOLUTION} — NOTE DE DOCTRINE D'INVESTISSEMENT SECTORIELLE (FILIÈRE)\n"
             f"Filière : {d['nom_etude']} ({d['region']})\n"
             f"Orientation doctrine : « {statut} » — Score filière : {score_final:.1f}/100.\n"
-            f"Règle d'évaluation : {explication_note}\n\n"
+            f"Règle d'évaluation : {explication_note}\n"
+            f"Sources statistiques de cadrage : {s_meta['source_stat']}.\n\n"
             f"1. Panorama filière, equity gap & prospective IA :\n{diag_defaut}\n\n"
-            f"2. Points de vigilance macro : {' ; '.join(vigilances) if vigilances else 'Aucun point critique.'}\n\n"
+            f"2. Points de vigilance macro : {vig_str}\n\n"
             f"3. Recommandations de doctrine & véhicules d'intervention :\n{recos_defaut}\n\n"
             f"{MENTION_IDENTITE}"
         )
@@ -1303,9 +1359,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             "avis_retenu": str(d.get("avis_editable") or "").strip() or avis_defaut,
         }
 
-    # =========================================================================
     # BRANCHE 1 : MOTEUR INSTRUCTION D'UNE ENTITÉ CIBLE (BDC 1-2 / CONSEIL)
-    # =========================================================================
     nat_inv = str(d.get("nature_investissement", NATURES_INVESTISSEMENT[0]))
     est_renouvellement = "Renouvellement" in nat_inv
     est_conquete = "Développement / Conquête" in nat_inv
@@ -1482,13 +1536,17 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         f"- [Tour de table] Boucler le gap non servi ({gap_non_servi_ke:.0f} k€) en pari-passu pour maintenir un gearing <= {gearing_max:.2f}x.\n"
         f"- [IA] Déployer {budget_form_ia_ke:.0f} k€ de formation et {budget_equip_ia_ke:.0f} k€ d'outillage IA souverain."
     )
+    rf_str = " ; ".join(red_flags) if red_flags else "Aucun."
+    vig_str = " ; ".join(vigilances) if vigilances else "Aucune."
     avis_defaut = (
         f"{NOM_SOLUTION} — NOTE D'AVIS SUR ENTITÉ CIBLE (PRÉ-INVESTISSEMENT)\n"
         f"Cible : {d['nom_etude']} ({d['region']})\n"
-        f"Orientation : « {statut} » — Score : {score_final:.1f}/100 ({ecart_seuil:+.1f} pt vs seuil 65).\n\n"
+        f"Orientation : « {statut} » — Score : {score_final:.1f}/100 ({ecart_seuil:+.1f} pt vs seuil 65).\n"
+        f"Règle de calcul : {explication_note}\n"
+        f"Sources statistiques de cadrage : {s_meta['source_stat']}.\n\n"
         f"1. Diagnostic :\n{diag_defaut}\n\n"
-        f"2. Red Flags : {' ; '.join(red_flags) if red_flags else 'Aucun.'}\n"
-        f"3. Vigilances : {' ; '.join(vigilances) if vigilances else 'Aucune.'}\n\n"
+        f"2. Red Flags : {rf_str}\n"
+        f"3. Vigilances : {vig_str}\n\n"
         f"4. Recommandations :\n{recos_defaut}\n\n"
         f"{MENTION_IDENTITE}"
     )
@@ -1539,6 +1597,31 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def build_df_formules_et_sources(d: Dict[str, Any], b: Dict[str, Any]) -> pd.DataFrame:
+    lignes: List[Dict[str, str]] = []
+    for f in TABLE_FORMULES_CALCUL:
+        lignes.append({
+            "Type": "Formule de calcul",
+            "Domaine / Bloc": f"{f['Bloc']} — {f['Indicateur']}",
+            "Formule exacte ou Source publique": f["Formule exacte"],
+            "Règle prudentielle / Statut méthodologique": f["Règle / Seuil"],
+        })
+    for s in TABLE_SOURCES_STATISTIQUES:
+        lignes.append({
+            "Type": "Source statistique",
+            "Domaine / Bloc": s["Bloc de données"],
+            "Formule exacte ou Source publique": s["Sources publiques de référence"],
+            "Règle prudentielle / Statut méthodologique": s["Statut méthodologique & Clause de transparence"],
+        })
+    lignes.append({
+        "Type": "Paramétrage dossier",
+        "Domaine / Bloc": f"Secteur actif : {d['secteur']}",
+        "Formule exacte ou Source publique": f"Sources secteur : {b['s_meta']['source_stat']} | Pondération : {b['poids_resume']}",
+        "Règle prudentielle / Statut méthodologique": d.get("motif_poids_custom") if d.get("poids_personnalises") else b["s_meta"]["justification_poids"],
+    })
+    return pd.DataFrame(lignes)
+
+
 def build_excel_sectoriel(d: Dict[str, Any], b: Dict[str, Any]) -> bytes:
     buf = io.BytesIO()
     if b["mode_filiere"]:
@@ -1573,6 +1656,8 @@ def build_excel_sectoriel(d: Dict[str, Any], b: Dict[str, Any]) -> bytes:
         }])
 
     df_open = pd.DataFrame(d["echantillon_acteurs"]) if d["echantillon_acteurs"] else pd.DataFrame([{"Info": "Aucun échantillon Open Data"}])
+    df_fs = build_df_formules_et_sources(d, b)
+
     with pd.ExcelWriter(buf, engine="openpyxl") as writer:
         df_synth.to_excel(writer, sheet_name="Synthese", index=False)
         pd.DataFrame(b["axes_5"]).to_excel(writer, sheet_name="5_Axes", index=False)
@@ -1580,6 +1665,7 @@ def build_excel_sectoriel(d: Dict[str, Any], b: Dict[str, Any]) -> bytes:
         pd.DataFrame(b["tableau_scenarios_ia"]).to_excel(writer, sheet_name="Prospective_IA", index=False)
         b["df_proj"].to_excel(writer, sheet_name="Trajectoire", index=False)
         df_open.to_excel(writer, sheet_name="OpenData_Acteurs", index=False)
+        df_fs.to_excel(writer, sheet_name="Formules_et_Sources", index=False)
     buf.seek(0)
     return buf.getvalue()
 
@@ -1600,9 +1686,26 @@ def build_tbi_sectoriel_html(d: Dict[str, Any], b: Dict[str, Any]) -> str:
         lignes_axes.append(f"<tr><td><strong>{a_nom}</strong><br><span class='muted'>{a_ind}</span></td><td><strong>{v_do:.1f}</strong></td><td>{v_md:.0f}</td></tr>")
     rows_axes = "".join(lignes_axes)
 
+    lignes_form = []
+    for f in TABLE_FORMULES_CALCUL:
+        f_b = html.escape(f["Bloc"])
+        f_e = html.escape(f["Formule exacte"])
+        f_r = html.escape(f["Règle / Seuil"])
+        lignes_form.append(f"<tr><td><strong>{f_b}</strong></td><td>{f_e}</td><td>{f_r}</td></tr>")
+    rows_form = "".join(lignes_form)
+
+    lignes_src = []
+    for s in TABLE_SOURCES_STATISTIQUES:
+        s_b = html.escape(s["Bloc de données"])
+        s_r = html.escape(s["Sources publiques de référence"])
+        s_c = html.escape(s["Statut méthodologique & Clause de transparence"])
+        lignes_src.append(f"<tr><td><strong>{s_b}</strong></td><td>{s_r}</td><td>{s_c}</td></tr>")
+    rows_src = "".join(lignes_src)
+
     synthese_html = html.escape(b["synthese_retenir"]).replace("\n", "<br>")
     avis_html = "<br><br>".join(html.escape(p).replace("\n", "<br>") for p in b["avis_retenu"].split("\n\n"))
     statut_hdr = html.escape(b["statut"])
+    src_sec_h = html.escape(b["s_meta"]["source_stat"])
     date_jour = date.today().isoformat()
 
     return f"""<!DOCTYPE html>
@@ -1614,8 +1717,8 @@ def build_tbi_sectoriel_html(d: Dict[str, Any], b: Dict[str, Any]) -> str:
   .box {{ border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; background: #f8fafc; margin-bottom: 10px; }}
   .muted {{ color: #64748b; font-size: 9.5px; }}
   h2 {{ margin: 0 0 6px 0; font-size: 12px; color: #1e3a8a; text-transform: uppercase; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }}
-  table {{ width: 100%; border-collapse: collapse; font-size: 10px; background: #fff; }}
-  th, td {{ border: 1px solid #cbd5e1; padding: 5px; text-align: left; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 9.5px; background: #fff; margin-bottom: 6px; }}
+  th, td {{ border: 1px solid #cbd5e1; padding: 5px; text-align: left; vertical-align: top; }}
   th {{ background: #e2e8f0; }}
 </style></head><body>
   <div class="hdr">
@@ -1633,6 +1736,12 @@ def build_tbi_sectoriel_html(d: Dict[str, Any], b: Dict[str, Any]) -> str:
   <div class="box" style="background:#eff6ff;border-color:#93c5fd;"><h2>Synthèse exécutive</h2><div>{synthese_html}</div></div>
   <div class="box" style="background:#fff;"><h2>Évaluation sur les 5 axes</h2><table><thead><tr><th>Axe</th><th>Score</th><th>Médiane</th></tr></thead><tbody>{rows_axes}</tbody></table></div>
   <div class="box" style="background:#fff;"><h2>Note complète</h2><div>{avis_html}</div></div>
+  <div class="box" style="background:#fff;">
+    <h2>Transparence méthodologique : Formules de calcul &amp; Sources statistiques</h2>
+    <p class="muted"><strong>Sources de cadrage du secteur actif :</strong> {src_sec_h}. Algorithmes déterministes auditables (zéro boîte noire).</p>
+    <table><thead><tr><th>Bloc</th><th>Formule exacte</th><th>Règle prudentielle / Seuil</th></tr></thead><tbody>{rows_form}</tbody></table>
+    <table><thead><tr><th>Données</th><th>Sources publiques</th><th>Statut &amp; Clause de transparence</th></tr></thead><tbody>{rows_src}</tbody></table>
+  </div>
   <div style="font-size:9.5px;color:#64748b;margin-top:10px;">{html.escape(MENTION_IDENTITE)} — {date_jour}</div>
 </body></html>"""
 
@@ -1675,7 +1784,7 @@ vue_active = st.sidebar.radio(
     options=[
         "Étude Active (Double Moteur)",
         "Vue Portefeuille (Cibles & Filières)",
-        "Référentiel Sectoriel & Lexique",
+        "Référentiel, Formules & Sources",
     ],
 )
 
@@ -1705,19 +1814,34 @@ st.sidebar.caption(MENTION_IDENTITE)
 
 
 # =============================================================================
-# VUE 3 : RÉFÉRENTIEL & LEXIQUE
+# VUE 3 : RÉFÉRENTIEL, FORMULES EXACTES & SOURCES (ANTI-CONTESTATION CDC)
 # =============================================================================
-if vue_active == "Référentiel Sectoriel & Lexique":
-    render_archetype_banner("Référentiel national, Barèmes & Lexique", "Distinction Mode Cible vs Mode Filière, justification des poids et définitions.")
+if vue_active == "Référentiel, Formules & Sources":
+    render_archetype_banner(
+        "Transparence des calculs, Sources statistiques & Lexique",
+        "Traçabilité intégrale des formules mathématiques (zéro boîte noire), statut des sources publiques et seuils de décision.",
+    )
+
+    st.subheader("1. Transparence des modèles de calcul (Formules exactes)")
+    st.info(
+        "**Engagement anti-boîte noire :** toutes les formules ci-dessous sont déterministes, auditables et automatiquement "
+        "exportées dans l'onglet **`Formules_et_Sources`** du classeur Excel (`.xlsx`) et en annexe du rapport A4 (`.html`)."
+    )
+    st.dataframe(pd.DataFrame(TABLE_FORMULES_CALCUL), use_container_width=True)
+
+    st.subheader("2. Sources statistiques publiques & Clause de transparence")
+    st.dataframe(pd.DataFrame(TABLE_SOURCES_STATISTIQUES), use_container_width=True)
+
+    st.markdown("---")
     c_s1, c_s2 = st.columns(2)
     with c_s1:
-        st.subheader("1. Seuils Mode 1 (Entité Cible)")
+        st.subheader("3. Seuils Mode 1 (Entité Cible)")
         st.dataframe(pd.DataFrame(TABLE_SEUILS_CIBLE), use_container_width=True)
     with c_s2:
-        st.subheader("2. Seuils Mode 2 (Étude de Filière)")
+        st.subheader("4. Seuils Mode 2 (Étude de Filière)")
         st.dataframe(pd.DataFrame(TABLE_SEUILS_FILIERE), use_container_width=True)
 
-    st.subheader("3. Justification des pondérations par secteur")
+    st.subheader("5. Justification des pondérations & Sources par secteur")
     rows_ref = []
     for fam_k, sec_dict in SECTEURS_REFERENTIEL.items():
         for sec_k, sm in sec_dict.items():
@@ -1728,10 +1852,11 @@ if vue_active == "Référentiel Sectoriel & Lexique":
                 "Justification": sm["justification_poids"],
                 "EBITDA (%)": sm["ebitda_median_pct"],
                 "Gearing (x)": sm["gearing_median_x"],
+                "Sources statistiques": sm["source_stat"],
             })
     st.dataframe(pd.DataFrame(rows_ref), use_container_width=True)
 
-    st.subheader("4. Lexique")
+    st.subheader("6. Lexique méthodologique")
     for terme, dfn, ret in LEXIQUE_SECTORIEL:
         st.markdown(f"**{terme}**  \n{dfn}  \n*{ret}*")
         st.markdown("---")
@@ -2032,7 +2157,7 @@ else:
         d["commentaire_ia"] = st.text_area("Observations IA & Compétences :", value=str(d["commentaire_ia"]), height=70, key=f"s3_cia_{d['id']}")
 
     # -------------------------------------------------------------------------
-    # ONGLET 4 : SYNTHÈSE ENTIÈREMENT ADAPTÉE AU MODE (THÈSE FILIÈRE VS AVIS CIBLE)
+    # ONGLET 4 : SYNTHÈSE ENTIÈREMENT ADAPTÉE + TRANSPARENCE FORMULES & SOURCES
     # -------------------------------------------------------------------------
     with t4:
         b = evaluer_etude_sectorielle(d)
@@ -2044,9 +2169,11 @@ else:
             k3.metric("Enveloppe Potentielle CDC", f"{b['enveloppe_cdc_me']:.1f} M€", f"+ {b['enveloppe_coinv_me']:.1f} M€ co-investisseurs", delta_color="off")
             k4.metric("Besoin Adaptation IA Filière", f"{b['investissement_total_ia_me']:.1f} M€", f"{int(b['etp_exposes_ia'])} ETP exposés", delta_color="off")
 
-            with st.expander("Grille de lecture — Doctrine d'investissement Filière"):
+            with st.expander("Transparence des calculs, Seuils & Sources (Cliquer pour afficher en comité)"):
                 st.dataframe(pd.DataFrame(TABLE_SEUILS_FILIERE), use_container_width=True)
                 st.caption(b["explication_note"])
+                st.dataframe(pd.DataFrame(TABLE_FORMULES_CALCUL), use_container_width=True)
+                st.dataframe(pd.DataFrame(TABLE_SOURCES_STATISTIQUES), use_container_width=True)
 
             st.success("**À retenir — Thèse d'investissement sectorielle (BDC 3) :**\n\n" + b["synthese_retenir"])
 
@@ -2077,9 +2204,11 @@ else:
             k3.metric("Gap Financier Non Servi", f"{b['gap_non_servi_ke']:.0f} k€", f"Gearing post-op : {b['gearing_apres_op_x']:.2f}x", delta_color="off")
             k4.metric("Enveloppe Adaptation IA", f"{b['investissement_total_ia_ke']:.0f} k€", f"{b['etp_exposes_ia']:.1f} ETP accompagnés", delta_color="off")
 
-            with st.expander("Grille de lecture — Avis d'engagement sur Cible"):
+            with st.expander("Transparence des calculs, Seuils & Sources (Cliquer pour afficher en comité)"):
                 st.dataframe(pd.DataFrame(TABLE_SEUILS_CIBLE), use_container_width=True)
                 st.caption(b["explication_note"])
+                st.dataframe(pd.DataFrame(TABLE_FORMULES_CALCUL), use_container_width=True)
+                st.dataframe(pd.DataFrame(TABLE_SOURCES_STATISTIQUES), use_container_width=True)
 
             st.success("**À retenir — Synthèse d'instruction sur cible :**\n\n" + b["synthese_retenir"])
 
@@ -2126,7 +2255,7 @@ else:
                 st.warning(f"Vigilance : {vg}")
 
         st.markdown("---")
-        st.subheader("Livrables modifiables & Exports (Excel ouvert `.xlsx` & Rapport A4 `.html`)")
+        st.subheader("Livrables modifiables & Exports (incluant l'onglet Formules_et_Sources)")
         if not str(d.get("avis_editable") or "").strip():
             d["avis_editable"] = b["avis_defaut"]
         if st.button("Actualiser la note complète avec les derniers paramètres", key=f"s4_rg_a_{d['id']}"):
@@ -2143,7 +2272,7 @@ else:
         slug = d["nom_etude"].lower().replace(" ", "_")[:45]
         ex1, ex2, ex3, ex4 = st.columns(4)
         ex1.download_button("Télécharger la note (.md)", data=b_exp["avis_retenu"].encode("utf-8"), file_name=f"note_{slug}.md", mime="text/markdown")
-        ex2.download_button("Tableur ouvert (.xlsx)", data=build_excel_sectoriel(d, b_exp), file_name=f"archetype_sectoriel_{slug}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+        ex2.download_button("Tableur ouvert + Formules (.xlsx)", data=build_excel_sectoriel(d, b_exp), file_name=f"archetype_sectoriel_{slug}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
         ex3.download_button("Rapport imprimable A4 (.html)", data=build_tbi_sectoriel_html(d, b_exp).encode("utf-8"), file_name=f"TBI_SECTORIEL_{slug}.html", mime="text/html")
         if ex4.button("Sauvegarder dans Supabase", key=f"s4_sb_{d['id']}"):
             if save_sect_to_supabase(sb_client, d, b_exp):
