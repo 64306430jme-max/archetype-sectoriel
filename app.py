@@ -26,8 +26,8 @@ st.set_page_config(
 NOM_SOLUTION = "Archétype Sectoriel"
 SURTITRE_SERIE = "SÉRIE ARCHÉTYPE • ÉTUDES DE MARCHÉ, BENCHMARK STRATÉGIQUE, FINANCEMENT & PROSPECTIVE IA"
 SIGNATURE_SOLUTION = (
-    "Estimer la taille de marché, capter les acteurs (Open Data), chiffrer le besoin de financement non servi "
-    "et simuler l'impact de l'IA sur les métiers — France entière."
+    "Analyser la profondeur de marché, les modèles, le besoin de financement non servi (gearing), "
+    "la nature de l'investissement et l'impact de l'IA sur les métiers — France entière."
 )
 MENTION_IDENTITE = (
     "Archétype Sectoriel — Études de marché flash, courtes & études sectorielles stratégiques "
@@ -35,7 +35,6 @@ MENTION_IDENTITE = (
 )
 SEUIL_POSITIF = 65.0
 
-# Poids économique et démographique relatif des régions françaises (% du marché national INSEE)
 POIDS_REGIONS_INSEE: Dict[str, float] = {
     "Auvergne-Rhône-Alpes": 0.118,
     "Bourgogne-Franche-Comté": 0.036,
@@ -59,6 +58,18 @@ POIDS_REGIONS_INSEE: Dict[str, float] = {
 }
 
 REGIONS_FRANCE = list(POIDS_REGIONS_INSEE.keys())
+
+PERIMETRES_ETUDE = [
+    "1. Instruction d'une Entité Cible (pré-investissement / prise de participation / conseil)",
+    "2. Étude Stratégique de Filière (panorama, modèles, besoins non servis & doctrine)",
+]
+
+NATURES_INVESTISSEMENT = [
+    "Développement / Conquête de nouveaux marchés / Essaimage",
+    "Renouvellement / Modernisation de l'appareil de production",
+    "Opération mixte (Modernisation de l'outil + Développement)",
+    "Croissance externe / Reprise d'activité ou d'actifs",
+]
 
 ECHELLES_ZONE_GEO: Dict[str, Tuple[float, str]] = {
     "1. Bassin de vie local / Agglomération (~25 % de la région)": (0.25, "Pertinent pour un équipement de proximité (crèche, tiers-lieu, agence locale)."),
@@ -87,8 +98,8 @@ GABARITS_CIBLE: Dict[str, Dict[str, Any]] = {
         "part_fp_minimale_pct": 40.0,
         "concentration_alerte_pct": 45.0,
         "explication": (
-            "Structure jeune ou projet en création : les banques prêtent peu sans historique (plafond de dette ~0,8 € pour 1 € "
-            "de fonds propres, soit un gearing max de 0,8x). Il faut au moins 40 % de fonds propres / quasi-fonds propres."
+            "Structure jeune ou projet en création : les banques prêtent peu sans historique (gearing soutenable ~0,8x). "
+            "Il faut au moins 40 % de fonds propres / quasi-fonds propres."
         ),
     },
     "2. Développement / Structure établie (0,5 à 10 M€, 15 à 150 ETP)": {
@@ -97,8 +108,8 @@ GABARITS_CIBLE: Dict[str, Dict[str, Any]] = {
         "part_fp_minimale_pct": 30.0,
         "concentration_alerte_pct": 35.0,
         "explication": (
-            "Modèle déjà prouvé qui change d'échelle ou ouvre de nouveaux sites : les banques acceptent de prêter jusqu'à "
-            "~1,3 € pour 1 € de fonds propres (gearing max 1,3x), à condition d'avoir au moins 30 % de ressources propres."
+            "Modèle déjà prouvé qui change d'échelle ou ouvre de nouveaux sites : effet de levier bancaire mobilisable "
+            "(gearing soutenable ~1,3x) sous réserve d'un socle de fonds propres / quasi-fonds propres >= 30 %."
         ),
     },
     "3. Opérateur structurant / ETI / Réseau (> 10 M€, > 150 ETP)": {
@@ -107,13 +118,12 @@ GABARITS_CIBLE: Dict[str, Dict[str, Any]] = {
         "part_fp_minimale_pct": 25.0,
         "concentration_alerte_pct": 30.0,
         "explication": (
-            "Acteur solide multi-sites disposant d'actifs ou de flux mutualisés : accès large au crédit bancaire long terme "
-            "(jusqu'à 1,8 € de dette pour 1 € de fonds propres, soit un gearing de 1,8x) avec un socle propre >= 25 %."
+            "Acteur solide multi-sites disposant d'actifs ou de flux mutualisés : accès élargi au crédit bancaire long terme "
+            "(gearing soutenable jusqu'à 1,8x) avec un socle propre >= 25 %."
         ),
     },
 }
 
-# Base statistique sectorielle française intégrée (Taille nationale, Tarifs médians, Ratios BDF/INSEE/DARES/DREES)
 SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
     "ESS, Inclusion & Formation (Périmètre Lot 6 CDC & Économie sociale)": {
         "Inclusion dans l'emploi (SIAE, EA, ESAT, STPA)": {
@@ -123,6 +133,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "tarif_median_fr": 24.0,
             "source_tarif": "Repères réseaux IAE / Entreprises Adaptées (facturation prestations logistique, espaces verts, réemploi)",
             "poids": {"marche": 0.20, "modele": 0.25, "pipeline": 0.20, "financement": 0.20, "ia": 0.15},
+            "justification_poids": (
+                "La viabilité repose avant tout sur la solidité du modèle hybride (25 %), la sécurisation des conventions/marchés (20 %) "
+                "et le financement du BFR de montée en charge et des équipements d'atelier (20 %)."
+            ),
             "croissance_marche_an_pct": 4.2,
             "ebitda_median_pct": 5.5,
             "gearing_median_x": 0.65,
@@ -149,6 +163,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "tarif_median_fr": 22.0,
             "source_tarif": "Référentiel France Compétences (coûts horaires moyens OPCO / marchés publics / alternance)",
             "poids": {"marche": 0.25, "modele": 0.25, "pipeline": 0.15, "financement": 0.15, "ia": 0.20},
+            "justification_poids": (
+                "Forte exposition du marché (25 %) et du modèle économique (25 %) aux réformes de financement, combinée à un impact "
+                "élevé de l'IA (20 %) sur l'ingénierie pédagogique et l'adaptation des parcours."
+            ),
             "croissance_marche_an_pct": 5.1,
             "ebitda_median_pct": 8.5,
             "gearing_median_x": 0.75,
@@ -162,7 +180,7 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "etalon_scores": [90.0, 88.0, 85.0, 88.0, 92.0],
             "mediane_scores": [64.0, 60.0, 57.0, 58.0, 52.0],
             "modeles_types": [
-                {"Modèle type": "Organisme de formation associatif local", "Revenus dominants": "Commandes publiques Régions / France Travail", "Gouvernance": "Association loi 1901", "Gearing typique": "0,4x", "Réplicabilité": "Faible (appels d'offres locaux)", "Limite principale": "Forte exposition aux baisses CPF/marchés publics"},
+                {"Modèle type": "Organisme de formation associative local", "Revenus dominants": "Commandes publiques Régions / France Travail", "Gouvernance": "Association loi 1901", "Gearing typique": "0,4x", "Réplicabilité": "Faible (appels d'offres locaux)", "Limite principale": "Forte exposition aux baisses CPF/marchés publics"},
                 {"Modèle type": "CFA / École de production sectorielle", "Revenus dominants": "OPCO / Apprentissage (70%) + entreprises (30%)", "Gouvernance": "Paritaire / Branche / SCIC", "Gearing typique": "0,9x", "Réplicabilité": "Forte sur bassins industriels", "Limite principale": "CAPEX plateaux techniques élevé"},
                 {"Modèle type": "EdTech / Réseau national certifiant ESUS", "Revenus dominants": "Mix B2B grands comptes + OPCO + alternance", "Gouvernance": "SAS ESS / Société à Mission", "Gearing typique": "1,1x", "Réplicabilité": "Très élevée (plateforme + campus)", "Limite principale": "Obsolescence rapide des contenus face à l'IA"},
             ],
@@ -175,6 +193,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "tarif_median_fr": 180.0,
             "source_tarif": "Baromètre France Tiers-Lieux (redevance mensuelle moyenne poste/atelier hors grandes métropoles)",
             "poids": {"marche": 0.25, "modele": 0.25, "pipeline": 0.20, "financement": 0.20, "ia": 0.10},
+            "justification_poids": (
+                "La pérennité d'un tiers-lieu dépend étroitement du bassin de demande local (25 %), de l'équilibre multi-flux "
+                "du modèle (25 %), des baux/conventions (20 %) et du montage financier murs/exploitation (20 %)."
+            ),
             "croissance_marche_an_pct": 6.0,
             "ebitda_median_pct": 6.0,
             "gearing_median_x": 1.10,
@@ -201,6 +223,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "tarif_median_fr": 9.5,
             "source_tarif": "Observatoire national de la petite enfance CNAF / DREES (coût horaire médian EAJE)",
             "poids": {"marche": 0.25, "modele": 0.25, "pipeline": 0.20, "financement": 0.15, "ia": 0.15},
+            "justification_poids": (
+                "Poids majeur sur le besoin territorial et la demande (25 %), l'équilibre d'exploitation face aux charges de personnel "
+                "(25 %) et la sécurisation des conventions/autorisations publiques (20 %)."
+            ),
             "croissance_marche_an_pct": 3.8,
             "ebitda_median_pct": 7.2,
             "gearing_median_x": 0.95,
@@ -226,6 +252,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "tarif_median_fr": 110.0,
             "source_tarif": "Réseau des Foncières Solidaires / IEIF (loyer annuel locaux ESS / habitat accompagné)",
             "poids": {"marche": 0.25, "modele": 0.25, "pipeline": 0.20, "financement": 0.20, "ia": 0.10},
+            "justification_poids": (
+                "Forte intensité immobilière et financière : le marché/loyers (25 %), le modèle d'équilibre locatif (25 %), "
+                "la sécurisation des baux/usagers (20 %) et le gearing/financement (20 %) pèsent pour 90 %."
+            ),
             "croissance_marche_an_pct": 4.5,
             "ebitda_median_pct": 42.0,
             "gearing_median_x": 1.75,
@@ -253,6 +283,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "tarif_median_fr": 68.0,
             "source_tarif": "Enquêtes coûts horaires PMI / Sous-traitance industrielle France (INSEE / UIMM)",
             "poids": {"marche": 0.25, "modele": 0.25, "pipeline": 0.20, "financement": 0.15, "ia": 0.15},
+            "justification_poids": (
+                "Équilibre industriel classique : demande/concurrence (25 %), marge et outil de production (25 %), "
+                "carnet de commandes (20 %), structure d'endettement (15 %) et automatisation/IA (15 %)."
+            ),
             "croissance_marche_an_pct": 2.8,
             "ebitda_median_pct": 9.8,
             "gearing_median_x": 0.90,
@@ -278,6 +312,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "tarif_median_fr": 650.0,
             "source_tarif": "Baromètre Numeum / Syntec Conseil & Ingénierie (TJM médian PME B2B en région/France)",
             "poids": {"marche": 0.25, "modele": 0.25, "pipeline": 0.20, "financement": 0.10, "ia": 0.20},
+            "justification_poids": (
+                "Faible besoin de dette matérielle (10 %), mais forte sensibilité à la différenciation (25 %), au modèle de facturation "
+                "(25 %), à la récurrence (20 %) et à la disruption des métiers par l'IA (20 %)."
+            ),
             "croissance_marche_an_pct": 5.6,
             "ebitda_median_pct": 11.5,
             "gearing_median_x": 0.55,
@@ -305,6 +343,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "tarif_median_fr": 1450.0,
             "source_tarif": "DREES / IEIF Résidences services & habitat géré intermédiaire",
             "poids": {"marche": 0.30, "modele": 0.25, "pipeline": 0.20, "financement": 0.15, "ia": 0.10},
+            "justification_poids": (
+                "La localisation, la démographie locale et l'accessibilité tarifaire sont déterminantes (Marché 30 %), "
+                "épaulées par le modèle d'exploitation (25 %) et la sécurisation des flux/places (20 %)."
+            ),
             "croissance_marche_an_pct": 4.4,
             "ebitda_median_pct": 14.0,
             "gearing_median_x": 1.60,
@@ -330,6 +372,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "tarif_median_fr": 95.0,
             "source_tarif": "Atout France / Insee Tourisme (prix moyen hébergement 3* / équipement loisirs régional)",
             "poids": {"marche": 0.30, "modele": 0.25, "pipeline": 0.15, "financement": 0.20, "ia": 0.10},
+            "justification_poids": (
+                "L'attractivité touristique/territoriale (30 %), l'équilibre du modèle 4 saisons (25 %) et le financement "
+                "des équipements/rénovations (20 %) concentrent 75 % de la décision."
+            ),
             "croissance_marche_an_pct": 3.5,
             "ebitda_median_pct": 16.5,
             "gearing_median_x": 1.45,
@@ -358,6 +404,13 @@ PALIERS_SECTORIELS: Dict[str, List[Tuple[str, float]]] = {
         ("Niveau 3 (60 pts) — Positionnement clair, bon rapport qualité/prix, notoriété locale établie", 60.0),
         ("Niveau 4 (80 pts) — Avantage comparatif net (agrément ESUS/Qualiopi, label, savoir-faire rare, emplacement clé)", 80.0),
         ("Niveau 5 (95 pts) — Offre référente / quasi-unique sur sa zone avec fortes synergies et barrières à l'entrée", 95.0),
+    ],
+    "etat_outil_productif": [
+        ("Niveau 1 (20 pts) — Outil obsolète / pannes fréquentes / non conforme aux normes actuelles", 20.0),
+        ("Niveau 2 (40 pts) — Outil vieillissant nécessitant un renouvellement ou une mise à niveau rapide", 40.0),
+        ("Niveau 3 (60 pts) — Outil opérationnel standard avec quelques équipements à moderniser", 60.0),
+        ("Niveau 4 (80 pts) — Outil performant, entretenu et dimensionné pour l'activité courante", 80.0),
+        ("Niveau 5 (95 pts) — Outil moderne / récent / haute performance offrant une capacité disponible", 95.0),
     ],
     "solidite_pipeline": [
         ("Niveau 1 (20 pts) — Chiffre d'affaires aléatoire sans carnet de commandes ni conventions signées", 20.0),
@@ -397,42 +450,42 @@ SCENARIOS_IA = {
 }
 
 TABLE_SEUILS_SECT = [
-    {"Tranche (/100)": "Moins de 48 / 100", "Orientation": "Défavorable / Risque marché critique", "Lecture stratégique": "Marché saturé, modèle déficitaire ou impasse de financement non résolue."},
-    {"Tranche (/100)": "De 48 à 64,9 / 100", "Orientation": "Vigilance / À restructurer", "Lecture stratégique": "Potentiel réel mais points de blocage à lever (concentration client, gearing excessif, retard IA). Plafond à 59/100 en cas de Red Flag bloquant."},
-    {"Tranche (/100)": "À partir de 65 / 100 (Seuil)", "Orientation": "Positif (ou Positif sous condition)", "Lecture stratégique": "Fondamentaux de marché, positionnement, structuration financière et trajectoire métiers validés."},
-    {"Tranche (/100)": "90 / 100 et plus", "Orientation": "Référence Sectorielle (Top 10 %)", "Lecture stratégique": "Acteur leader résilient combinant avantage comparatif fort, revenus sécurisés et anticipation IA."},
+    {"Tranche (/100)": "Moins de 48 / 100", "Orientation": "Défavorable / Risque marché ou modèle critique", "Lecture stratégique": "Marché saturé, modèle déficitaire, fuite en avant sur outil obsolète ou impasse financière."},
+    {"Tranche (/100)": "De 48 à 64,9 / 100", "Orientation": "Vigilance / À restructurer", "Lecture stratégique": "Potentiel réel mais points de blocage à lever. Plafond à 59/100 en cas de Red Flag bloquant."},
+    {"Tranche (/100)": "À partir de 65 / 100 (Seuil)", "Orientation": "Positif (ou Positif sous condition)", "Lecture stratégique": "Fondamentaux de marché, outil productif, structuration financière et trajectoire métiers validés."},
+    {"Tranche (/100)": "90 / 100 et plus", "Orientation": "Référence Sectorielle (Top 10 %)", "Lecture stratégique": "Acteur leader résilient combinant avantage comparatif fort, outil à niveau, revenus sécurisés et anticipation IA."},
 ]
 
 LEXIQUE_SECTORIEL: List[Tuple[str, str, str]] = [
     (
-        "TAM / SAM / Part de marché cible (Comment dimensionner un marché sans se tromper ?)",
-        "TAM (Total Addressable Market) = volume annuel dépensé sur toute la filière dans la zone géographique. SAM (Serviceable Available Market) = sous-partie réellement accessible compte tenu du créneau métier précis de la structure. La part de marché cible = CA visé divisé par le SAM.",
-        "À retenir : Archétype Sectoriel pré-calcule automatiquement le TAM et le SAM à partir du poids économique INSEE de la région et du créneau choisi. Viser plus de 25 à 35 % du SAM local signale un business plan trop optimiste.",
+        "Entité Cible vs Étude Stratégique de Filière (Périmètre CDC Lot 6)",
+        "Les BDC 1 & 2 (et missions de conseil/investissement) portent sur une entité précise avant entrée au capital ou financement. Le BDC 3 (étude sectorielle stratégique) analyse une filière dans son ensemble via des modèles types, le besoin de financement non servi et l'impact de l'IA sur les métiers pour éclairer la doctrine d'investissement.",
+        "À retenir : l'outil s'adapte aux deux postures — audit d'un dossier individuel ou analyse structurante d'une filière.",
     ),
     (
-        "Gearing (Ratio Dettes financières / Fonds propres)",
-        "Mesure combien d'euros de dettes bancaires l'organisation porte pour 1 € de fonds propres (capitaux propres, réserves associatives, quasi-fonds propres). Un gearing de 0,75x signifie 0,75 € de dette pour 1 € de fonds propres.",
-        "À retenir : chaque secteur et chaque taille a une limite bancaire (ex. ~0,8x en amorçage, ~1,3x en développement). Au-delà, les banques refusent de prêter seules.",
+        "Renouvellement de l'appareil de production vs Conquête de nouveaux marchés",
+        "Un investissement peut viser à moderniser/remplacer un outil de production vieillissant (taux d'usure comptable = amortissements cumulés / immobilisations brutes > 70 %) ou à financer un développement commercial. Lancer une conquête de nouveaux marchés sur un outil obsolète sans budget de renouvellement crée un risque de panne, de non-qualité et d'absorption des fonds levés par l'exploitation courante.",
+        "À retenir : Archétype Sectoriel détecte automatiquement cet écart et adapte l'exigence de croissance du CA lorsqu'il s'agit d'un projet de modernisation.",
     ),
     (
-        "Besoin de financement non servi ('Financing Gap')",
-        "C'est la somme qu'il manque pour boucler le projet une fois déduits l'autofinancement, les subventions et le prêt bancaire classique maximum. Ce 'trou dans la raquette' provient souvent des dépenses immatérielles (BFR de démarrage, ingénierie, recrutements) que les banques ne financent pas.",
-        "À retenir : c'est la justification chiffrée directe d'une intervention de la Banque des Territoires ou de co-investisseurs en fonds propres / quasi-fonds propres (titres participatifs, titres associatifs, obligations convertibles).",
+        "Fondement et justification des coefficients de pondération",
+        "Les poids des 5 axes sont calibrés selon les caractéristiques économiques de chaque secteur (concurrence, intensité capitalistique, part de marchés/conventions, exposition de l'emploi à l'IA) et affichés lisiblement avec leur justification.",
+        "À retenir : la transparence des critères évite toute contestation ; un mode expert permet d'ajuster les poids en motivant l'écart.",
     ),
     (
-        "Marge d'EBITDA (Rentabilité opérationnelle brute)",
-        "Pourcentage du chiffre d'affaires qui reste après paiement des achats, charges externes et salaires (équivalent de l'Excédent Brut d'Exploitation — EBE), avant impôts, intérêts d'emprunt et amortissements.",
-        "À retenir : c'est l'indicateur n°1 regardé en comité pour savoir si l'activité courante dégage assez de trésorerie pour rembourser ses dettes et renouveler son matériel.",
+        "TAM / SAM / Part de marché cible & Tarification",
+        "TAM = dépense totale sur le territoire ; SAM = marché réellement accessible sur le créneau d'activité ; Part de marché = CA visé / SAM. Les tarifs médians français sont pré-remplis par secteur et ajustables selon vos relevés locaux.",
+        "À retenir : viser plus de 25-35 % du SAM local signale un plan commercial à challenger.",
     ),
     (
-        "Récurrence des revenus & Concentration du Top 3 clients",
-        "La récurrence mesure la part du CA déjà acquise en début d'année (conventions pluriannuelles, abonnements, alternants en cours, baux). La concentration Top 3 mesure le poids des 3 plus gros clients ou financeurs.",
-        "À retenir : une récurrence élevée (> 60 %) sécurise l'exploitation ; à l'inverse, si 3 clients pèsent plus de 35-45 % du CA, la perte d'un seul met la structure en péril.",
+        "Gearing & Besoin de financement non servi ('Financing Gap')",
+        "Le gearing (Dettes / Fonds propres) mesure le levier d'endettement. Le besoin non servi correspond à la part du projet que la banque ne finance pas (BFR de montée en charge, immatériel, plafond de levier) et que le haut de bilan (CDC, co-investisseurs en pari-passu) vient combler.",
+        "À retenir : relie directement l'analyse sectorielle aux besoins en fonds propres et quasi-fonds propres.",
     ),
     (
-        "Exposition des métiers à l'IA, AI Act & Supervision humaine",
-        "Analyse distinguant les tâches administratives/répétitives (fortement assistées par l'IA) et le cœur de métier humain ou technique. Chiffre le budget de formation et d'outillage à 3-5 ans dans le respect du Règlement européen AI Act.",
-        "À retenir : dans l'ESS, la formation et les services territoriaux, le gain généré par l'IA se mesure en temps redéployé vers l'accompagnement humain et la qualité de service.",
+        "Impact de l'IA sur les métiers, AI Act & Supervision humaine",
+        "Simule à 3-5 ans l'évolution des fonctions support et cœur de métier, chiffre les budgets de formation et d'équipement nécessaires et intègre le cadre IA souveraine / RGPD / AI Act.",
+        "À retenir : évalue autant l'effort de montée en compétences que la capacité dégagée.",
     ),
 ]
 
@@ -566,7 +619,7 @@ def render_archetype_banner(
 
 
 # =============================================================================
-# UTILITAIRES, OPEN DATA ANTI-429 AVEC REPLI STATISTIQUE & SUPABASE
+# UTILITAIRES, OPEN DATA ANTI-429 & SUPABASE
 # =============================================================================
 def s_float(val: Any, default: float = 0.0) -> float:
     try:
@@ -614,6 +667,15 @@ def palier_pts(cle: str, idx: int) -> float:
     return float(lst[i_c][1])
 
 
+def normaliser_poids(raw_p: Dict[str, Any], defaut_p: Dict[str, float]) -> Dict[str, float]:
+    cles = ["marche", "modele", "pipeline", "financement", "ia"]
+    vals = [max(0.0, s_float(raw_p.get(k), defaut_p[k])) for k in cles]
+    somme = sum(vals)
+    if somme <= 0.0:
+        return dict(defaut_p)
+    return {k: round(vals[i] / somme, 4) for i, k in enumerate(cles)}
+
+
 TRANCHES_EFFECTIFS_INSEE = {
     "00": "0 salarié",
     "01": "1 à 2 sal.",
@@ -637,7 +699,6 @@ def generer_panel_secours_sectoriel(
     region: str,
     filtre_ess: bool,
 ) -> Tuple[List[Dict[str, Any]], int]:
-    """Génère un panel représentatif calibré sur les statistiques INSEE/sectorielle si l'API publique renvoie HTTP 429."""
     dep_txt = departement.strip() or "00"
     poids_reg = POIDS_REGIONS_INSEE.get(region, 0.05)
     est_total = max(6, int(round(380 * poids_reg * (0.45 if dep_txt != "00" else 1.0))))
@@ -676,7 +737,6 @@ def requete_api_entreprises_cachee(
     filtre_ess: bool,
     nb_max: int = 20,
 ) -> Tuple[List[Dict[str, Any]], int, str]:
-    """Interroge l'API Recherche d'Entreprises avec cache 1h et 3 tentatives anti-429."""
     params: Dict[str, Any] = {
         "etat_administratif": "A",
         "per_page": min(25, max(5, int(nb_max))),
@@ -699,7 +759,7 @@ def requete_api_entreprises_cachee(
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "Mozilla/5.0 ArchetypeSectoriel-Analytics/2.0", "Accept": "application/json"},
+                headers={"User-Agent": "Mozilla/5.0 ArchetypeSectoriel-Analytics/2.1", "Accept": "application/json"},
             )
             with urllib.request.urlopen(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
@@ -735,12 +795,10 @@ def requete_api_entreprises_cachee(
 
 
 def calculer_tam_sam_auto(secteur_meta: Dict[str, Any], region: str, cle_zone: str, cle_creneau: str) -> Tuple[float, float]:
-    """Calcule automatiquement TAM et SAM (en M€) d'après la taille nationale du secteur, le poids INSEE régional et le créneau."""
     marche_nat = float(secteur_meta.get("marche_national_me", 10000.0))
     poids_reg = float(POIDS_REGIONS_INSEE.get(region, 0.05))
     coef_zone = float(ECHELLES_ZONE_GEO.get(cle_zone, (0.45, ""))[0])
     coef_creneau = float(CRENEAUX_OFFRE_SAM.get(cle_creneau, (0.20, ""))[0])
-
     tam_me = round(max(1.0, marche_nat * poids_reg * coef_zone), 1)
     sam_me = round(max(0.3, tam_me * coef_creneau), 1)
     return tam_me, sam_me
@@ -750,6 +808,9 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d = dict(raw) if isinstance(raw, dict) else {}
     d["id"] = str(d.get("id", f"sect-{idx}"))
     d["nom_etude"] = str(d.get("nom_etude", f"Étude sectorielle {idx}"))
+
+    if d.get("perimetre_etude") not in PERIMETRES_ETUDE:
+        d["perimetre_etude"] = PERIMETRES_ETUDE[0]
 
     familles = list(SECTEURS_REFERENTIEL.keys())
     if d.get("famille_cible") not in familles:
@@ -765,7 +826,6 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
 
     tailles = list(GABARITS_CIBLE.keys())
     if d.get("gabarit") not in tailles:
-        # Rétro-compatibilité avec libellés précédents
         ancien_g = str(d.get("gabarit", ""))
         if "Amorçage" in ancien_g or "Émergent" in ancien_g:
             d["gabarit"] = tailles[0]
@@ -790,6 +850,12 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d["horizon_ans"] = max(3, min(10, s_int(d.get("horizon_ans"), 5)))
     d["preuves_terrain_ok"] = bool(d.get("preuves_terrain_ok", True))
 
+    # Pondération : automatique par défaut, personnalisable en mode expert avec motif
+    d["poids_personnalises"] = bool(d.get("poids_personnalises", False))
+    d["poids_custom"] = normaliser_poids(d.get("poids_custom", {}), s_meta["poids"])
+    d.setdefault("motif_poids_custom", "")
+
+    # Onglet 1 : Marché & Tarifs
     tam_def, sam_def = calculer_tam_sam_auto(s_meta, d["region"], d["echelle_zone"], d["creneau_sam"])
     d["tam_zone_me"] = s_float(d.get("tam_zone_me"), tam_def)
     d["sam_adressable_me"] = s_float(d.get("sam_adressable_me"), sam_def)
@@ -798,7 +864,6 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d["croissance_marche_locale_pct"] = s_float(d.get("croissance_marche_locale_pct"), float(s_meta["croissance_marche_an_pct"]))
     d["nb_concurrents_directs"] = max(0, s_int(d.get("nb_concurrents_directs"), 8))
 
-    # Tarification unitaire (barème national pré-rempli + tarif client)
     tar_med = float(s_meta["tarif_median_fr"])
     d["tarif_concurrent_ref"] = s_float(d.get("tarif_concurrent_ref"), tar_med)
     if "tarif_client_unitaire" in d:
@@ -809,14 +874,19 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
 
     ref_p = max(0.01, d["tarif_concurrent_ref"])
     d["ecart_prix_concurrence_pct"] = round(((d["tarif_client_unitaire"] - ref_p) / ref_p) * 100.0, 1)
-
     d["palier_diff_idx"] = max(0, min(4, s_int(d.get("palier_diff_idx"), 3)))
     if not isinstance(d.get("echantillon_acteurs"), list):
         d["echantillon_acteurs"] = []
     d["total_open_data_zone"] = s_int(d.get("total_open_data_zone"), 0)
     d.setdefault("commentaire_marche", "")
 
-    # Onglet 2 : Modèle économique, Pipeline & Besoin de financement non servi
+    # Onglet 2 : Nature de l'investissement, Appareil productif, Pipeline & Gearing
+    if d.get("nature_investissement") not in NATURES_INVESTISSEMENT:
+        d["nature_investissement"] = NATURES_INVESTISSEMENT[0]
+    d["taux_usure_outil_pct"] = s_float(d.get("taux_usure_outil_pct"), 58.0)
+    d["part_capex_renouvellement_pct"] = s_float(d.get("part_capex_renouvellement_pct"), 35.0)
+    d["palier_outil_idx"] = max(0, min(4, s_int(d.get("palier_outil_idx"), 2)))
+
     d["ebitda_cible_pct"] = s_float(d.get("ebitda_cible_pct"), float(s_meta["ebitda_median_pct"]) + 1.0)
     d["part_revenus_recurrents_pct"] = s_float(d.get("part_revenus_recurrents_pct"), float(s_meta["recurrence_mediane_pct"]))
     d["concentration_top3_pct"] = s_float(d.get("concentration_top3_pct"), float(s_meta["concentration_top3_median_pct"]) - 4.0)
@@ -832,7 +902,7 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d["co_investisseur_pari_passu_ke"] = s_float(d.get("co_investisseur_pari_passu_ke"), 250.0)
     d.setdefault("commentaire_financement", "")
 
-    # Onglet 3 : Impact prospectif de l'IA sur les métiers
+    # Onglet 3 : Prospective IA sur les métiers
     d["etp_totaux"] = s_float(d.get("etp_totaux"), 32.0)
     d["masse_salariale_ke_an"] = s_float(d.get("masse_salariale_ke_an"), 1150.0)
     d["part_etp_admin_support_pct"] = s_float(d.get("part_etp_admin_support_pct"), float(s_meta["exposition_ia_admin_pct"]))
@@ -857,6 +927,7 @@ def default_etudes_sectorielles() -> List[Dict[str, Any]]:
         {
             "id": "sect-formation-ia",
             "nom_etude": "Pôle Compétences & Reconversion Industrielle (Étude Stratégique Lot 6)",
+            "perimetre_etude": PERIMETRES_ETUDE[1],
             "famille_cible": fams[0],
             "secteur": "Formation professionnelle & Compétences",
             "type_mission": TYPES_MISSION[2],
@@ -873,6 +944,10 @@ def default_etudes_sectorielles() -> List[Dict[str, Any]]:
             "tarif_concurrent_ref": 22.0,
             "tarif_client_unitaire": 21.5,
             "palier_diff_idx": 3,
+            "nature_investissement": NATURES_INVESTISSEMENT[2],
+            "taux_usure_outil_pct": 54.0,
+            "part_capex_renouvellement_pct": 45.0,
+            "palier_outil_idx": 3,
             "ebitda_cible_pct": 9.5,
             "part_revenus_recurrents_pct": 64.0,
             "concentration_top3_pct": 29.0,
@@ -897,6 +972,7 @@ def default_etudes_sectorielles() -> List[Dict[str, Any]]:
         {
             "id": "sect-siae-reemploi",
             "nom_etude": "Plateforme Territoriale Réemploi Bâtiment & SIAE",
+            "perimetre_etude": PERIMETRES_ETUDE[0],
             "famille_cible": fams[0],
             "secteur": "Inclusion dans l'emploi (SIAE, EA, ESAT, STPA)",
             "type_mission": TYPES_MISSION[1],
@@ -913,6 +989,10 @@ def default_etudes_sectorielles() -> List[Dict[str, Any]]:
             "tarif_concurrent_ref": 24.0,
             "tarif_client_unitaire": 22.0,
             "palier_diff_idx": 3,
+            "nature_investissement": NATURES_INVESTISSEMENT[0],
+            "taux_usure_outil_pct": 48.0,
+            "part_capex_renouvellement_pct": 25.0,
+            "palier_outil_idx": 3,
             "ebitda_cible_pct": 6.5,
             "part_revenus_recurrents_pct": 68.0,
             "concentration_top3_pct": 34.0,
@@ -931,7 +1011,8 @@ def default_etudes_sectorielles() -> List[Dict[str, Any]]:
         },
         {
             "id": "sect-pme-indus",
-            "nom_etude": "SAS Ouest Automatisation & Services (PME B2B)",
+            "nom_etude": "SAS Ouest Automatisation & Services (Modernisation & Développement)",
+            "perimetre_etude": PERIMETRES_ETUDE[0],
             "famille_cible": fams[1],
             "secteur": "Industrie, Production, Agroalimentaire & Logistique",
             "type_mission": TYPES_MISSION[3],
@@ -948,6 +1029,10 @@ def default_etudes_sectorielles() -> List[Dict[str, Any]]:
             "tarif_concurrent_ref": 68.0,
             "tarif_client_unitaire": 71.0,
             "palier_diff_idx": 3,
+            "nature_investissement": NATURES_INVESTISSEMENT[1],
+            "taux_usure_outil_pct": 74.0,
+            "part_capex_renouvellement_pct": 75.0,
+            "palier_outil_idx": 2,
             "ebitda_cible_pct": 11.2,
             "part_revenus_recurrents_pct": 54.0,
             "concentration_top3_pct": 31.0,
@@ -1008,15 +1093,20 @@ def save_sect_to_supabase(client: Any, d: Dict[str, Any], b: Dict[str, Any]) -> 
 
 
 # =============================================================================
-# MOTEUR D'ANALYSE SECTORIELLE, GEARING / FINANCING GAP & PROSPECTIVE IA
+# MOTEUR D'ANALYSE SECTORIELLE, OUTIL PRODUCTIF, GEARING & PROSPECTIVE IA
 # =============================================================================
 def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
     s_meta = SECTEURS_REFERENTIEL[d["famille_cible"]][d["secteur"]]
     g_meta = GABARITS_CIBLE[d["gabarit"]]
-    poids = s_meta["poids"]
+    poids_def = s_meta["poids"]
+    poids = normaliser_poids(d.get("poids_custom", {}), poids_def) if bool(d.get("poids_personnalises", False)) else dict(poids_def)
+
     mediane_vals = s_meta["mediane_scores"]
     etalon_vals = s_meta["etalon_scores"]
     horizon = max(3, s_int(d["horizon_ans"], 5))
+    nat_inv = str(d.get("nature_investissement", NATURES_INVESTISSEMENT[0]))
+    est_renouvellement = "Renouvellement" in nat_inv
+    est_conquete = "Développement / Conquête" in nat_inv
 
     score_median_pairs = round(
         poids["marche"] * mediane_vals[0]
@@ -1027,7 +1117,6 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         1,
     )
 
-    # Recalcul de l'écart tarifaire depuis les tarifs unitaires
     ref_tarif = max(0.01, s_float(d.get("tarif_concurrent_ref"), float(s_meta["tarif_median_fr"])))
     cli_tarif = max(0.0, s_float(d.get("tarif_client_unitaire"), ref_tarif))
     ecart_prix = round(((cli_tarif - ref_tarif) / ref_tarif) * 100.0, 1)
@@ -1044,15 +1133,27 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
     pts_diff = palier_pts("diff_concurrentielle", d["palier_diff_idx"])
     croiss_m = s_float(d["croissance_marche_locale_pct"])
     bonus_dyn = min(15.0, max(-10.0, croiss_m * 2.2))
-    malus_pdm_irrealiste = 18.0 if pdm_cible_pct > 35.0 else (8.0 if pdm_cible_pct > 25.0 else 0.0)
+    # Si l'investissement vise d'abord le renouvellement de l'outil, la part de marché visée est moins pénalisée
+    malus_pdm_irrealiste = 0.0
+    if not est_renouvellement:
+        malus_pdm_irrealiste = 18.0 if pdm_cible_pct > 35.0 else (8.0 if pdm_cible_pct > 25.0 else 0.0)
     axe_marche = round(min(95.0, max(20.0, 0.70 * pts_diff + 22.0 + bonus_dyn - malus_pdm_irrealiste)), 1)
 
-    # 2. Axe Pertinence du Modèle économique vs Concurrents
+    # 2. Axe Pertinence du Modèle économique & État de l'appareil productif
     ebitda_cib = s_float(d["ebitda_cible_pct"])
     ebitda_med = float(s_meta["ebitda_median_pct"])
     ratio_ebitda = min(1.35, max(0.2, ebitda_cib / max(1.0, ebitda_med)))
     bonus_prix = 6.0 if -12.0 <= ecart_prix <= 10.0 else -6.0
-    axe_modele = round(min(95.0, max(20.0, 22.0 + ratio_ebitda * 48.0 + bonus_prix)), 1)
+    pts_outil = palier_pts("etat_outil_productif", d["palier_outil_idx"])
+    usure_pct = s_float(d["taux_usure_outil_pct"], 55.0)
+    malus_usure = 10.0 if usure_pct > 75.0 else (4.0 if usure_pct > 65.0 else 0.0)
+    # Si renouvellement de l'outil, le projet est conçu pour corriger l'usure : on neutralise le malus d'usure de départ
+    if est_renouvellement:
+        malus_usure = 0.0
+        pts_outil = min(95.0, pts_outil + 12.0)
+
+    score_modele_base = 22.0 + ratio_ebitda * 48.0 + bonus_prix
+    axe_modele = round(min(95.0, max(20.0, 0.65 * score_modele_base + 0.35 * pts_outil - malus_usure)), 1)
 
     # 3. Axe Sécurisation du Pipeline & Portefeuille clients
     pts_pipe = palier_pts("solidite_pipeline", d["palier_pipeline_idx"])
@@ -1132,17 +1233,20 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             "Équivalent capacité annuelle (k€/an)": val_sc,
         })
 
-    score_brut = round(
-        poids["marche"] * axe_marche
-        + poids["modele"] * axe_modele
-        + poids["pipeline"] * axe_pipeline
-        + poids["financement"] * axe_financement
-        + poids["ia"] * axe_ia,
-        1,
-    )
-
+    # Contrôles de cohérence (incluant le piège de fuite en avant sur outil obsolète)
     red_flags: List[str] = []
     vigilances: List[str] = []
+
+    part_renouv = s_float(d["part_capex_renouvellement_pct"])
+    if est_conquete and (usure_pct >= 70.0 or d["palier_outil_idx"] <= 1) and part_renouv < 30.0:
+        red_flags.append(
+            f"Fuite en avant commerciale sur outil obsolète : projet orienté conquête/développement alors que l'usure de l'outil atteint {usure_pct:.0f} % "
+            f"(Palier N{d['palier_outil_idx']+1}) avec seulement {part_renouv:.0f} % de CAPEX dédié au renouvellement."
+        )
+    elif (usure_pct >= 65.0 or d["palier_outil_idx"] <= 1) and not est_renouvellement and part_renouv < 40.0:
+        vigilances.append(
+            f"Vigilance outil de production : usure à {usure_pct:.0f} % et part renouvellement à {part_renouv:.0f} % sur un projet non centré sur le renouvellement."
+        )
 
     if impasse_residuelle_ke > max(30.0, besoin_brut_ke * 0.10):
         red_flags.append(
@@ -1150,7 +1254,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         )
     if ebitda_cib <= 0.0:
         red_flags.append(f"Modèle d'exploitation déficitaire à terme (EBITDA cible {ebitda_cib:.1f} % <= 0 %).")
-    if pdm_cible_pct > 45.0:
+    if not est_renouvellement and pdm_cible_pct > 45.0:
         red_flags.append(
             f"Hypothèse commerciale irréaliste : part de marché cible ({pdm_cible_pct:.1f} % du SAM) excessive face aux {d['nb_concurrents_directs']} concurrents."
         )
@@ -1163,7 +1267,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         vigilances.append(
             f"Levier d'endettement post-opération élevé : gearing de {gearing_apres_op_x:.2f}x supérieur au repère prudentiel ({gearing_max:.2f}x)."
         )
-    if tcac_cible_pct > (croiss_m + 10.0):
+    if not est_renouvellement and tcac_cible_pct > (croiss_m + 10.0):
         vigilances.append(
             f"Croissance annuelle visée (+{tcac_cible_pct:.1f} %/an) très supérieure à la croissance naturelle du marché (+{croiss_m:.1f} %/an)."
         )
@@ -1173,6 +1277,15 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         vigilances.append("Principe pari-passu à renforcer : co-investissement privé/partenaire inférieur à l'intervention CDC.")
     if not d["ia_souveraine_conformite_ok"]:
         vigilances.append("Gouvernance IA à mettre en conformité (solutions souveraines, RGPD, AI Act et supervision humaine).")
+
+    score_brut = round(
+        poids["marche"] * axe_marche
+        + poids["modele"] * axe_modele
+        + poids["pipeline"] * axe_pipeline
+        + poids["financement"] * axe_financement
+        + poids["ia"] * axe_ia,
+        1,
+    )
 
     ret_rf = round(len(red_flags) * 10.0, 1)
     ret_vig = round(min(10.0, len(vigilances) * 2.0), 1)
@@ -1187,7 +1300,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
 
     axes_5 = [
         {
-            "Axe stratégique": f"1. Profondeur de Marché & Différenciation ({int(poids['marche']*100)} %)",
+            "Axe stratégique": f"1. Profondeur de Marché & Différenciation ({int(round(poids['marche']*100))} %)",
             "Indicateurs clés": f"SAM {d['sam_adressable_me']:.1f} M€, PdM cible {pdm_cible_pct:.1f}%, {d['nb_concurrents_directs']} concurrents, Palier N{d['palier_diff_idx']+1}",
             "Dossier (/100)": axe_marche,
             "Médiane pairs (/100)": mediane_vals[0],
@@ -1195,15 +1308,15 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             "Écart vs Pairs": f"{axe_marche - mediane_vals[0]:+.1f} pt",
         },
         {
-            "Axe stratégique": f"2. Pertinence du Modèle Économique ({int(poids['modele']*100)} %)",
-            "Indicateurs clés": f"EBITDA cible {ebitda_cib:.1f}% (pairs {ebitda_med:.1f}%), tarif {cli_tarif:.1f} vs {ref_tarif:.1f} ({ecart_prix:+.1f}%)",
+            "Axe stratégique": f"2. Modèle Économique & Appareil Productif ({int(round(poids['modele']*100))} %)",
+            "Indicateurs clés": f"EBITDA {ebitda_cib:.1f}% (pairs {ebitda_med:.1f}%), usure outil {usure_pct:.0f}% (renouv. {part_renouv:.0f}%)",
             "Dossier (/100)": axe_modele,
             "Médiane pairs (/100)": mediane_vals[1],
             "Top 10% (/100)": etalon_vals[1],
             "Écart vs Pairs": f"{axe_modele - mediane_vals[1]:+.1f} pt",
         },
         {
-            "Axe stratégique": f"3. Sécurisation Pipeline & Clients ({int(poids['pipeline']*100)} %)",
+            "Axe stratégique": f"3. Sécurisation Pipeline & Clients ({int(round(poids['pipeline']*100))} %)",
             "Indicateurs clés": f"Récurrence {rec_pct:.0f}% (pairs {s_meta['recurrence_mediane_pct']:.0f}%), Top 3 clients {conc_top3:.0f}%",
             "Dossier (/100)": axe_pipeline,
             "Médiane pairs (/100)": mediane_vals[2],
@@ -1211,7 +1324,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             "Écart vs Pairs": f"{axe_pipeline - mediane_vals[2]:+.1f} pt",
         },
         {
-            "Axe stratégique": f"4. Couverture du Gap Financier & Gearing ({int(poids['financement']*100)} %)",
+            "Axe stratégique": f"4. Couverture du Gap Financier & Gearing ({int(round(poids['financement']*100))} %)",
             "Indicateurs clés": f"Gap non servi {gap_non_servi_ke:.0f} k€, couverture {couverture_pct:.0f}%, Gearing {gearing_apres_op_x:.2f}x",
             "Dossier (/100)": axe_financement,
             "Médiane pairs (/100)": mediane_vals[3],
@@ -1219,7 +1332,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             "Écart vs Pairs": f"{axe_financement - mediane_vals[3]:+.1f} pt",
         },
         {
-            "Axe stratégique": f"5. Adaptation Métiers & Prospective IA ({int(poids['ia']*100)} %)",
+            "Axe stratégique": f"5. Adaptation Métiers & Prospective IA ({int(round(poids['ia']*100))} %)",
             "Indicateurs clés": f"{etp_exposes_ia:.1f} ETP accompagnés ({pct_etp_exposes:.0f}%), budget IA {investissement_total_ia_ke:.0f} k€",
             "Dossier (/100)": axe_ia,
             "Médiane pairs (/100)": mediane_vals[4],
@@ -1279,9 +1392,9 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             "detail": f"Gap non servi : {gap_non_servi_ke:.0f} k€ | Haut de bilan mobilisé : {total_haut_bilan_mobilise_ke:.0f} k€",
         },
         {
-            "libelle": "Réalisme commercial (PdM cible <= 35 % du SAM & modèle EBITDA > 0)",
-            "validee": pdm_cible_pct <= 35.0 and ebitda_cib > 0.0,
-            "detail": f"PdM cible : {pdm_cible_pct:.2f} % du SAM ({d['sam_adressable_me']:.1f} M€) | EBITDA : {ebitda_cib:.1f} %",
+            "libelle": "Cohérence entre nature de l'investissement, outil productif & marché",
+            "validee": (est_renouvellement or pdm_cible_pct <= 35.0) and ebitda_cib > 0.0 and not (est_conquete and usure_pct >= 70.0 and part_renouv < 30.0),
+            "detail": f"Nature : {nat_inv.split(' (')[0]} • Usure outil : {usure_pct:.0f}% • EBITDA : {ebitda_cib:.1f}%",
         },
         {
             "libelle": "Anticipation de la transformation IA & données de marché sourcées",
@@ -1315,37 +1428,42 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
     df_proj = pd.DataFrame(rows_proj)
 
     poids_resume = (
-        f"{int(poids['marche']*100)}% Marché, {int(poids['modele']*100)}% Modèle, "
-        f"{int(poids['pipeline']*100)}% Pipeline, {int(poids['financement']*100)}% Financement, {int(poids['ia']*100)}% IA"
+        f"{int(round(poids['marche']*100))}% Marché, {int(round(poids['modele']*100))}% Modèle/Outil, "
+        f"{int(round(poids['pipeline']*100))}% Pipeline, {int(round(poids['financement']*100))}% Financement, {int(round(poids['ia']*100))}% IA"
     )
+    mode_poids_txt = "personnalisée" if d.get("poids_personnalises") else "sectorielle de référence"
     explication_note = (
-        f"Socle pondéré ({poids_resume}) = {score_brut:.1f}/100 "
+        f"Pondération {mode_poids_txt} ({poids_resume}) -> socle brut {score_brut:.1f}/100 "
         f"- retenues risques ({total_ret:.1f} pt : Red Flags -{ret_rf:.1f}, Vigilances -{ret_vig:.1f}, Sources -{ret_prv:.1f})"
         + (" -> PLAFONNÉ À 59/100 pour point de blocage majeur." if plafond_actif else f" = {score_final:.1f}/100.")
     )
 
+    per_court = d["perimetre_etude"].split(". ")[1].split(" (")[0]
     synthese_retenir = (
-        f"• MARCHÉ & TARIFICATION : « {d['nom_etude']} » ({d['secteur']} • {d['region']} — {d['zone_chalandise']}) vise {ca_cible:.0f} k€ à {horizon} ans (+{tcac_cible_pct:.1f} %/an), soit {pdm_cible_pct:.2f} % du marché adressable SAM ({d['sam_adressable_me']:.1f} M€). Tarif pratiqué : {cli_tarif:.1f} {s_meta['unite_tarif']} ({ecart_prix:+.1f} % vs repère concurrentiel {ref_tarif:.1f}).\n"
-        f"• MODÈLE ÉCONOMIQUE VS PAIRS : EBITDA cible de {ebitda_cib:.1f} % (médiane France : {ebitda_med:.1f} %), récurrence des revenus à {rec_pct:.0f} % et poids du Top 3 clients à {conc_top3:.0f} %.\n"
-        f"• BESOIN DE FINANCEMENT NON SERVI (GEARING) : Sur un besoin total de {besoin_brut_ke:.0f} k€, l'offre bancaire classique laisse un gap non servi de {gap_non_servi_ke:.0f} k€ (sans haut de bilan, le gearing monterait à {gearing_sans_haut_bilan_x:.2f}x contre {gearing_med:.2f}x observé). L'apport haut de bilan ({total_haut_bilan_mobilise_ke:.0f} k€ dont {ticket_cdc:.0f} k€ CDC) ramène le gearing à {gearing_apres_op_x:.2f}x.\n"
-        f"• TRANSFORMATION IA DES MÉTIERS : {etp_exposes_ia:.1f} ETP ({pct_etp_exposes:.0f} % des effectifs) concernés à 3-5 ans, requérant {investissement_total_ia_ke:.0f} k€ (formation {budget_form_ia_ke:.0f} k€ + outillage {budget_equip_ia_ke:.0f} k€) pour dégager +{gain_prod_pondere_pct:.1f} % de capacité opérationnelle (~{equivalent_etp_redeployable:.1f} ETP équivalents) -> Avis « {statut} » ({score_final:.1f}/100)."
+        f"• PÉRIMÈTRE & NATURE D'INVESTISSEMENT : « {d['nom_etude']} » ({per_court} • {d['secteur']} • {d['region']}). Finalité : {nat_inv} (usure outil constatée : {usure_pct:.0f} %, part renouvellement : {part_renouv:.0f} %).\n"
+        f"• MARCHÉ & MODÈLE VS PAIRS : CA {ca_t0:.0f} -> {ca_cible:.0f} k€ à {horizon} ans (PdM cible {pdm_cible_pct:.2f} % du SAM de {d['sam_adressable_me']:.1f} M€) ; EBITDA cible {ebitda_cib:.1f} % (médiane France : {ebitda_med:.1f} %) ; tarif {cli_tarif:.1f} vs {ref_tarif:.1f} ({ecart_prix:+.1f} %).\n"
+        f"• BESOIN DE FINANCEMENT NON SERVI (GEARING) : Sur {besoin_brut_ke:.0f} k€ de besoin brut, le gap non servi par la banque atteint {gap_non_servi_ke:.0f} k€ (gearing sans haut de bilan : {gearing_sans_haut_bilan_x:.2f}x vs {gearing_med:.2f}x de médiane). L'apport haut de bilan ({total_haut_bilan_mobilise_ke:.0f} k€ dont {ticket_cdc:.0f} k€ CDC) ramène le gearing à {gearing_apres_op_x:.2f}x.\n"
+        f"• TRANSFORMATION IA DES MÉTIERS : {etp_exposes_ia:.1f} ETP ({pct_etp_exposes:.0f} %) concernés à 3-5 ans, budget formation + outillage de {investissement_total_ia_ke:.0f} k€, gain de capacité estimé à +{gain_prod_pondere_pct:.1f} % (~{equivalent_etp_redeployable:.1f} ETP) -> Avis « {statut} » ({score_final:.1f}/100)."
     )
 
     c_mar = str(d.get("commentaire_marche") or "").strip() or "RAS"
     c_fin = str(d.get("commentaire_financement") or "").strip() or "RAS"
     c_ia = str(d.get("commentaire_ia") or "").strip() or "RAS"
+    motif_p = str(d.get("motif_poids_custom") or "").strip()
+    ligne_poids = f"Motif pondération personnalisée : {motif_p}" if (d.get("poids_personnalises") and motif_p) else f"Justification pondération sectorielle : {s_meta['justification_poids']}"
 
     diag_defaut = (
-        f"- Cadrage : {d['type_mission']} | Secteur {d['secteur']} (NAF {d['code_naf']}) sur {d['zone_chalandise']} ({d['region']}). Sources : {s_meta['source_stat']}.\n"
-        f"- Profondeur de marché, prix & concurrence : TAM {d['tam_zone_me']:.1f} M€, SAM {d['sam_adressable_me']:.1f} M€, PdM cible {pdm_cible_pct:.2f} % ({ca_t0:.0f} -> {ca_cible:.0f} k€), tarif {cli_tarif:.1f} vs {ref_tarif:.1f} ({ecart_prix:+.1f} %). Note marché : {c_mar}\n"
-        f"- Financement non servi & Gearing : besoin brut {besoin_brut_ke:.0f} k€ (dont {d['besoin_bfr_immat_montee_ke']:.0f} k€ immatériel/BFR peu bancarisable), dette accordée {dette_banque_new:.0f} k€, gap non servi = {gap_non_servi_ke:.0f} k€. Gearing post-opération : {gearing_apres_op_x:.2f}x. Note financement : {c_fin}\n"
-        f"- Impact de l'IA sur les métiers ({d['scenario_ia']}) : {etp_exposes_ia:.1f} ETP à accompagner, enveloppe formation/équipement de {investissement_total_ia_ke:.0f} k€, gain de capacité estimé à {valeur_capacite_redeployable_ke_an:.0f} k€/an. Note IA : {c_ia}"
+        f"- Cadrage : {d['perimetre_etude']} | {d['type_mission']} | {d['secteur']} (NAF {d['code_naf']}) sur {d['zone_chalandise']}.\n"
+        f"- {ligne_poids}\n"
+        f"- Marché & Outil productif : TAM {d['tam_zone_me']:.1f} M€, SAM {d['sam_adressable_me']:.1f} M€, PdM cible {pdm_cible_pct:.2f} %, finalité '{nat_inv}', usure outil {usure_pct:.0f} % (renouvellement {part_renouv:.0f} %). Note marché : {c_mar}\n"
+        f"- Financement non servi & Gearing : besoin brut {besoin_brut_ke:.0f} k€, gap non servi {gap_non_servi_ke:.0f} k€, gearing post-opération {gearing_apres_op_x:.2f}x. Note financement : {c_fin}\n"
+        f"- Impact IA ({d['scenario_ia']}) : {etp_exposes_ia:.1f} ETP accompagnés, budget {investissement_total_ia_ke:.0f} k€, capacité dégagée +{gain_prod_pondere_pct:.1f} %. Note IA : {c_ia}"
     )
 
     recos_defaut = (
-        f"- [Positionnement & Pipeline] Sécuriser la montée en charge vers {ca_cible:.0f} k€ par des conventions pluriannuelles et maintenir la concentration Top 3 sous {seuil_conc:.0f} %.\n"
-        f"- [Structuration financière] Couvrir le gap non servi ({gap_non_servi_ke:.0f} k€) par intervention en fonds propres / quasi-fonds propres en pari-passu afin de préserver un gearing soutenable ({gearing_apres_op_x:.2f}x <= {gearing_max:.2f}x).\n"
-        f"- [Feuille de route IA & Compétences] Budgéter {budget_form_ia_ke:.0f} k€ de formation (mobilisation OPCO / FNE) et {budget_equip_ia_ke:.0f} k€ d'outillage IA souverain conforme AI Act avec supervision humaine."
+        f"- [Cohérence investissement & outil] Vérifier l'adéquation entre la finalité ({nat_inv}), l'état de l'outil productif (usure {usure_pct:.0f} %) et la part de CAPEX consacrée au renouvellement ({part_renouv:.0f} %).\n"
+        f"- [Structuration financière] Couvrir le gap non servi ({gap_non_servi_ke:.0f} k€) via fonds propres / quasi-fonds propres en pari-passu pour maintenir un gearing <= {gearing_max:.2f}x.\n"
+        f"- [Feuille de route IA & Compétences] Déployer {budget_form_ia_ke:.0f} k€ de formation et {budget_equip_ia_ke:.0f} k€ d'outillage IA souverain (AI Act + supervision humaine)."
     )
 
     diag_ret = str(d.get("diagnostic_editable") or "").strip() or diag_defaut
@@ -1355,13 +1473,13 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
 
     avis_defaut = (
         f"{NOM_SOLUTION} — NOTE DE SYNTHÈSE STRATÉGIQUE, MARCHÉ, FINANCEMENT & IA\n"
-        f"Mission : {d['nom_etude']} — {d['secteur']} ({d['region']})\n"
+        f"Étude : {d['nom_etude']} — {d['secteur']} ({d['region']})\n"
         f"Orientation : « {statut} » — Score sectoriel : {score_final:.1f}/100 ({ecart_seuil:+.1f} pt vs seuil 65 ; {ecart_pairs:+.1f} pt vs médiane pairs).\n"
         f"Règle d'évaluation : {explication_note}\n\n"
-        f"1. Analyse de marché, benchmark des modèles, gearing & prospective IA :\n{diag_ret}\n\n"
-        f"2. Points de blocage identifiés (Red Flags) : {rf_txt}\n"
-        f"3. Points de vigilance opérationnels : {vig_txt}\n\n"
-        f"4. Recommandations stratégiques & calibrage financier :\n{recos_ret}\n\n"
+        f"1. Diagnostic complet :\n{diag_ret}\n\n"
+        f"2. Points de blocage (Red Flags) : {rf_txt}\n"
+        f"3. Points de vigilance : {vig_txt}\n\n"
+        f"4. Recommandations :\n{recos_ret}\n\n"
         f"{MENTION_IDENTITE}"
     )
     avis_ret = str(d.get("avis_editable") or "").strip() or avis_defaut
@@ -1369,6 +1487,8 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "s_meta": s_meta,
         "g_meta": g_meta,
+        "poids_actifs": poids,
+        "poids_resume": poids_resume,
         "ecart_prix": ecart_prix,
         "score_median_pairs": score_median_pairs,
         "ecart_pairs": ecart_pairs,
@@ -1416,37 +1536,40 @@ def build_excel_sectoriel(d: Dict[str, Any], b: Dict[str, Any]) -> bytes:
     buf = io.BytesIO()
     df_synth = pd.DataFrame([{
         "Étude / Cible": d["nom_etude"],
+        "Périmètre": d["perimetre_etude"],
         "Type de mission": d["type_mission"],
-        "Famille": d["famille_cible"],
         "Secteur": d["secteur"],
-        "Code NAF": d["code_naf"],
         "Région": d["region"],
-        "Zone d'analyse": d["zone_chalandise"],
-        "TAM Zone (M€)": d["tam_zone_me"],
+        "Nature investissement": d["nature_investissement"],
+        "Usure outil productif (%)": d["taux_usure_outil_pct"],
+        "Part renouvellement CAPEX (%)": d["part_capex_renouvellement_pct"],
         "SAM adressable (M€)": d["sam_adressable_me"],
-        "CA actuel (k€)": d["ca_actuel_ke"],
-        "CA cible (k€)": d["ca_cible_horizon_ke"],
         "Part de marché cible (%)": b["pdm_cible_pct"],
-        "Tarif client": d["tarif_client_unitaire"],
-        "Tarif concurrents réf.": d["tarif_concurrent_ref"],
-        "Écart tarifaire (%)": b["ecart_prix"],
-        "Besoin total projet (k€)": b["besoin_brut_ke"],
         "Gap financier non servi (k€)": b["gap_non_servi_ke"],
-        "Haut de bilan mobilisé (k€)": b["total_haut_bilan_mobilise_ke"],
         "Gearing post-opération (x)": b["gearing_apres_op_x"],
-        "ETP exposés IA": b["etp_exposes_ia"],
-        "Budget Formation + Équipement IA (k€)": b["investissement_total_ia_ke"],
+        "Budget IA (k€)": b["investissement_total_ia_ke"],
+        "Pondérations appliquées": b["poids_resume"],
         "Score Sectoriel (/100)": b["score_final"],
         "Médiane Pairs (/100)": b["score_median_pairs"],
         "Orientation": b["statut"],
     }])
-    df_open = pd.DataFrame(d["echantillon_acteurs"]) if d["echantillon_acteurs"] else pd.DataFrame([{"Info": "Aucun échantillon Open Data chargé dans cette session"}])
+    df_poids = pd.DataFrame([{
+        "Secteur": d["secteur"],
+        "Marché (%)": int(round(b["poids_actifs"]["marche"] * 100)),
+        "Modèle & Outil (%)": int(round(b["poids_actifs"]["modele"] * 100)),
+        "Pipeline (%)": int(round(b["poids_actifs"]["pipeline"] * 100)),
+        "Financement (%)": int(round(b["poids_actifs"]["financement"] * 100)),
+        "IA (%)": int(round(b["poids_actifs"]["ia"] * 100)),
+        "Justification des poids": d.get("motif_poids_custom") if d.get("poids_personnalises") else b["s_meta"]["justification_poids"],
+    }])
+    df_open = pd.DataFrame(d["echantillon_acteurs"]) if d["echantillon_acteurs"] else pd.DataFrame([{"Info": "Aucun échantillon Open Data chargé"}])
     df_mod = pd.DataFrame(b["s_meta"]["modeles_types"])
     df_lex = pd.DataFrame([{"Concept": t, "Définition": dfn, "Point clé": ret} for t, dfn, ret in LEXIQUE_SECTORIEL])
 
     with pd.ExcelWriter(buf, engine="openpyxl") as writer:
         df_synth.to_excel(writer, sheet_name="Synthese_Strategique", index=False)
         pd.DataFrame(b["axes_5"]).to_excel(writer, sheet_name="5_Axes_Evaluation", index=False)
+        df_poids.to_excel(writer, sheet_name="Justification_Ponderations", index=False)
         pd.DataFrame(b["comparatif_pairs"]).to_excel(writer, sheet_name="Benchmark_Ratios_France", index=False)
         df_mod.to_excel(writer, sheet_name="Panorama_Modeles_Existants", index=False)
         pd.DataFrame(b["tableau_scenarios_ia"]).to_excel(writer, sheet_name="Scenarios_Prospective_IA", index=False)
@@ -1461,6 +1584,7 @@ def build_tbi_sectoriel_html(d: Dict[str, Any], b: Dict[str, Any]) -> str:
     nom = html.escape(d["nom_etude"])
     sect_h = html.escape(d["secteur"])
     zone_h = html.escape(f"{d['region']} — {d['zone_chalandise']}")
+    nat_h = html.escape(d["nature_investissement"])
 
     lignes_axes = []
     for ax in b["axes_5"]:
@@ -1504,6 +1628,7 @@ def build_tbi_sectoriel_html(d: Dict[str, Any], b: Dict[str, Any]) -> str:
     avis_html = "<br><br>".join(html.escape(p).replace("\n", "<br>") for p in b["avis_retenu"].split("\n\n"))
     surtitre_hdr = html.escape(NOM_SOLUTION.upper())
     statut_hdr = html.escape(b["statut"])
+    just_poids_h = html.escape(b["s_meta"]["justification_poids"])
     mention_ftr = html.escape(MENTION_IDENTITE)
     date_jour = date.today().isoformat()
 
@@ -1522,9 +1647,9 @@ def build_tbi_sectoriel_html(d: Dict[str, Any], b: Dict[str, Any]) -> str:
 </style></head><body>
   <div class="hdr">
     <div>
-      <div style="font-size:10px;color:#fde68a;font-weight:700;text-transform:uppercase;">SÉRIE ARCHÉTYPE • {surtitre_hdr} — ÉTUDE DE MARCHÉ, GEARING &amp; PROSPECTIVE IA</div>
+      <div style="font-size:10px;color:#fde68a;font-weight:700;text-transform:uppercase;">SÉRIE ARCHÉTYPE • {surtitre_hdr} — RAPPORT STRATÉGIQUE</div>
       <div style="font-size:18px;font-weight:800;margin:3px 0;">{nom}</div>
-      <div style="color:#dbeafe;">{sect_h} • {zone_h}</div>
+      <div style="color:#dbeafe;">{sect_h} • {zone_h} • Finalité : {nat_h}</div>
     </div>
     <div style="text-align:right;">
       <div style="font-size:22px;font-weight:800;">{b['score_final']:.1f} / 100</div>
@@ -1535,6 +1660,10 @@ def build_tbi_sectoriel_html(d: Dict[str, Any], b: Dict[str, Any]) -> str:
   <div class="box" style="background:#eff6ff;border-color:#93c5fd;">
     <h2>À retenir — Synthèse exécutive</h2>
     <div>{synthese_html}</div>
+  </div>
+  <div class="box">
+    <h2>Fondement des coefficients de pondération</h2>
+    <div>{just_poids_h} ({html.escape(b['poids_resume'])})</div>
   </div>
   <div class="box" style="background:#fff;">
     <h2>Évaluation stratégique sur 5 axes (Dossier vs Médiane des pairs vs Top 10 %)</h2>
@@ -1554,7 +1683,7 @@ def build_tbi_sectoriel_html(d: Dict[str, Any], b: Dict[str, Any]) -> str:
 
 
 # =============================================================================
-# INITIALISATION & BARRE LATÉRALE INTUITIVE
+# INITIALISATION & BARRE LATÉRALE
 # =============================================================================
 inject_archetype_styles()
 
@@ -1599,7 +1728,8 @@ vue_active = st.sidebar.radio(
 
 with st.sidebar.expander("Créer une nouvelle étude (France entière)"):
     with st.form("form_new_sect"):
-        new_nom = st.text_input("Titre de l'étude / Projet", placeholder="Ex. Étude Tiers-Lieu Occitanie")
+        new_nom = st.text_input("Titre de l'étude / Projet", placeholder="Ex. Étude Foncière Tiers-Lieu Bretagne")
+        new_per = st.selectbox("Périmètre de la mission", options=PERIMETRES_ETUDE)
         new_fam = st.selectbox("Famille de secteur", options=list(SECTEURS_REFERENTIEL.keys()))
         new_reg = st.selectbox("Région", options=REGIONS_FRANCE, index=2)
         new_dep = st.text_input("Code département (ex. 35, 69, 31)", value="35")
@@ -1608,6 +1738,7 @@ with st.sidebar.expander("Créer une nouvelle étude (France entière)"):
             st.session_state.etudes_sect.append(sanitize_etude({
                 "id": nid,
                 "nom_etude": new_nom.strip(),
+                "perimetre_etude": new_per,
                 "famille_cible": new_fam,
                 "region": new_reg,
                 "departement_code": new_dep.strip() or "35",
@@ -1618,10 +1749,10 @@ with st.sidebar.expander("Créer une nouvelle étude (France entière)"):
 
 with st.sidebar.expander("Mode d'emploi en 4 étapes"):
     st.markdown(
-        "**Onglet 1 (Marché) :** choisissez le secteur, cliquez sur l'assistant TAM/SAM puis renseignez le CA et le tarif du client.\n\n"
-        "**Onglet 2 (Modèle & Gearing) :** saisissez la marge cible et les besoins du projet pour calculer le *financement non servi*.\n\n"
-        "**Onglet 3 (Métiers & IA) :** choisissez un scénario à 3-5 ans pour chiffrer les budgets formation et outillage IA.\n\n"
-        "**Onglet 4 (Livrables) :** lisez la synthèse face aux pairs et téléchargez l'Excel ouvert (`.xlsx`) et le rapport A4."
+        "**Onglet 1 (Marché & Poids) :** choisissez le périmètre (cible ou filière), le secteur, la justification des poids, l'assistant TAM/SAM et les tarifs.\n\n"
+        "**Onglet 2 (Outil & Gearing) :** précisez la nature de l'investissement, l'état de l'outil productif, le pipeline et le gap financier non servi.\n\n"
+        "**Onglet 3 (Métiers & IA) :** simulez l'impact à 3-5 ans sur les postes, la formation et l'outillage.\n\n"
+        "**Onglet 4 (Livrables) :** consultez la synthèse et téléchargez l'Excel ouvert (`.xlsx`) et le rapport A4."
     )
 
 st.sidebar.markdown("---")
@@ -1634,25 +1765,23 @@ st.sidebar.caption(MENTION_IDENTITE)
 if vue_active == "Référentiel Sectoriel, Barèmes & Lexique":
     render_archetype_banner(
         "Référentiel statistique national, Barèmes & Lexique",
-        "Tailles de marché nationales, tarifs unitaires médians, ratios financiers français et définitions pédagogiques.",
+        "Tailles de marché nationales, fondement des pondérations, ratios financiers français et définitions.",
     )
 
     st.subheader("1. Échelle de décision du Score Sectoriel (/ 100)")
     st.dataframe(pd.DataFrame(TABLE_SEUILS_SECT), use_container_width=True)
 
-    st.subheader("2. Base de données de référence — Tailles nationales, Tarifs médians & Ratios par secteur")
+    st.subheader("2. Base de référence sectorielle & Justification des pondérations")
     rows_ref = []
     for fam_k, sec_dict in SECTEURS_REFERENTIEL.items():
         for sec_k, sm in sec_dict.items():
+            pw = sm["poids"]
             rows_ref.append({
                 "Secteur": sec_k,
-                "NAF": sm["naf_defaut"],
-                "Marché France (M€)": sm["marche_national_me"],
-                "Tarif médian France": f"{sm['tarif_median_fr']} ({sm['unite_tarif']})",
-                "Croissance (%/an)": sm["croissance_marche_an_pct"],
+                "Poids (Ma/Mo/Pi/Fi/IA)": f"{int(pw['marche']*100)}/{int(pw['modele']*100)}/{int(pw['pipeline']*100)}/{int(pw['financement']*100)}/{int(pw['ia']*100)}%",
+                "Justification des poids": sm["justification_poids"],
                 "EBITDA médian (%)": sm["ebitda_median_pct"],
                 "Gearing médian (x)": sm["gearing_median_x"],
-                "Récurrence CA (%)": sm["recurrence_mediane_pct"],
                 "Sources": sm["source_stat"],
             })
     st.dataframe(pd.DataFrame(rows_ref), use_container_width=True)
@@ -1661,6 +1790,7 @@ if vue_active == "Référentiel Sectoriel, Barèmes & Lexique":
     rows_pal = []
     titres_p = {
         "diff_concurrentielle": "Avantage comparatif & Différenciation",
+        "etat_outil_productif": "État opérationnel de l'appareil de production",
         "solidite_pipeline": "Sécurisation du Pipeline & Portefeuille",
         "maturite_ia": "Maturité de gouvernance & déploiement IA",
     }
@@ -1669,7 +1799,7 @@ if vue_active == "Référentiel Sectoriel, Barèmes & Lexique":
             rows_pal.append({"Dimension": tp, "Critère objectif": desc, "Points (/100)": pts})
     st.dataframe(pd.DataFrame(rows_pal), use_container_width=True)
 
-    st.subheader("4. Lexique pédagogique (Marché, Finance & IA)")
+    st.subheader("4. Lexique pédagogique (Périmètre, Outil productif, Finance & IA)")
     for terme, dfn, ret in LEXIQUE_SECTORIEL:
         st.markdown(f"**{terme}**  \n{dfn}  \n*{ret}*")
         st.markdown("---")
@@ -1681,11 +1811,7 @@ if vue_active == "Référentiel Sectoriel, Barèmes & Lexique":
 elif vue_active == "Vue Portefeuille (Comparatif multi-études)":
     render_archetype_banner(
         f"{NOM_SOLUTION} — Vue Portefeuille (Comparatif multi-études)",
-        "Comparez côte à côte vos différents projets ou études sectorielles (part de marché, gap financier non servi, gearing, budget IA).",
-    )
-    st.info(
-        "**À quoi sert cet écran ?** Il réunit toutes vos études enregistrées pour hiérarchiser d'un coup d'œil les dossiers "
-        "selon leur solidité de marché (/100), leur écart à la médiane française et le montant de financement non servi à couvrir."
+        "Comparez côte à côte vos études et cibles (nature d'investissement, part de marché, gap non servi, gearing, budget IA).",
     )
     rows_pf = []
     for i, it in enumerate(st.session_state.etudes_sect):
@@ -1693,13 +1819,12 @@ elif vue_active == "Vue Portefeuille (Comparatif multi-études)":
         ev = evaluer_etude_sectorielle(ds)
         rows_pf.append({
             "Étude / Cible": ds["nom_etude"],
-            "Secteur": ds["secteur"],
-            "Région": ds["region"],
-            "SAM (M€)": ds["sam_adressable_me"],
+            "Périmètre": ds["perimetre_etude"].split(". ")[1].split(" (")[0],
+            "Finalité": ds["nature_investissement"].split(" (")[0],
+            "Usure outil (%)": ds["taux_usure_outil_pct"],
             "PdM cible (%)": ev["pdm_cible_pct"],
             "Gap non servi (k€)": ev["gap_non_servi_ke"],
             "Gearing après op. (x)": ev["gearing_apres_op_x"],
-            "Budget IA (k€)": ev["investissement_total_ia_ke"],
             "Score (/100)": ev["score_final"],
             "Médiane Pairs (/100)": ev["score_median_pairs"],
             "Orientation": ev["statut"],
@@ -1711,7 +1836,7 @@ elif vue_active == "Vue Portefeuille (Comparatif multi-études)":
 
 
 # =============================================================================
-# VUE 1 : ÉTUDE DE MARCHÉ, BENCHMARK MODÈLES, GEARING & PROSPECTIVE IA
+# VUE 1 : ÉTUDE DE MARCHÉ, OUTIL/MODÈLE, GEARING & PROSPECTIVE IA
 # =============================================================================
 else:
     idx_d = next((i for i, x in enumerate(st.session_state.etudes_sect) if x["id"] == st.session_state.active_sect_id), 0)
@@ -1731,24 +1856,31 @@ else:
     )
 
     t1, t2, t3, t4 = st.tabs([
-        "1. Cadrage, Open Data & Taille de Marché",
-        "2. Modèles, Pipeline & Financement Non Servi",
+        "1. Cadrage, Pondérations & Marché",
+        "2. Outil Productif, Modèles & Gearing",
         "3. Prospective IA sur les Métiers (3-5 ans)",
         "4. Synthèse Stratégique & Livrables",
     ])
 
     # -------------------------------------------------------------------------
-    # ONGLET 1 : CADRAGE LISIBLE, OPEN DATA ANTI-429 & ASSISTANTS TAM/SAM + PRIX
+    # ONGLET 1 : CADRAGE (CIBLE VS FILIÈRE), FONDEMENT DES POIDS & MARCHÉ
     # -------------------------------------------------------------------------
     with t1:
-        with st.expander(" Guide pratique de cet onglet — Qu'est-ce qui est automatique vs saisi par vous ?", expanded=False):
+        with st.expander(" Guide pratique de cet onglet — Périmètre d'étude, pondérations et marché", expanded=False):
             st.markdown(
-                "- **Ce que l'outil pré-calcule pour vous :** les ratios médians français du secteur, le tarif unitaire médian national, la liste des acteurs INSEE sur le département (Étape B) et une estimation automatique de la taille du marché **TAM / SAM** selon le poids économique INSEE de la région (Étape C).\n"
-                "- **Ce que vous renseignez d'après le dossier du client :** son chiffre d'affaires actuel (`T0`), le chiffre d'affaires qu'il vise dans son business plan, la durée de son plan (`3 à 10 ans`) et son propre tarif unitaire."
+                "- **Entité Cible vs Filière :** précisez si vous analysez un dossier précis avant prise de participation ou une étude sectorielle de filière (panorama, modèles, besoins non servis et IA).\n"
+                "- **Justification des poids :** chaque secteur a une clé de pondération expliquée par sa structure économique. Vous pouvez l'afficher en détail ou l'ajuster dans le tiroir dédié en motivant votre choix."
             )
 
-        st.subheader("Étape A — Cadrage de la mission, Taille de la cible & Territoire")
-        # Disposition aérée sur 2 colonnes larges : plus aucun texte tronqué !
+        st.subheader("Étape A — Cadrage du périmètre, Secteur, Gabarit & Territoire")
+        d["perimetre_etude"] = st.radio(
+            "0. Nature de la mission (cible d'investissement vs étude de filière) :",
+            PERIMETRES_ETUDE,
+            index=PERIMETRES_ETUDE.index(d["perimetre_etude"]),
+            horizontal=True,
+            key=f"s1_per_{d['id']}",
+        )
+
         fams_k = list(SECTEURS_REFERENTIEL.keys())
         r1a, r1b = st.columns(2)
         new_f = r1a.selectbox("1. Grande famille sectorielle", fams_k, index=fams_k.index(d["famille_cible"]), key=f"s1_fam_{d['id']}")
@@ -1760,6 +1892,7 @@ else:
             d["code_naf"] = sm0["naf_defaut"]
             d["tarif_concurrent_ref"] = float(sm0["tarif_median_fr"])
             d["tarif_client_unitaire"] = float(sm0["tarif_median_fr"])
+            d["poids_personnalises"] = False
             st.rerun()
 
         secs_k = list(SECTEURS_REFERENTIEL[d["famille_cible"]].keys())
@@ -1770,35 +1903,62 @@ else:
             d["code_naf"] = sm_n["naf_defaut"]
             d["tarif_concurrent_ref"] = float(sm_n["tarif_median_fr"])
             d["tarif_client_unitaire"] = float(sm_n["tarif_median_fr"])
+            d["poids_personnalises"] = False
             st.rerun()
 
         r2a, r2b = st.columns(2)
         d["type_mission"] = r2a.selectbox("3. Format de l'étude", TYPES_MISSION, index=TYPES_MISSION.index(d["type_mission"]), key=f"s1_tm_{d['id']}")
         gabs_k = list(GABARITS_CIBLE.keys())
-        d["gabarit"] = r2b.selectbox("4. Stade de maturité & Gabarit de la structure étudiée", gabs_k, index=gabs_k.index(d["gabarit"]), key=f"s1_gab_{d['id']}")
+        d["gabarit"] = r2b.selectbox("4. Stade de maturité & Gabarit de référence", gabs_k, index=gabs_k.index(d["gabarit"]), key=f"s1_gab_{d['id']}")
 
         r3a, r3b, r3c = st.columns([1.1, 0.6, 1.5])
         d["region"] = r3a.selectbox("5. Région (France entière)", REGIONS_FRANCE, index=REGIONS_FRANCE.index(d["region"]), key=f"s1_reg_{d['id']}")
-        d["departement_code"] = r3b.text_input("6. N° Département", value=str(d["departement_code"]), help="Ex. 35, 59, 69, 974. Sert à filtrer la base INSEE ci-dessous.", key=f"s1_dep_{d['id']}")
+        d["departement_code"] = r3b.text_input("6. N° Département", value=str(d["departement_code"]), key=f"s1_dep_{d['id']}")
         d["zone_chalandise"] = r3c.text_input("7. Libellé précis de la zone de chalandise", value=str(d["zone_chalandise"]), key=f"s1_zon_{d['id']}")
 
         s_meta = SECTEURS_REFERENTIEL[d["famille_cible"]][d["secteur"]]
         g_meta_ui = GABARITS_CIBLE[d["gabarit"]]
+        b_poids_chk = evaluer_etude_sectorielle(d)
+
         st.info(
-            f"**Règle financière liée à la taille choisie :** {g_meta_ui['explication']}  \n"
-            f"**Moyennes françaises de référence pour ce secteur ({s_meta['source_stat']}) :** "
-            f"Croissance du marché `+{s_meta['croissance_marche_an_pct']}%/an` • "
-            f"Rentabilité brute (EBITDA) `{s_meta['ebitda_median_pct']}%` • "
-            f"Endettement moyen (Gearing) `{s_meta['gearing_median_x']}x` • "
-            f"Revenus récurrents d'une année sur l'autre `{s_meta['recurrence_mediane_pct']:.0f}%`."
+            f"**Règle financière liée au gabarit :** {g_meta_ui['explication']}  \n"
+            f"**Pondération active ({b_poids_chk['poids_resume']}) :** {s_meta['justification_poids']}  \n"
+            f"**Repères médians France ({s_meta['source_stat']}) :** Croissance `+{s_meta['croissance_marche_an_pct']}%/an` • "
+            f"EBITDA `{s_meta['ebitda_median_pct']}%` • Gearing `{s_meta['gearing_median_x']}x` • Récurrence `{s_meta['recurrence_mediane_pct']:.0f}%`."
         )
 
+        with st.expander("Fondement des coefficients de pondération & Option d'ajustement expert"):
+            st.markdown(
+                "| Axe | Critère structurel qui détermine son poids | Source d'objectivation |\n"
+                "| :--- | :--- | :--- |\n"
+                "| **1. Marché** | Exposition à la concurrence locale & élasticité de la demande | INSEE / observatoires filières |\n"
+                "| **2. Modèle & Outil** | Sensibilité aux marges, coûts d'exploitation et état de l'outil productif | Banque de France FIBEN / ANC |\n"
+                "| **3. Pipeline** | Part des contrats pluriannuels, conventions ou récurrence clients | Commande publique / OPCO / DREES |\n"
+                "| **4. Financement** | Besoin en fonds propres/quasi-FP, BFR et capacité d'endettement (*gearing*) | Ratios financiers sectoriels |\n"
+                "| **5. IA & Métiers** | Exposition des postes et compétences aux outils d'IA à 3-5 ans | DARES / référentiels métiers |"
+            )
+            d["poids_personnalises"] = st.checkbox(
+                "Personnaliser manuellement les coefficients de pondération (recalculés sur base 100 %)",
+                value=bool(d.get("poids_personnalises", False)),
+                key=f"s1_pw_chk_{d['id']}",
+            )
+            if d["poids_personnalises"]:
+                pc = d["poids_custom"]
+                p_c1, p_c2, p_c3, p_c4, p_c5 = st.columns(5)
+                pc["marche"] = p_c1.slider("Marché", 5, 50, int(round(pc["marche"] * 100)), 5, key=f"pw_m_{d['id']}") / 100.0
+                pc["modele"] = p_c2.slider("Modèle/Outil", 5, 50, int(round(pc["modele"] * 100)), 5, key=f"pw_mo_{d['id']}") / 100.0
+                pc["pipeline"] = p_c3.slider("Pipeline", 5, 50, int(round(pc["pipeline"] * 100)), 5, key=f"pw_pi_{d['id']}") / 100.0
+                pc["financement"] = p_c4.slider("Financement", 5, 50, int(round(pc["financement"] * 100)), 5, key=f"pw_fi_{d['id']}") / 100.0
+                pc["ia"] = p_c5.slider("IA", 5, 50, int(round(pc["ia"] * 100)), 5, key=f"pw_ia_{d['id']}") / 100.0
+                d["motif_poids_custom"] = st.text_input(
+                    "Justification de la pondération personnalisée (tracée dans les livrables) :",
+                    value=str(d.get("motif_poids_custom", "")),
+                    placeholder="Ex. Enjeu dominant sur le financement de la modernisation d'atelier (25 %) et l'IA pédagogique (25 %)…",
+                    key=f"pw_mot_{d['id']}",
+                )
+
         st.markdown("---")
-        st.subheader("Étape B — Recensement des acteurs sur le département (Open Data INSEE + Mode secours intégré)")
-        st.caption(
-            "Interroge la base officielle de l'État (`recherche-entreprises.api.gouv.fr`). Si les serveurs partagés de Streamlit "
-            "subissent une limitation temporaire (`HTTP 429`), l'outil bascule automatiquement sur une estimation statistique INSEE sans jamais bloquer votre étude."
-        )
+        st.subheader("Étape B — Recensement des acteurs sur le département (Open Data INSEE + Secours intégré)")
         od1, od2, od3, od4 = st.columns([0.8, 1.2, 0.9, 1.1])
         d["code_naf"] = od1.text_input("Code NAF (ex. 85.59A)", value=str(d["code_naf"]), key=f"s1_naf_{d['id']}")
         mot_cle_od = od2.text_input("Filtre mot-clé (facultatif)", value="", placeholder="Ex. réemploi, soudure, crèche…", key=f"s1_qod_{d['id']}")
@@ -1809,7 +1969,6 @@ else:
                 d["echantillon_acteurs"] = lignes_od
                 d["total_open_data_zone"] = tot_od
                 if tot_od > 0:
-                    # On estime les concurrents directs significatifs (~25 % des inscrits NAF hors micro-structures inactives)
                     d["nb_concurrents_directs"] = max(2, min(120, int(round(tot_od * 0.25))))
                 st.success(f"Connexion directe INSEE réussie : {tot_od} établissement(s) actif(s) trouvé(s) sur le département.")
                 st.rerun()
@@ -1820,7 +1979,7 @@ else:
                 d["nb_concurrents_directs"] = max(3, min(60, int(round(tot_sec * 0.25))))
                 st.warning(
                     f"L'API publique de l'État limite momentanément les requêtes depuis l'IP partagée Streamlit ({err_od}). "
-                    f"Un panel statistique sectoriel calibré sur la région {d['region']} (~{tot_sec} établissements estimés) a été chargé pour poursuivre sans interruption."
+                    f"Un panel statistique sectoriel calibré sur la région {d['region']} (~{tot_sec} établissements estimés) a été chargé."
                 )
                 st.rerun()
 
@@ -1840,12 +1999,9 @@ else:
 
         st.markdown("---")
         st.subheader("Étape C — Dimensionnement du Marché (Assistant TAM / SAM) & Tarification")
-
-        # Sous-bloc 1 : Assistant TAM / SAM guidé
-        st.markdown("##### 1. Assistant d'estimation de la taille du marché local (TAM & SAM)")
         st.caption(
-            f"Marché national français de la filière *{d['secteur']}* : **{s_meta['marche_national_me']:.0f} M€/an** • "
-            f"Poids économique INSEE de la région *{d['region']}* : **{POIDS_REGIONS_INSEE[d['region']]*100:.1f} %**."
+            f"Marché national de la filière *{d['secteur']}* : **{s_meta['marche_national_me']:.0f} M€/an** • "
+            f"Poids économique INSEE de *{d['region']}* : **{POIDS_REGIONS_INSEE[d['region']]*100:.1f} %**."
         )
         as1, as2, as3 = st.columns([1.3, 1.3, 0.8])
         zones_list = list(ECHELLES_ZONE_GEO.keys())
@@ -1861,101 +2017,41 @@ else:
             st.rerun()
 
         m1, m2, m3, m4 = st.columns(4)
-        d["tam_zone_me"] = m1.number_input(
-            "Marché total zone — TAM (M€)",
-            min_value=0.5,
-            value=float(d["tam_zone_me"]),
-            step=2.0,
-            help="Dépense annuelle totale de toute la filière sur la zone géographique choisie.",
-            key=f"s1_tam_{d['id']}",
-        )
-        d["sam_adressable_me"] = m2.number_input(
-            "Marché adressable — SAM (M€)",
-            min_value=0.2,
-            value=float(d["sam_adressable_me"]),
-            step=1.0,
-            help="Sous-partie du TAM correspondant exactement à la spécialité métier de votre client.",
-            key=f"s1_sam_{d['id']}",
-        )
-        d["ca_actuel_ke"] = m3.number_input(
-            "CA / Produits actuels du client (k€)",
-            min_value=0.0,
-            value=float(d["ca_actuel_ke"]),
-            step=100.0,
-            help="Chiffre d'affaires ou budget d'exploitation actuel à T0 (en milliers d'euros).",
-            key=f"s1_cat0_{d['id']}",
-        )
-        d["ca_cible_horizon_ke"] = m4.number_input(
-            "CA visé par le client à terme (k€)",
-            min_value=50.0,
-            value=float(d["ca_cible_horizon_ke"]),
-            step=100.0,
-            help="Chiffre d'affaires inscrit à la dernière année du Business Plan étudié.",
-            key=f"s1_cacib_{d['id']}",
-        )
+        d["tam_zone_me"] = m1.number_input("Marché total zone — TAM (M€)", min_value=0.5, value=float(d["tam_zone_me"]), step=2.0, key=f"s1_tam_{d['id']}")
+        d["sam_adressable_me"] = m2.number_input("Marché adressable — SAM (M€)", min_value=0.2, value=float(d["sam_adressable_me"]), step=1.0, key=f"s1_sam_{d['id']}")
+        d["ca_actuel_ke"] = m3.number_input("CA / Produits actuels T0 (k€)", min_value=0.0, value=float(d["ca_actuel_ke"]), step=100.0, key=f"s1_cat0_{d['id']}")
+        d["ca_cible_horizon_ke"] = m4.number_input("CA visé à terme (k€)", min_value=50.0, value=float(d["ca_cible_horizon_ke"]), step=100.0, key=f"s1_cacib_{d['id']}")
 
-        # Sous-bloc 2 : Calculateur tarifaire avec barème national pré-rempli
-        st.markdown("##### 2. Comparaison tarifaire (barème national pré-rempli modifiable) & Concurrence")
-        st.caption(f"Unité métier utilisée : **{s_meta['unite_tarif']}** — *{s_meta['source_tarif']}*")
+        st.markdown("##### Comparaison tarifaire (barème national pré-rempli modifiable) & Concurrence")
+        st.caption(f"Unité métier : **{s_meta['unite_tarif']}** — *{s_meta['source_tarif']}*")
         pr1, pr2, pr3, pr4 = st.columns(4)
-        d["tarif_client_unitaire"] = pr1.number_input(
-            f"Tarif du client ({s_meta['unite_tarif'].split(' (')[0]})",
-            min_value=0.1,
-            value=float(d["tarif_client_unitaire"]),
-            step=1.0,
-            help="Saisissez le prix moyen pratiqué ou prévu par la structure étudiée.",
-            key=f"s1_tcli_{d['id']}",
-        )
-        d["tarif_concurrent_ref"] = pr2.number_input(
-            "Tarif concurrents (pré-rempli médiane France)",
-            min_value=0.1,
-            value=float(d["tarif_concurrent_ref"]),
-            step=1.0,
-            help=f"Pré-rempli à {s_meta['tarif_median_fr']} d'après les statistiques nationales. Remplacez-le si vous avez relevé les prix des concurrents locaux.",
-            key=f"s1_tref_{d['id']}",
-        )
-        d["nb_concurrents_directs"] = pr3.number_input(
-            "Nb de concurrents directs locaux",
-            0,
-            500,
-            int(d["nb_concurrents_directs"]),
-            1,
-            help="Nombre d'acteurs proposant réellement la même offre sur la même zone de chalandise.",
-            key=f"s1_nbc_{d['id']}",
-        )
-        d["horizon_ans"] = pr4.number_input(
-            "Durée du Business Plan (années)",
-            3,
-            10,
-            int(d["horizon_ans"]),
-            1,
-            help="Nombre d'années entre le CA actuel et le CA visé (généralement 3 ou 5 ans).",
-            key=f"s1_hor_{d['id']}",
-        )
+        d["tarif_client_unitaire"] = pr1.number_input("Tarif cible / client", min_value=0.1, value=float(d["tarif_client_unitaire"]), step=1.0, key=f"s1_tcli_{d['id']}")
+        d["tarif_concurrent_ref"] = pr2.number_input("Tarif concurrents (réf. France)", min_value=0.1, value=float(d["tarif_concurrent_ref"]), step=1.0, key=f"s1_tref_{d['id']}")
+        d["nb_concurrents_directs"] = pr3.number_input("Concurrents directs locaux", 0, 500, int(d["nb_concurrents_directs"]), 1, key=f"s1_nbc_{d['id']}")
+        d["horizon_ans"] = pr4.number_input("Horizon plan (années)", 3, 10, int(d["horizon_ans"]), 1, key=f"s1_hor_{d['id']}")
 
         ec_live = round(((d["tarif_client_unitaire"] - d["tarif_concurrent_ref"]) / max(0.01, d["tarif_concurrent_ref"])) * 100.0, 1)
         pdm_live = round((d["ca_cible_horizon_ke"] / max(100.0, d["sam_adressable_me"] * 1000.0)) * 100.0, 2)
         k_m1, k_m2, k_m3 = st.columns(3)
-        k_m1.metric("Écart tarifaire calculé vs concurrence", f"{ec_live:+.1f} %", "Moins cher / social" if ec_live <= 0 else "Plus cher / premium", delta_color="off")
+        k_m1.metric("Écart tarifaire vs concurrence", f"{ec_live:+.1f} %", "Tarif compétitif / social" if ec_live <= 0 else "Tarif supérieur", delta_color="off")
         k_m2.metric("Part de marché visée (CA cible / SAM)", f"{pdm_live:.2f} %", "Réaliste (<= 25 %)" if pdm_live <= 25.0 else "Élevée / ambitieuse", delta_color="off")
-        lbl_cr = f"Croissance annuelle du secteur sur la zone (% — France : +{s_meta['croissance_marche_an_pct']}%)"
+        lbl_cr = f"Croissance annuelle du marché (% — France : +{s_meta['croissance_marche_an_pct']}%)"
         d["croissance_marche_locale_pct"] = k_m3.slider(lbl_cr, -5.0, 20.0, float(d["croissance_marche_locale_pct"]), 0.5, key=f"s1_crm_{d['id']}")
 
         opts_diff = [x[0] for x in PALIERS_SECTORIELS["diff_concurrentielle"]]
-        sel_diff = st.selectbox("3. Palier objectif de différenciation face aux concurrents :", opts_diff, index=int(d["palier_diff_idx"]), key=f"s1_pdiff_{d['id']}")
+        sel_diff = st.selectbox("Palier objectif de différenciation face aux concurrents :", opts_diff, index=int(d["palier_diff_idx"]), key=f"s1_pdiff_{d['id']}")
         d["palier_diff_idx"] = opts_diff.index(sel_diff)
-        d["preuves_terrain_ok"] = st.checkbox("Données vérifiées (bilans, devis concurrents ou sources publiques documentées)", value=bool(d["preuves_terrain_ok"]), key=f"s1_prv_{d['id']}")
-        d["commentaire_marche"] = st.text_area("Observations de l'auditeur sur le marché et la concurrence :", value=str(d["commentaire_marche"]), height=70, key=f"s1_cm_{d['id']}")
+        d["preuves_terrain_ok"] = st.checkbox("Données vérifiées (bilans, relevés tarifaires ou sources publiques documentées)", value=bool(d["preuves_terrain_ok"]), key=f"s1_prv_{d['id']}")
+        d["commentaire_marche"] = st.text_area("Commentaire Marché & Concurrence :", value=str(d["commentaire_marche"]), height=70, key=f"s1_cm_{d['id']}")
 
     # -------------------------------------------------------------------------
-    # ONGLET 2 : BENCHMARK DES MODÈLES, PIPELINE & BESOIN DE FINANCEMENT NON SERVI
+    # ONGLET 2 : NATURE INVESTISSEMENT, OUTIL PRODUCTIF, MODÈLES & GEARING
     # -------------------------------------------------------------------------
     with t2:
-        with st.expander(" Guide pratique de cet onglet — Comment lire le benchmark et le 'Gap de financement' ?", expanded=False):
+        with st.expander(" Guide pratique — Nature de l'investissement, usure de l'outil & 'Financing Gap'", expanded=False):
             st.markdown(
-                "- **Section 1 (Automatique) :** vous donne les modèles juridiques et économiques types qui existent dans ce secteur en France, avec leurs forces et limites.\n"
-                "- **Section 2 (Modèle du client) :** comparez la rentabilité prévue par le client (*EBITDA*), sa part de chiffre d'affaires récurrent et le poids de ses 3 plus gros clients aux moyennes françaises.\n"
-                "- **Section 3 (Simulateur de financement non servi) :** entrez le coût du projet et ce que la banque accepte de prêter. L'outil calcule **combien il manque** (*Financing Gap*) et comment l'intervention en haut de bilan (CDC + co-investisseurs) rééquilibre le ratio d'endettement (*Gearing*)."
+                "- **Nature de l'investissement & Outil productif :** indiquez si l'opération finance le **renouvellement/modernisation** de l'appareil de production ou un **plan de développement / conquête de nouveaux marchés**, ainsi que le **taux d'usure** des immobilisations (`Amortissements cumulés / Immobilisations brutes`). Si l'outil est vieillissant (`>= 70 %`) et que le projet cherche avant tout à conquérir de nouveaux marchés sans renouveler l'outil, l'alerte de **fuite en avant** s'active.\n"
+                "- **Besoin de financement non servi & Gearing :** compare ce que la banque accepte de prêter aux besoins totaux pour isoler le montant à couvrir en haut de bilan (fonds propres / quasi-fonds propres)."
             )
 
         s_meta_2 = SECTEURS_REFERENTIEL[d["famille_cible"]][d["secteur"]]
@@ -1963,69 +2059,99 @@ else:
         st.dataframe(pd.DataFrame(s_meta_2["modeles_types"]), use_container_width=True)
 
         st.markdown("---")
-        st.subheader("2. Solidité du modèle économique de la cible & Sécurisation commerciale")
+        st.subheader("2. Nature de l'investissement, État de l'appareil productif & Modèle économique")
+        ni1, ni2, ni3 = st.columns([1.3, 1.0, 1.0])
+        d["nature_investissement"] = ni1.selectbox(
+            "Finalité dominante de l'investissement / prise de participation :",
+            NATURES_INVESTISSEMENT,
+            index=NATURES_INVESTISSEMENT.index(d["nature_investissement"]),
+            key=f"s2_nat_{d['id']}",
+        )
+        d["taux_usure_outil_pct"] = ni2.slider(
+            "Taux d'usure des immobilisations (%)",
+            0.0,
+            100.0,
+            float(d["taux_usure_outil_pct"]),
+            2.0,
+            help="Amortissements cumulés / Immobilisations brutes. Au-delà de 70 %, l'outil de production est nettement vieillissant.",
+            key=f"s2_usure_{d['id']}",
+        )
+        d["part_capex_renouvellement_pct"] = ni3.slider(
+            "Part du CAPEX dédiée au renouvellement (%)",
+            0.0,
+            100.0,
+            float(d["part_capex_renouvellement_pct"]),
+            5.0,
+            help="Part de l'enveloppe d'investissement servant à remplacer ou moderniser l'outil existant plutôt qu'à créer des capacités nouvelles.",
+            key=f"s2_pren_{d['id']}",
+        )
+
+        opts_out = [x[0] for x in PALIERS_SECTORIELS["etat_outil_productif"]]
+        sel_out = st.selectbox("Palier objectif d'état opérationnel de l'outil de production actuel :", opts_out, index=int(d["palier_outil_idx"]), key=f"s2_pout_{d['id']}")
+        d["palier_outil_idx"] = opts_out.index(sel_out)
+
         mp1, mp2, mp3 = st.columns(3)
-        lbl_eb = f"Marge d'EBITDA visée (% du CA — médiane France : {s_meta_2['ebitda_median_pct']}%)"
-        d["ebitda_cible_pct"] = mp1.slider(lbl_eb, -10.0, 60.0, float(d["ebitda_cible_pct"]), 0.5, help="Excédent Brut d'Exploitation / Chiffre d'affaires à maturité.", key=f"s2_eb_{d['id']}")
-        lbl_rec = f"CA récurrent / déjà conventionné (% — médiane France : {s_meta_2['recurrence_mediane_pct']:.0f}%)"
-        d["part_revenus_recurrents_pct"] = mp2.slider(lbl_rec, 0.0, 100.0, float(d["part_revenus_recurrents_pct"]), 2.0, help="Part du chiffre d'affaires sécurisée d'une année sur l'autre.", key=f"s2_rec_{d['id']}")
-        lbl_top3 = f"Poids des 3 premiers clients/financeurs (% — médiane : {s_meta_2['concentration_top3_median_pct']:.0f}%)"
-        d["concentration_top3_pct"] = mp3.slider(lbl_top3, 5.0, 100.0, float(d["concentration_top3_pct"]), 1.0, help="Plus ce chiffre est bas, moins la structure dépend d'un seul donneur d'ordres.", key=f"s2_top3_{d['id']}")
+        lbl_eb = f"Marge d'EBITDA visée (% du CA — pairs : {s_meta_2['ebitda_median_pct']}%)"
+        d["ebitda_cible_pct"] = mp1.slider(lbl_eb, -10.0, 60.0, float(d["ebitda_cible_pct"]), 0.5, key=f"s2_eb_{d['id']}")
+        lbl_rec = f"CA récurrent / sécurisé (% — pairs : {s_meta_2['recurrence_mediane_pct']:.0f}%)"
+        d["part_revenus_recurrents_pct"] = mp2.slider(lbl_rec, 0.0, 100.0, float(d["part_revenus_recurrents_pct"]), 2.0, key=f"s2_rec_{d['id']}")
+        lbl_top3 = f"Poids du Top 3 clients/financeurs (% — pairs : {s_meta_2['concentration_top3_median_pct']:.0f}%)"
+        d["concentration_top3_pct"] = mp3.slider(lbl_top3, 5.0, 100.0, float(d["concentration_top3_pct"]), 1.0, key=f"s2_top3_{d['id']}")
 
         opts_pip = [x[0] for x in PALIERS_SECTORIELS["solidite_pipeline"]]
-        sel_pip = st.selectbox("Palier objectif de visibilité du carnet de commandes :", opts_pip, index=int(d["palier_pipeline_idx"]), key=f"s2_ppip_{d['id']}")
+        sel_pip = st.selectbox("Palier objectif de sécurisation du pipeline / carnet de commandes :", opts_pip, index=int(d["palier_pipeline_idx"]), key=f"s2_ppip_{d['id']}")
         d["palier_pipeline_idx"] = opts_pip.index(sel_pip)
 
         st.markdown("---")
-        st.subheader("3. Calcul du Besoin de Financement Non Servi ('Financing Gap') & Gearing")
+        st.subheader("3. Besoin de Financement Non Servi ('Financing Gap') & Gearing")
         fn1, fn2, fn3 = st.columns(3)
         with fn1:
-            st.markdown("**A. Coût du projet à financer**")
-            d["besoin_capex_corporel_ke"] = st.number_input("Investissements matériels / travaux (k€)", min_value=0.0, value=float(d["besoin_capex_corporel_ke"]), step=50.0, help="Murs, aménagements, machines, véhicules (facilement financés par les banques).", key=f"s2_cap_{d['id']}")
-            d["besoin_bfr_immat_montee_ke"] = st.number_input("BFR de montée en charge & immatériel (k€)", min_value=0.0, value=float(d["besoin_bfr_immat_montee_ke"]), step=50.0, help="Trésorerie de démarrage, recrutements, ingénierie, logiciel (très peu financés par les banques).", key=f"s2_bfr_{d['id']}")
+            st.markdown("**A. Besoins du plan**")
+            d["besoin_capex_corporel_ke"] = st.number_input("CAPEX corporel / travaux / machines (k€)", min_value=0.0, value=float(d["besoin_capex_corporel_ke"]), step=50.0, key=f"s2_cap_{d['id']}")
+            d["besoin_bfr_immat_montee_ke"] = st.number_input("BFR montée en charge & immatériel (k€)", min_value=0.0, value=float(d["besoin_bfr_immat_montee_ke"]), step=50.0, key=f"s2_bfr_{d['id']}")
             d["apport_autofin_subv_ke"] = st.number_input("Autofinancement & subventions acquises (k€)", min_value=0.0, value=float(d["apport_autofin_subv_ke"]), step=25.0, key=f"s2_sub_{d['id']}")
         with fn2:
-            st.markdown("**B. Bilan actuel & Prêt bancaire**")
-            d["fonds_propres_existants_ke"] = st.number_input("Fonds propres / associatifs actuels (k€)", min_value=0.0, value=float(d["fonds_propres_existants_ke"]), step=50.0, key=f"s2_fp0_{d['id']}")
-            d["dette_existante_ke"] = st.number_input("Dettes bancaires actuelles (k€)", min_value=0.0, value=float(d["dette_existante_ke"]), step=50.0, key=f"s2_dt0_{d['id']}")
-            d["dette_bancaire_accordee_ke"] = st.number_input("Nouveau prêt bancaire accordé / réaliste (k€)", min_value=0.0, value=float(d["dette_bancaire_accordee_ke"]), step=50.0, key=f"s2_dtn_{d['id']}")
+            st.markdown("**B. Bilan actuel & Dette bancaire**")
+            d["fonds_propres_existants_ke"] = st.number_input("Fonds propres / associatifs T0 (k€)", min_value=0.0, value=float(d["fonds_propres_existants_ke"]), step=50.0, key=f"s2_fp0_{d['id']}")
+            d["dette_existante_ke"] = st.number_input("Dettes bancaires MLT T0 (k€)", min_value=0.0, value=float(d["dette_existante_ke"]), step=50.0, key=f"s2_dt0_{d['id']}")
+            d["dette_bancaire_accordee_ke"] = st.number_input("Nouvelle dette bancaire mobilisable (k€)", min_value=0.0, value=float(d["dette_bancaire_accordee_ke"]), step=50.0, key=f"s2_dtn_{d['id']}")
         with fn3:
-            st.markdown("**C. Apports Haut de Bilan (FP / Quasi-FP)**")
-            d["ticket_cdc_envisage_ke"] = st.number_input("Ticket CDC / Banque des Territoires (k€)", min_value=0.0, value=float(d["ticket_cdc_envisage_ke"]), step=50.0, help="Mettre 0 k€ s'il s'agit d'une mission privée sans intervention CDC.", key=f"s2_cdc_{d['id']}")
-            d["co_investisseur_pari_passu_ke"] = st.number_input("Co-investisseurs / associés / France Active (k€)", min_value=0.0, value=float(d["co_investisseur_pari_passu_ke"]), step=50.0, key=f"s2_coi_{d['id']}")
+            st.markdown("**C. Haut de Bilan (FP / Quasi-FP)**")
+            d["ticket_cdc_envisage_ke"] = st.number_input("Ticket CDC / Banque des Territoires (k€)", min_value=0.0, value=float(d["ticket_cdc_envisage_ke"]), step=50.0, key=f"s2_cdc_{d['id']}")
+            d["co_investisseur_pari_passu_ke"] = st.number_input("Co-investisseurs / associés / partenaires (k€)", min_value=0.0, value=float(d["co_investisseur_pari_passu_ke"]), step=50.0, key=f"s2_coi_{d['id']}")
 
         b_f = evaluer_etude_sectorielle(d)
         gf1, gf2, gf3, gf4 = st.columns(4)
-        gf1.metric("Besoin externe net", f"{b_f['besoin_net_externe_ke']:.0f} k€", f"Sur {b_f['besoin_brut_ke']:.0f} k€ de projet", delta_color="off")
-        gf2.metric("Gap non servi par les banques", f"{b_f['gap_non_servi_ke']:.0f} k€", f"Couvert par {b_f['total_haut_bilan_mobilise_ke']:.0f} k€ de haut bilan", delta_color="off")
+        gf1.metric("Besoin externe net", f"{b_f['besoin_net_externe_ke']:.0f} k€", f"Sur {b_f['besoin_brut_ke']:.0f} k€ bruts", delta_color="off")
+        gf2.metric("Gap non servi par les banques", f"{b_f['gap_non_servi_ke']:.0f} k€", f"Haut de bilan : {b_f['total_haut_bilan_mobilise_ke']:.0f} k€", delta_color="off")
         gf3.metric("Gearing après opération", f"{b_f['gearing_apres_op_x']:.2f} x", f"Max toléré : {b_f['g_meta']['gearing_max_tolere']:.2f}x", delta_color="off")
-        gf4.metric("Impasse résiduelle", f"{b_f['impasse_residuelle_ke']:.0f} k€", "Tour de table bouclé" if b_f["impasse_residuelle_ke"] <= 0 else "Manque à trouver", delta_color="off")
+        gf4.metric("Impasse résiduelle", f"{b_f['impasse_residuelle_ke']:.0f} k€", "Bouclé" if b_f["impasse_residuelle_ke"] <= 0 else "Manque à trouver", delta_color="off")
 
-        d["commentaire_financement"] = st.text_area("Observations sur le tour de table et les outils financiers (actions, titres participatifs/associatifs, OC) :", value=str(d["commentaire_financement"]), height=70, key=f"s2_cf_{d['id']}")
+        d["commentaire_financement"] = st.text_area("Commentaire Outil productif, Financement & Gearing :", value=str(d["commentaire_financement"]), height=70, key=f"s2_cf_{d['id']}")
 
     # -------------------------------------------------------------------------
     # ONGLET 3 : IMPACT PROSPECTIF DE L'IA SUR LES MÉTIERS (3-5 ANS)
     # -------------------------------------------------------------------------
     with t3:
-        with st.expander(" Guide pratique de cet onglet — Comment est chiffré l'impact de l'IA sur les métiers ?", expanded=False):
+        with st.expander(" Guide pratique — Simulation prospective de l'IA sur les métiers", expanded=False):
             st.markdown(
-                "- **Logique métier :** l'outil distingue les fonctions administratives/support (où l'IA automatise fortement la rédaction, la saisie et le reporting) et le cœur de métier terrain/humain (où l'IA vient en appui sans remplacer la relation humaine).\n"
-                "- **Chiffrage budgétaire automatique :** selon le scénario choisi (*Prudent*, *Central* ou *Accéléré*), l'outil calcule le nombre de salariés à accompagner, le **budget de formation** à prévoir, le **budget d'équipement logiciel sécurisé** et le **gain de capacité opérationnelle** dégagé à 3–5 ans."
+                "Estime à horizon 3-5 ans le nombre d'ETP dont le poste évolue (fonctions support/admin et cœur de métier outillable), "
+                "les budgets de formation et d'équipement nécessaires et la capacité opérationnelle redéployable."
             )
 
         st.subheader("Simulation prospective à 3–5 ans de l'impact de l'IA sur les métiers et compétences")
         ia1, ia2, ia3, ia4 = st.columns(4)
         d["etp_totaux"] = ia1.number_input("Effectif total étudié (ETP)", min_value=1.0, value=float(d["etp_totaux"]), step=2.0, key=f"s3_etp_{d['id']}")
         d["masse_salariale_ke_an"] = ia2.number_input("Masse salariale annuelle chargée (k€)", min_value=20.0, value=float(d["masse_salariale_ke_an"]), step=50.0, key=f"s3_ms_{d['id']}")
-        d["part_etp_admin_support_pct"] = ia3.slider("Part des fonctions support / admin (%)", 5.0, 70.0, float(d["part_etp_admin_support_pct"]), 1.0, key=f"s3_padm_{d['id']}")
-        d["part_etp_coeur_transformable_pct"] = ia4.slider("Part du cœur métier outillable par l'IA (%)", 5.0, 80.0, float(d["part_etp_coeur_transformable_pct"]), 1.0, key=f"s3_pco_{d['id']}")
+        d["part_etp_admin_support_pct"] = ia3.slider("Part fonctions support / admin (%)", 5.0, 70.0, float(d["part_etp_admin_support_pct"]), 1.0, key=f"s3_padm_{d['id']}")
+        d["part_etp_coeur_transformable_pct"] = ia4.slider("Part cœur métier outillable IA (%)", 5.0, 80.0, float(d["part_etp_coeur_transformable_pct"]), 1.0, key=f"s3_pco_{d['id']}")
 
         scen_list = list(SCENARIOS_IA.keys())
-        d["scenario_ia"] = st.radio("Choisissez le scénario prospectif à 3–5 ans :", scen_list, index=scen_list.index(d["scenario_ia"]), key=f"s3_scen_{d['id']}")
-        st.info(f"**Ce qu'implique ce scénario :** {SCENARIOS_IA[d['scenario_ia']]['desc']}")
+        d["scenario_ia"] = st.radio("Scénario prospectif à 3–5 ans :", scen_list, index=scen_list.index(d["scenario_ia"]), key=f"s3_scen_{d['id']}")
+        st.info(f"**Hypothèse du scénario :** {SCENARIOS_IA[d['scenario_ia']]['desc']}")
 
         opts_ia = [x[0] for x in PALIERS_SECTORIELS["maturite_ia"]]
-        sel_ia = st.selectbox("Palier objectif de maturité actuelle de la structure face à l'IA :", opts_ia, index=int(d["palier_ia_idx"]), key=f"s3_pia_{d['id']}")
+        sel_ia = st.selectbox("Palier objectif de maturité actuelle face à l'IA :", opts_ia, index=int(d["palier_ia_idx"]), key=f"s3_pia_{d['id']}")
         d["palier_ia_idx"] = opts_ia.index(sel_ia)
         d["ia_souveraine_conformite_ok"] = st.checkbox(
             "Recours privilégié à des briques d'IA souveraines / européennes conformes RGPD & AI Act avec supervision humaine",
@@ -2036,13 +2162,13 @@ else:
         b_ia = evaluer_etude_sectorielle(d)
         ik1, ik2, ik3, ik4 = st.columns(4)
         ik1.metric("Salariés dont le métier évolue", f"{b_ia['etp_exposes_ia']:.1f} ETP", f"{b_ia['pct_etp_exposes']:.0f} % de l'équipe", delta_color="off")
-        ik2.metric("Budget Formation IA à prévoir", f"{b_ia['budget_form_ia_ke']:.1f} k€", "Finançable OPCO / plan interne", delta_color="off")
-        ik3.metric("Budget Outillage & Licences IA", f"{b_ia['budget_equip_ia_ke']:.1f} k€", "Solutions sécurisées", delta_color="off")
-        ik4.metric("Gain de temps / capacité métier", f"+{b_ia['gain_prod_pondere_pct']:.1f} %", f"Équivalent ~{b_ia['equivalent_etp_redeployable']:.1f} ETP ({b_ia['valeur_capacite_redeployable_ke_an']:.0f} k€/an)", delta_color="off")
+        ik2.metric("Budget Formation IA à prévoir", f"{b_ia['budget_form_ia_ke']:.1f} k€", "Montée en compétences", delta_color="off")
+        ik3.metric("Budget Outillage & Licences IA", f"{b_ia['budget_equip_ia_ke']:.1f} k€", "Outillage sécurisé", delta_color="off")
+        ik4.metric("Gain de temps / capacité métier", f"+{b_ia['gain_prod_pondere_pct']:.1f} %", f"~{b_ia['equivalent_etp_redeployable']:.1f} ETP ({b_ia['valeur_capacite_redeployable_ke_an']:.0f} k€/an)", delta_color="off")
 
-        st.markdown("#### Tableau comparatif des 3 scénarios prospectifs (repris dans l'export Excel)")
+        st.markdown("#### Comparaison des 3 scénarios prospectifs IA")
         st.dataframe(pd.DataFrame(b_ia["tableau_scenarios_ia"]), use_container_width=True)
-        d["commentaire_ia"] = st.text_area("Observations sur la transformation des compétences, les opportunités et les points de vigilance éthiques :", value=str(d["commentaire_ia"]), height=70, key=f"s3_cia_{d['id']}")
+        d["commentaire_ia"] = st.text_area("Commentaire Métiers, Compétences, Opportunités & Risques IA :", value=str(d["commentaire_ia"]), height=70, key=f"s3_cia_{d['id']}")
 
     # -------------------------------------------------------------------------
     # ONGLET 4 : SYNTHÈSE STRATÉGIQUE, BENCHMARK PAIRS & LIVRABLES OUVERTS
@@ -2051,45 +2177,22 @@ else:
         b = evaluer_etude_sectorielle(d)
 
         k1, k2, k3, k4 = st.columns(4)
-        k1.metric(
-            "Score Sectoriel Global",
-            f"{b['score_final']:.1f} / 100",
-            f"{b['ecart_seuil']:+.1f} pt vs seuil 65",
-            help="Seuil de validation fixé à 65/100. Plafonné à 59/100 s'il reste une impasse financière ou un modèle déficitaire.",
-        )
-        k2.metric(
-            "Position vs Médiane France",
-            f"{b['ecart_pairs']:+.1f} pt",
-            f"Médiane secteur : {b['score_median_pairs']:.1f}/100",
-            delta_color="off",
-            help="Écart entre le dossier étudié et le score médian observé sur les acteurs français du même secteur.",
-        )
-        k3.metric(
-            "Gap Financier Non Servi",
-            f"{b['gap_non_servi_ke']:.0f} k€",
-            f"Gearing après op. : {b['gearing_apres_op_x']:.2f}x",
-            delta_color="off",
-            help="Montant que la dette bancaire seule ne couvre pas et qui justifie l'intervention en haut de bilan.",
-        )
-        k4.metric(
-            "Enveloppe Adaptation IA",
-            f"{b['investissement_total_ia_ke']:.0f} k€",
-            f"Pour {b['etp_exposes_ia']:.1f} ETP accompagnés",
-            delta_color="off",
-            help="Somme du budget formation et du budget équipement IA à horizon 3-5 ans.",
-        )
+        k1.metric("Score Sectoriel Global", f"{b['score_final']:.1f} / 100", f"{b['ecart_seuil']:+.1f} pt vs seuil 65")
+        k2.metric("Position vs Médiane France", f"{b['ecart_pairs']:+.1f} pt", f"Médiane secteur : {b['score_median_pairs']:.1f}/100", delta_color="off")
+        k3.metric("Gap Financier Non Servi", f"{b['gap_non_servi_ke']:.0f} k€", f"Gearing après op. : {b['gearing_apres_op_x']:.2f}x", delta_color="off")
+        k4.metric("Enveloppe Adaptation IA", f"{b['investissement_total_ia_ke']:.0f} k€", f"Pour {b['etp_exposes_ia']:.1f} ETP accompagnés", delta_color="off")
 
         with st.expander(" Aide à la lecture — Grille d'interprétation du Score Sectoriel (/100) et formule", expanded=False):
             st.dataframe(pd.DataFrame(TABLE_SEUILS_SECT), use_container_width=True)
             st.caption(f"**Détail du calcul :** {b['explication_note']}")
 
-        st.success("**À retenir — Synthèse exécutive pour le comité :**\n\n" + b["synthese_retenir"])
+        st.success("**À retenir — Synthèse exécutive :**\n\n" + b["synthese_retenir"])
 
         if b["plafond_actif"]:
-            st.error("Plafonnement actif (59/100 max) : au moins un point de blocage majeur (impasse de financement, EBITDA négatif ou part de marché irréaliste) doit être levé.")
+            st.error("Plafonnement actif (59/100 max) : au moins un point de blocage majeur (fuite en avant sur outil obsolète, impasse financière, EBITDA négatif ou part de marché excessive) a été détecté.")
 
         st.markdown("---")
-        st.subheader("1. Comparaison directe de la structure aux ratios médians français du secteur")
+        st.subheader("1. Positionnement de la cible face aux ratios médians français du secteur")
         st.caption(f"Sources statistiques : *{b['s_meta']['source_stat']}* • Repère Top 10 % : **{b['s_meta']['etalon_nom']}**.")
         st.dataframe(pd.DataFrame(b["comparatif_pairs"]), use_container_width=True)
 
@@ -2143,14 +2246,14 @@ else:
         if st.button("Actualiser l'analyse avec les dernières saisies", key=f"s4_rg_d_{d['id']}"):
             d["diagnostic_editable"] = b["diag_defaut"]
             st.rerun()
-        d["diagnostic_editable"] = st.text_area("1. Synthèse Marché, Modèles, Financement & IA", value=str(d["diagnostic_editable"]), height=155, key=f"s4_ta_d_{d['id']}")
+        d["diagnostic_editable"] = st.text_area("1. Synthèse Marché, Outil/Modèles, Financement & IA", value=str(d["diagnostic_editable"]), height=155, key=f"s4_ta_d_{d['id']}")
 
         if not str(d.get("recommandations_editables") or "").strip():
             d["recommandations_editables"] = b["recos_defaut"]
         if st.button("Actualiser les recommandations stratégiques", key=f"s4_rg_r_{d['id']}"):
             d["recommandations_editables"] = b["recos_defaut"]
             st.rerun()
-        d["recommandations_editables"] = st.text_area("2. Recommandations positionnement, structuration & IA", value=str(d["recommandations_editables"]), height=115, key=f"s4_ta_r_{d['id']}")
+        d["recommandations_editables"] = st.text_area("2. Recommandations positionnement, outil, structuration & IA", value=str(d["recommandations_editables"]), height=115, key=f"s4_ta_r_{d['id']}")
 
         b_fin = evaluer_etude_sectorielle(d)
         if not str(d.get("avis_editable") or "").strip():
