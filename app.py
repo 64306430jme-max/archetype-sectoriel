@@ -31,7 +31,7 @@ SIGNATURE_SOLUTION = (
 )
 MENTION_IDENTITE = (
     "Archétype Sectoriel — Études de marché flash/courtes sur cible & études sectorielles stratégiques de filière "
-    "(Entreprises, Collectivités/EPL & ESS/Formation) • Données INSEE/DARES/DREES, Gearing & Prospective IA."
+    "(Entreprises, Collectivités/EPL & ESS/Formation) • Données INSEE/DARES/DREES/OIT, Gearing & Prospective IA."
 )
 SEUIL_POSITIF = 65.0
 
@@ -131,6 +131,9 @@ GABARITS_CIBLE: Dict[str, Dict[str, Any]] = {
     },
 }
 
+SOURCE_IA_EXPOSITION_STD = "OIT (Generative AI and Jobs), DARES & France Stratégie (exposition des métiers à l'IA) ; barèmes OPCO"
+SOURCE_IA_ADOPTION_STD = "INSEE (Enquête TIC Entreprises), Baromètre France Num & Bpifrance Le Lab"
+
 SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
     "ESS, Inclusion & Formation (Périmètre Lot 6 CDC & Économie sociale)": {
         "Inclusion dans l'emploi (SIAE, EA, ESAT, STPA)": {
@@ -156,6 +159,9 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "dette_moyenne_ke": 120.0,
             "exposition_ia_admin_pct": 22.0,
             "exposition_ia_coeur_pct": 18.0,
+            "taux_adoption_ia_filiere_pct": 14.0,
+            "source_ia_exposition": SOURCE_IA_EXPOSITION_STD,
+            "source_ia_adoption": "Baromètre France Num (TPE/PME), INSEE TIC & Observatoire ESS (structures d'insertion)",
             "cout_form_ia_etp_ke": 1.4,
             "cout_equip_ia_etp_ke": 0.9,
             "etalon_nom": "Top 10 % — Groupe SIAE/EA multi-filières (réemploi, logistique, numérique inclusif)",
@@ -191,6 +197,9 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "dette_moyenne_ke": 160.0,
             "exposition_ia_admin_pct": 35.0,
             "exposition_ia_coeur_pct": 45.0,
+            "taux_adoption_ia_filiere_pct": 32.0,
+            "source_ia_exposition": "OIT (Generative AI and Jobs — métiers de l'enseignement), DARES & France Compétences",
+            "source_ia_adoption": "Baromètre France Num, INSEE TIC & études sectorielles EdTech / Formation",
             "cout_form_ia_etp_ke": 2.2,
             "cout_equip_ia_etp_ke": 1.6,
             "etalon_nom": "Top 10 % — CFA / École des métiers en tension hybride (IA pédagogique maîtrisée)",
@@ -226,6 +235,9 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "dette_moyenne_ke": 130.0,
             "exposition_ia_admin_pct": 28.0,
             "exposition_ia_coeur_pct": 22.0,
+            "taux_adoption_ia_filiere_pct": 24.0,
+            "source_ia_exposition": SOURCE_IA_EXPOSITION_STD,
+            "source_ia_adoption": "Baromètre France Num & France Tiers-Lieux (usages numériques)",
             "cout_form_ia_etp_ke": 1.3,
             "cout_equip_ia_etp_ke": 1.1,
             "etalon_nom": "Top 10 % — SCIC Tiers-Lieu productif & culturel propriétaire/emphytéote",
@@ -261,6 +273,9 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "dette_moyenne_ke": 150.0,
             "exposition_ia_admin_pct": 25.0,
             "exposition_ia_coeur_pct": 12.0,
+            "taux_adoption_ia_filiere_pct": 12.0,
+            "source_ia_exposition": "OIT (Generative AI and Jobs — métiers du soin/accompagnement), DARES & DREES",
+            "source_ia_adoption": "INSEE TIC Entreprises, Baromètre France Num & CNSA (numérique médico-social)",
             "cout_form_ia_etp_ke": 1.1,
             "cout_equip_ia_etp_ke": 0.8,
             "etalon_nom": "Top 10 % — Réseau Crèches AVIP / Médico-social solidaire à qualité renforcée",
@@ -295,6 +310,9 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "dette_moyenne_ke": 850.0,
             "exposition_ia_admin_pct": 30.0,
             "exposition_ia_coeur_pct": 15.0,
+            "taux_adoption_ia_filiere_pct": 18.0,
+            "source_ia_exposition": SOURCE_IA_EXPOSITION_STD,
+            "source_ia_adoption": SOURCE_IA_ADOPTION_STD,
             "cout_form_ia_etp_ke": 1.5,
             "cout_equip_ia_etp_ke": 1.2,
             "etalon_nom": "Top 10 % — Foncière Solidaire ESUS (habitat inclusif, pensions de famille, locaux ESS)",
@@ -331,6 +349,9 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "dette_moyenne_ke": 450.0,
             "exposition_ia_admin_pct": 32.0,
             "exposition_ia_coeur_pct": 26.0,
+            "taux_adoption_ia_filiere_pct": 21.0,
+            "source_ia_exposition": "OIT, DARES, France Stratégie & UIMM (Industrie 4.0 / IA industrielle)",
+            "source_ia_adoption": "INSEE TIC Entreprises (Industrie) & Bpifrance Le Lab (PME/ETI)",
             "cout_form_ia_etp_ke": 1.8,
             "cout_equip_ia_etp_ke": 2.1,
             "etalon_nom": "Top 10 % — PME/ETI Industrielle différenciée (contrats pluriannuels & industrie 4.0)",
@@ -365,6 +386,9 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "dette_moyenne_ke": 140.0,
             "exposition_ia_admin_pct": 45.0,
             "exposition_ia_coeur_pct": 55.0,
+            "taux_adoption_ia_filiere_pct": 48.0,
+            "source_ia_exposition": "OIT (Generative AI and Jobs), DARES, France Stratégie & Numeum",
+            "source_ia_adoption": "INSEE TIC Entreprises (Information-Communication), Numeum & Baromètre France Num",
             "cout_form_ia_etp_ke": 2.6,
             "cout_equip_ia_etp_ke": 1.9,
             "etalon_nom": "Top 10 % — Opérateur B2B / SaaS à revenus récurrents (> 75 % MRR) & offre augmentée IA",
@@ -401,6 +425,9 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "dette_moyenne_ke": 900.0,
             "exposition_ia_admin_pct": 28.0,
             "exposition_ia_coeur_pct": 16.0,
+            "taux_adoption_ia_filiere_pct": 16.0,
+            "source_ia_exposition": "OIT, DARES & DREES (métiers de la santé et du résidentiel géré)",
+            "source_ia_adoption": SOURCE_IA_ADOPTION_STD,
             "cout_form_ia_etp_ke": 1.3,
             "cout_equip_ia_etp_ke": 1.2,
             "etalon_nom": "Top 10 % — Montage dissocié Murs (Foncière) / Exploitation à taux d'effort soutenable",
@@ -435,6 +462,9 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "dette_moyenne_ke": 650.0,
             "exposition_ia_admin_pct": 34.0,
             "exposition_ia_coeur_pct": 24.0,
+            "taux_adoption_ia_filiere_pct": 22.0,
+            "source_ia_exposition": SOURCE_IA_EXPOSITION_STD,
+            "source_ia_adoption": "INSEE TIC (Hébergement-Restauration), Baromètre France Num & Atout France",
             "cout_form_ia_etp_ke": 1.2,
             "cout_equip_ia_etp_ke": 1.3,
             "etalon_nom": "Top 10 % — Équipement quatre-saisons labellisé (Clef Verte / Décret Tertiaire) multi-clientèles",
@@ -549,9 +579,9 @@ TABLE_FORMULES_CALCUL = [
     },
     {
         "Bloc": "4. Prospective IA (3-5 ans)",
-        "Indicateur": "ETP exposés, Budgets & Capacité dégagée",
-        "Formule exacte": "ETP exposés = ETP × min(0,95, (p_admin + 0,75 × p_coeur) × m_scénario) ; Budget IA = ETP exposés × (coût formation + coût équipement)",
-        "Règle / Seuil": "Multiplicateurs scénarios : 0,65 (Prudent), 1,00 (Central), 1,35 (Accéléré). Capacité dégagée = (p_admin × g_admin + p_coeur × g_coeur) × m_scénario.",
+        "Indicateur": "ETP exposés, Budgets & Maturité IA",
+        "Formule exacte": "ETP exposés = ETP × min(0,95, (p_admin + 0,75 × p_coeur) × m_scénario) ; Budget IA = ETP exposés × (coût formation + coût équipement) ; Mode Filière : Niveau IA dérivé du taux d'adoption (%)",
+        "Règle / Seuil": "Taux adoption filière -> <10% (20 pts), 10-19% (40 pts), 20-34% (60 pts), 35-54% (80 pts), >=55% (95 pts). Bonus +10 pts si cadre IA souveraine/AI Act.",
     },
     {
         "Bloc": "5. Scoring & Verrou",
@@ -578,9 +608,14 @@ TABLE_SOURCES_STATISTIQUES = [
         "Statut méthodologique & Clause de transparence": "Ordres de grandeur médians de cadrage servant au calcul a priori du besoin non servi, pondérable selon le benchmark terrain.",
     },
     {
-        "Bloc de données": "Exposition métiers & Coûts IA",
-        "Sources publiques de référence": "DARES / France Stratégie / OIT (études d'exposition des métiers à l'IA générative), barèmes OPCO",
+        "Bloc de données": "Exposition des métiers & Coûts IA (Partie haute)",
+        "Sources publiques de référence": "OIT (Generative AI and Jobs), DARES & France Stratégie (exposition des métiers à l'IA générative), barèmes OPCO",
         "Statut méthodologique & Clause de transparence": "Hypothèses paramétriques de simulation sur 3 scénarios (Prudent, Central, Accéléré), intégralement modifiables et documentées dans l'Excel ouvert.",
+    },
+    {
+        "Bloc de données": "Taux d'adoption IA par filière (Maturité Mode 2)",
+        "Sources publiques de référence": "INSEE (Enquête TIC Entreprises), Baromètre France Num & Bpifrance Le Lab",
+        "Statut méthodologique & Clause de transparence": "Objectivation du niveau de maturité IA de la filière en Mode 2, ajustable par l'analyste selon les retours du benchmark.",
     },
 ]
 
@@ -591,6 +626,11 @@ LEXIQUE_SECTORIEL: List[Tuple[str, str, str]] = [
         "À retenir : les deux modes partagent les mêmes bases statistiques françaises mais adaptent intégralement leurs indicateurs et leurs livrables.",
     ),
     (
+        "Objectivation de la maturité IA par taux d'adoption (Mode 2)",
+        "En Mode Filière, plutôt que de reposer sur une appréciation subjective, la maturité IA est dérivée du taux d'adoption réel observé dans le secteur (enquêtes INSEE TIC, France Num, Bpifrance Le Lab) et complétée par le cadre de souveraineté / AI Act.",
+        "À retenir : les sources d'exposition (OIT / DARES / France Stratégie) et d'adoption (INSEE TIC / France Num) figurent dans tous les comptes rendus.",
+    ),
+    (
         "Besoin moyen non servi a priori (Approche bilancielle) & Pondération Benchmark",
         "En Mode 2, l'outil estime d'abord un besoin non servi a priori à partir du bilan moyen sectoriel (Projet type - Autofinancement/Subventions - Capacité bancaire résiduelle liée au gearing), puis vous appliquez un coefficient de pondération (-50 % à +50 %) issu de votre benchmark terrain.",
         "À retenir : cette double étape rend le chiffrage de l'Equity Gap traçable et défendable devant le comité d'engagement.",
@@ -599,11 +639,6 @@ LEXIQUE_SECTORIEL: List[Tuple[str, str, str]] = [
         "Renouvellement de l'appareil de production vs Conquête de nouveaux marchés",
         "En Mode 1, un investissement peut viser à moderniser un outil vieillissant (taux d'usure = amortissements cumulés / immobilisations brutes > 70 %) ou à conquérir de nouveaux marchés. Financer une conquête commerciale sur un outil obsolète sans budget de renouvellement déclenche une alerte de fuite en avant.",
         "À retenir : pour un projet de modernisation, l'outil neutralise l'exigence de forte croissance du CA et juge la sécurisation de la marge (EBITDA).",
-    ),
-    (
-        "Fondement et justification des coefficients de pondération",
-        "Les poids des 5 axes sont calibrés selon les caractéristiques structurelles de chaque secteur (concurrence, intensité capitalistique, part de conventions, exposition à l'IA) et affichés avec leur justification.",
-        "À retenir : un mode expert permet d'ajuster manuellement les poids en motivant l'écart dans les livrables.",
     ),
 ]
 
@@ -783,6 +818,19 @@ def palier_pts(cle: str, idx: int) -> float:
     return float(lst[i_c][1])
 
 
+def maturite_ia_depuis_adoption(taux_pct: float) -> Tuple[int, str, float]:
+    """Convertit un taux d'adoption IA sectoriel (%) en niveau objectif (0..4, libellé, points)."""
+    if taux_pct < 10.0:
+        return 0, "Niveau 1 — Adoption embryonnaire (< 10 %)", 20.0
+    if taux_pct < 20.0:
+        return 1, "Niveau 2 — Adoption émergente (10 à 19 %)", 40.0
+    if taux_pct < 35.0:
+        return 2, "Niveau 3 — Adoption intermédiaire (20 à 34 %)", 60.0
+    if taux_pct < 55.0:
+        return 3, "Niveau 4 — Adoption avancée (35 à 54 %)", 80.0
+    return 4, "Niveau 5 — Adoption généralisée (>= 55 %)", 95.0
+
+
 def normaliser_poids(raw_p: Dict[str, Any], defaut_p: Dict[str, float]) -> Dict[str, float]:
     cles = ["marche", "modele", "pipeline", "financement", "ia"]
     vals = [max(0.0, s_float(raw_p.get(k), defaut_p[k])) for k in cles]
@@ -875,7 +923,7 @@ def requete_api_entreprises_cachee(
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "Mozilla/5.0 ArchetypeSectoriel-Analytics/2.4", "Accept": "application/json"},
+                headers={"User-Agent": "Mozilla/5.0 ArchetypeSectoriel-Analytics/2.5", "Accept": "application/json"},
             )
             with urllib.request.urlopen(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
@@ -1006,7 +1054,7 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d["co_investisseur_pari_passu_ke"] = s_float(d.get("co_investisseur_pari_passu_ke"), 250.0)
     d.setdefault("commentaire_financement", "")
 
-    # Mode 2 (Filière — Approche bilancielle a priori + Pondération benchmark)
+    # Mode 2 (Filière)
     d["palier_maturite_filiere_idx"] = max(0, min(4, s_int(d.get("palier_maturite_filiere_idx"), 3)))
     d["nb_structures_financables_filiere"] = max(1, s_int(d.get("nb_structures_financables_filiere"), 35))
     d["part_cible_cdc_filiere_pct"] = s_float(d.get("part_cible_cdc_filiere_pct"), 35.0)
@@ -1024,11 +1072,12 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     etp_fil_def = max(200, int(round(s_meta.get("etp_national_filiere", 100000) * POIDS_REGIONS_INSEE.get(d["region"], 0.05))))
     d["etp_totaux_filiere"] = max(10, s_int(d.get("etp_totaux_filiere"), etp_fil_def))
 
-    # IA
+    # IA (Exposition & Taux d'adoption filière objectivé)
     d["etp_totaux"] = s_float(d.get("etp_totaux"), 32.0)
     d["masse_salariale_ke_an"] = s_float(d.get("masse_salariale_ke_an"), 1150.0)
     d["part_etp_admin_support_pct"] = s_float(d.get("part_etp_admin_support_pct"), float(s_meta["exposition_ia_admin_pct"]))
     d["part_etp_coeur_transformable_pct"] = s_float(d.get("part_etp_coeur_transformable_pct"), float(s_meta["exposition_ia_coeur_pct"]))
+    d["taux_adoption_ia_filiere_pct"] = s_float(d.get("taux_adoption_ia_filiere_pct"), float(s_meta["taux_adoption_ia_filiere_pct"]))
     scen_keys = list(SCENARIOS_IA.keys())
     if d.get("scenario_ia") not in scen_keys:
         d["scenario_ia"] = scen_keys[1]
@@ -1066,7 +1115,7 @@ def default_etudes_sectorielles() -> List[Dict[str, Any]]:
             "gearing_soutenable_filiere_x": 0.85,
             "filiere_ponderation_bench_pct": 0.0,
             "etp_totaux_filiere": 14800,
-            "palier_ia_idx": 3,
+            "taux_adoption_ia_filiere_pct": 32.0,
             "commentaire_marche": "Forte tension sur les compétences industrielles décarbonées ; consolidation en cours des petits organismes.",
             "commentaire_financement": "Déficit structurel de haut de bilan pour les plateaux techniques et la digitalisation pédagogique (non financés par les banques).",
             "commentaire_ia": "Transformation profonde de l'ingénierie pédagogique : nécessité d'un plan régional de reskilling des formateurs.",
@@ -1228,9 +1277,10 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         * float(sc_ia["mult_adoption"]),
         1,
     )
-    pts_mat_ia = palier_pts("maturite_ia", d["palier_ia_idx"])
+
+    src_ia_exp = s_meta["source_ia_exposition"]
+    src_ia_adp = s_meta["source_ia_adoption"]
     bonus_souv = 10.0 if d["ia_souveraine_conformite_ok"] else -12.0
-    axe_ia = round(min(95.0, max(20.0, 0.80 * pts_mat_ia + 10.0 + bonus_souv)), 1)
 
     c_mar = str(d.get("commentaire_marche") or "").strip() or "RAS"
     c_fin = str(d.get("commentaire_financement") or "").strip() or "RAS"
@@ -1243,7 +1293,11 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         nb_str = max(1, s_int(d["nb_structures_financables_filiere"], 30))
         gear_fil = s_float(d["gearing_soutenable_filiere_x"], float(s_meta["gearing_median_x"]))
 
-        # Source n° 2 : Approche bilancielle Top-Down -> Valeur a priori
+        # Maturité IA objectivée par le taux d'adoption observé dans la filière
+        taux_adp_ia = s_float(d["taux_adoption_ia_filiere_pct"], float(s_meta["taux_adoption_ia_filiere_pct"]))
+        _, lbl_mat_ia_fil, pts_mat_ia_fil = maturite_ia_depuis_adoption(taux_adp_ia)
+        axe_ia = round(min(95.0, max(20.0, 0.80 * pts_mat_ia_fil + 10.0 + bonus_souv)), 1)
+
         proj_t = max(50.0, s_float(d["filiere_projet_type_ke"], float(s_meta["projet_type_ke"])))
         autof_t = max(0.0, s_float(d["filiere_autofin_subv_ke"], float(s_meta["autofin_subv_type_ke"])))
         fp_m = max(0.0, s_float(d["filiere_fp_moyen_ke"], float(s_meta["fp_moyen_ke"])))
@@ -1251,7 +1305,6 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         cap_banque_res_ke = round(max(0.0, fp_m * gear_fil - det_m), 1)
         besoin_apriori_ke = round(max(50.0, proj_t - autof_t - cap_banque_res_ke), 1)
 
-        # Pondération par le benchmark terrain
         pond_bench_pct = s_float(d["filiere_ponderation_bench_pct"], 0.0)
         gap_unit_ke = round(max(50.0, besoin_apriori_ke * (1.0 + pond_bench_pct / 100.0)), 1)
 
@@ -1326,7 +1379,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             {"Axe stratégique": f"2. Maturité & Réplicabilité des Modèles ({int(round(poids['modele']*100))} %)", "Indicateurs clés": f"Palier maturité N{d['palier_maturite_filiere_idx']+1}, {len(s_meta['modeles_types'])} archétypes benchmarkés", "Dossier (/100)": axe_modele, "Médiane pairs (/100)": mediane_vals[1], "Top 10% (/100)": etalon_vals[1], "Écart vs Pairs": f"{axe_modele - mediane_vals[1]:+.1f} pt"},
             {"Axe stratégique": f"3. Résilience & Stabilité des Financements ({int(round(poids['pipeline']*100))} %)", "Indicateurs clés": f"Récurrence sectorielle {s_meta['recurrence_mediane_pct']:.0f}%, EBITDA médian {s_meta['ebitda_median_pct']}%", "Dossier (/100)": axe_pipeline, "Médiane pairs (/100)": mediane_vals[2], "Top 10% (/100)": etalon_vals[2], "Écart vs Pairs": f"{axe_pipeline - mediane_vals[2]:+.1f} pt"},
             {"Axe stratégique": f"4. Profondeur de l'Equity Gap & Véhicules ({int(round(poids['financement']*100))} %)", "Indicateurs clés": f"Equity gap {equity_gap_filiere_me:.1f} M€ (a priori {besoin_apriori_ke:.0f} k€ {pond_bench_pct:+.0f}% bench.)", "Dossier (/100)": axe_financement, "Médiane pairs (/100)": mediane_vals[3], "Top 10% (/100)": etalon_vals[3], "Écart vs Pairs": f"{axe_financement - mediane_vals[3]:+.1f} pt"},
-            {"Axe stratégique": f"5. Transition Emplois & Compétences IA ({int(round(poids['ia']*100))} %)", "Indicateurs clés": f"{int(etp_exposes_ia)} ETP exposés ({pct_etp_exposes:.0f}%), budget filière {investissement_total_ia_me:.1f} M€", "Dossier (/100)": axe_ia, "Médiane pairs (/100)": mediane_vals[4], "Top 10% (/100)": etalon_vals[4], "Écart vs Pairs": f"{axe_ia - mediane_vals[4]:+.1f} pt"},
+            {"Axe stratégique": f"5. Transition Emplois & Compétences IA ({int(round(poids['ia']*100))} %)", "Indicateurs clés": f"Adoption IA {taux_adp_ia:.0f}%, {int(etp_exposes_ia)} ETP exposés, budget {investissement_total_ia_me:.1f} M€", "Dossier (/100)": axe_ia, "Médiane pairs (/100)": mediane_vals[4], "Top 10% (/100)": etalon_vals[4], "Écart vs Pairs": f"{axe_ia - mediane_vals[4]:+.1f} pt"},
         ]
 
         rows_proj = []
@@ -1345,25 +1398,25 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             {"libelle": f"Score d'attractivité & maturité de la filière >= {SEUIL_POSITIF:.0f}/100", "validee": score_final >= SEUIL_POSITIF, "detail": f"{score_final:.1f}/100 ({ecart_seuil:+.1f} pt vs seuil)"},
             {"libelle": "Existence de modèles économiques réplicables (Palier >= Niveau 3)", "validee": d["palier_maturite_filiere_idx"] >= 2, "detail": f"Palier N{d['palier_maturite_filiere_idx']+1} ({len(s_meta['modeles_types'])} archétypes)"},
             {"libelle": "Profondeur d'Equity Gap justifiant une thèse d'investissement (>= 2 M€)", "validee": equity_gap_filiere_me >= 2.0, "detail": f"Equity gap agrégé : {equity_gap_filiere_me:.1f} M€ (part CDC estimée : {enveloppe_cdc_me:.1f} M€)"},
-            {"libelle": "Sources statistiques vérifiées & cadre IA souveraine intégré", "validee": d["preuves_terrain_ok"] and d["ia_souveraine_conformite_ok"], "detail": f"Budget adaptation IA filière : {investissement_total_ia_me:.1f} M€"},
+            {"libelle": "Sources statistiques vérifiées & cadre IA souveraine intégré", "validee": d["preuves_terrain_ok"] and d["ia_souveraine_conformite_ok"], "detail": f"Adoption IA : {taux_adp_ia:.0f} % | Budget IA : {investissement_total_ia_me:.1f} M€"},
         ]
 
         explication_note = f"Doctrine filière ({poids_resume}) -> score brut {score_brut:.1f}/100 - retenues {total_ret:.1f} pt = {score_final:.1f}/100."
         veh_txt = " ; ".join(d["vehicules_recommandes"])
         synthese_retenir = (
-            f"• THÈSE DE FILIÈRE : « {d['nom_etude']} » ({d['secteur']} • {d['region']}) représente un marché adressable (SAM) de {d['sam_adressable_me']:.0f} M€ en croissance de +{croiss_m:.1f} %/an.\n"
+            f"• THÈSE DE FILIÈRE : « {d['nom_etude']} » ({d['secteur']} • {d['region']}) représente un marché adressable (SAM) de {d['sam_adressable_me']:.0f} M€ en croissance de +{croiss_m:.1f} %/an (sources : {s_meta['source_stat']}).\n"
             f"• EQUITY GAP AGRÉGÉ (BILANCIEL + BENCHMARK) : Besoin non servi a priori calculé à {besoin_apriori_ke:.0f} k€/structure (pondération benchmark : {pond_bench_pct:+.0f} % -> {gap_unit_ke:.0f} k€ retenus). Sur {nb_str} structures finançables, l'Equity Gap atteint {equity_gap_filiere_me:.1f} M€ (enveloppe CDC : {enveloppe_cdc_me:.1f} M€ + {enveloppe_coinv_me:.1f} M€ co-investisseurs).\n"
-            f"• PROSPECTIVE EMPLOIS & IA : Sur {etp_fil} ETP dans la filière, {int(etp_exposes_ia)} ETP ({pct_etp_exposes:.0f} %) verront leurs compétences évoluer, nécessitant {investissement_total_ia_me:.1f} M€ (formation {budget_form_ia_me:.1f} M€ + outillage {budget_equip_ia_me:.1f} M€).\n"
+            f"• PROSPECTIVE EMPLOIS & MATURITÉ IA : Taux d'adoption observé de {taux_adp_ia:.0f} % ({lbl_mat_ia_fil} — sources : {src_ia_adp}). Sur {etp_fil} ETP, {int(etp_exposes_ia)} ETP ({pct_etp_exposes:.0f} %) exposés (sources : {src_ia_exp}), budget de {investissement_total_ia_me:.1f} M€.\n"
             f"• DOCTRINE RECOMMANDÉE : « {statut} » ({score_final:.1f}/100) — Véhicules prioritaires : {veh_txt}."
         )
 
         motif_b = str(d.get("motif_ponderation_bench") or "").strip()
         ligne_b = f" ({motif_b})" if motif_b else ""
         diag_defaut = (
-            f"- Périmètre filière : {d['secteur']} sur {d['zone_chalandise']} ({d['region']}). Sources : {s_meta['source_stat']}.\n"
+            f"- Périmètre filière : {d['secteur']} sur {d['zone_chalandise']} ({d['region']}). Sources marché/bilans : {s_meta['source_stat']}.\n"
             f"- Dynamique & Modèles : TAM {d['tam_zone_me']:.0f} M€, SAM {d['sam_adressable_me']:.0f} M€, maturité Palier N{d['palier_maturite_filiere_idx']+1}. Note marché : {c_mar}\n"
             f"- Besoins de financement non servis : approche bilancielle a priori = {besoin_apriori_ke:.0f} k€ (cap. bancaire {cap_banque_res_ke:.0f} k€), pondération benchmark {pond_bench_pct:+.0f}%{ligne_b} -> {gap_unit_ke:.0f} k€ × {nb_str} structures = {equity_gap_filiere_me:.1f} M€ (part CDC : {enveloppe_cdc_me:.1f} M€). Note financement : {c_fin}\n"
-            f"- Impact IA filière ({d['scenario_ia']}) : {int(etp_exposes_ia)} ETP exposés, besoin global de {investissement_total_ia_me:.1f} M€. Note IA : {c_ia}"
+            f"- Impact & Maturité IA ({d['scenario_ia']}) : taux d'adoption {taux_adp_ia:.0f} % ({src_ia_adp}) ; {int(etp_exposes_ia)} ETP exposés ({src_ia_exp}), besoin global de {investissement_total_ia_me:.1f} M€. Note IA : {c_ia}"
         )
         recos_defaut = (
             f"- [Ciblage des modèles] Concentrer l'investissement sur les modèles hybrides réplicables et les montages dissociés (murs/exploitation).\n"
@@ -1376,7 +1429,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             f"Filière : {d['nom_etude']} ({d['region']})\n"
             f"Orientation doctrine : « {statut} » — Score filière : {score_final:.1f}/100.\n"
             f"Règle d'évaluation : {explication_note}\n"
-            f"Sources statistiques de cadrage : {s_meta['source_stat']}.\n\n"
+            f"Sources : Marché/Bilans ({s_meta['source_stat']}) | Exposition IA ({src_ia_exp}) | Adoption IA ({src_ia_adp}).\n\n"
             f"1. Panorama filière, equity gap & prospective IA :\n{diag_defaut}\n\n"
             f"2. Points de vigilance macro : {vig_str}\n\n"
             f"3. Recommandations de doctrine & véhicules d'intervention :\n{recos_defaut}\n\n"
@@ -1391,6 +1444,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             "poids_resume": poids_resume,
             "score_median_pairs": score_median_pairs,
             "ecart_pairs": ecart_pairs,
+            "lbl_mat_ia_fil": lbl_mat_ia_fil,
             "cap_banque_res_ke": cap_banque_res_ke,
             "besoin_apriori_ke": besoin_apriori_ke,
             "gap_unit_retenu_ke": gap_unit_ke,
@@ -1423,6 +1477,9 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         }
 
     # BRANCHE 1 : MOTEUR INSTRUCTION D'UNE ENTITÉ CIBLE (BDC 1-2 / CONSEIL)
+    pts_mat_ia = palier_pts("maturite_ia", d["palier_ia_idx"])
+    axe_ia = round(min(95.0, max(20.0, 0.80 * pts_mat_ia + 10.0 + bonus_souv)), 1)
+
     nat_inv = str(d.get("nature_investissement", NATURES_INVESTISSEMENT[0]))
     est_renouvellement = "Renouvellement" in nat_inv
     est_conquete = "Développement / Conquête" in nat_inv
@@ -1584,15 +1641,15 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
     explication_note = f"Instruction cible ({poids_resume}) -> socle brut {score_brut:.1f}/100 - retenues {total_ret:.1f} pt = {score_final:.1f}/100."
     synthese_retenir = (
         f"• CIBLE & FINALITÉ : « {d['nom_etude']} » ({d['secteur']} • {d['region']}) — Finalité : {nat_inv} (usure outil : {usure_pct:.0f} %, part renouvellement : {part_renouv:.0f} %).\n"
-        f"• MARCHÉ & MODÈLE : CA {ca_t0:.0f} -> {ca_cible:.0f} k€ à {horizon} ans (PdM {pdm_cible_pct:.2f} % du SAM de {d['sam_adressable_me']:.1f} M€), EBITDA {ebitda_cib:.1f} %, tarif {cli_tarif:.1f} ({ecart_prix:+.1f} %).\n"
+        f"• MARCHÉ & MODÈLE : CA {ca_t0:.0f} -> {ca_cible:.0f} k€ à {horizon} ans (PdM {pdm_cible_pct:.2f} % du SAM de {d['sam_adressable_me']:.1f} M€), EBITDA {ebitda_cib:.1f} %, tarif {cli_tarif:.1f} ({ecart_prix:+.1f} %) — sources : {s_meta['source_stat']}.\n"
         f"• FINANCEMENT & GEARING : Gap non servi de {gap_non_servi_ke:.0f} k€ couvert par {total_haut_bilan_mobilise_ke:.0f} k€ de haut de bilan (gearing ramené de {gearing_sans_haut_bilan_x:.2f}x à {gearing_apres_op_x:.2f}x).\n"
-        f"• PROSPECTIVE IA : {etp_exposes_ia:.1f} ETP accompagnés, budget {investissement_total_ia_ke:.0f} k€, gain +{gain_prod_pondere_pct:.1f} % -> Avis « {statut} » ({score_final:.1f}/100)."
+        f"• PROSPECTIVE IA : {etp_exposes_ia:.1f} ETP accompagnés (sources : {src_ia_exp}), budget {investissement_total_ia_ke:.0f} k€, gain +{gain_prod_pondere_pct:.1f} % -> Avis « {statut} » ({score_final:.1f}/100)."
     )
     diag_defaut = (
         f"- Cible : {d['nom_etude']} ({d['secteur']}, {d['region']}). Finalité : {nat_inv}, usure outil {usure_pct:.0f} %.\n"
-        f"- Marché & Prix : SAM {d['sam_adressable_me']:.1f} M€, PdM cible {pdm_cible_pct:.2f} %, écart prix {ecart_prix:+.1f} %. Note : {c_mar}\n"
+        f"- Marché & Prix : SAM {d['sam_adressable_me']:.1f} M€, PdM cible {pdm_cible_pct:.2f} %, écart prix {ecart_prix:+.1f} % (sources : {s_meta['source_stat']}). Note : {c_mar}\n"
         f"- Financement : besoin brut {besoin_brut_ke:.0f} k€, gap non servi {gap_non_servi_ke:.0f} k€, gearing post-opération {gearing_apres_op_x:.2f}x. Note : {c_fin}\n"
-        f"- IA : {etp_exposes_ia:.1f} ETP exposés, enveloppe {investissement_total_ia_ke:.0f} k€. Note : {c_ia}"
+        f"- IA : {etp_exposes_ia:.1f} ETP exposés (sources : {src_ia_exp}), enveloppe {investissement_total_ia_ke:.0f} k€. Note : {c_ia}"
     )
     recos_defaut = (
         f"- [Outil & Modèle] Sécuriser la cohérence entre {nat_inv} et l'état de l'outil (usure {usure_pct:.0f} %).\n"
@@ -1606,7 +1663,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         f"Cible : {d['nom_etude']} ({d['region']})\n"
         f"Orientation : « {statut} » — Score : {score_final:.1f}/100 ({ecart_seuil:+.1f} pt vs seuil 65).\n"
         f"Règle de calcul : {explication_note}\n"
-        f"Sources statistiques de cadrage : {s_meta['source_stat']}.\n\n"
+        f"Sources : Marché/Bilans ({s_meta['source_stat']}) | Exposition IA ({src_ia_exp}).\n\n"
         f"1. Diagnostic :\n{diag_defaut}\n\n"
         f"2. Red Flags : {rf_str}\n"
         f"3. Vigilances : {vig_str}\n\n"
@@ -1676,11 +1733,12 @@ def build_df_formules_et_sources(d: Dict[str, Any], b: Dict[str, Any]) -> pd.Dat
             "Formule exacte ou Source publique": s["Sources publiques de référence"],
             "Règle prudentielle / Statut méthodologique": s["Statut méthodologique & Clause de transparence"],
         })
+    sm = b["s_meta"]
     lignes.append({
         "Type": "Paramétrage dossier",
         "Domaine / Bloc": f"Secteur actif : {d['secteur']}",
-        "Formule exacte ou Source publique": f"Sources secteur : {b['s_meta']['source_stat']} | Pondération : {b['poids_resume']}",
-        "Règle prudentielle / Statut méthodologique": d.get("motif_poids_custom") if d.get("poids_personnalises") else b["s_meta"]["justification_poids"],
+        "Formule exacte ou Source publique": f"Marché/Bilans : {sm['source_stat']} | Exposition IA : {sm['source_ia_exposition']} | Adoption IA : {sm['source_ia_adoption']}",
+        "Règle prudentielle / Statut méthodologique": d.get("motif_poids_custom") if d.get("poids_personnalises") else sm["justification_poids"],
     })
     return pd.DataFrame(lignes)
 
@@ -1700,6 +1758,7 @@ def build_excel_sectoriel(d: Dict[str, Any], b: Dict[str, Any]) -> bytes:
             "Equity Gap agrégé (M€)": b["equity_gap_filiere_me"],
             "Enveloppe CDC estimée (M€)": b["enveloppe_cdc_me"],
             "Gearing soutenable (x)": b["gearing_soutenable_filiere_x"],
+            "Taux adoption IA filière (%)": d["taux_adoption_ia_filiere_pct"],
             "ETP filière exposés IA": b["etp_exposes_ia"],
             "Budget IA filière (M€)": b["investissement_total_ia_me"],
             "Score Filière (/100)": b["score_final"],
@@ -1771,7 +1830,10 @@ def build_tbi_sectoriel_html(d: Dict[str, Any], b: Dict[str, Any]) -> str:
     synthese_html = html.escape(b["synthese_retenir"]).replace("\n", "<br>")
     avis_html = "<br><br>".join(html.escape(p).replace("\n", "<br>") for p in b["avis_retenu"].split("\n\n"))
     statut_hdr = html.escape(b["statut"])
-    src_sec_h = html.escape(b["s_meta"]["source_stat"])
+    sm = b["s_meta"]
+    src_sec_h = html.escape(sm["source_stat"])
+    src_ia_e = html.escape(sm["source_ia_exposition"])
+    src_ia_a = html.escape(sm["source_ia_adoption"])
     date_jour = date.today().isoformat()
 
     return f"""<!DOCTYPE html>
@@ -1804,7 +1866,7 @@ def build_tbi_sectoriel_html(d: Dict[str, Any], b: Dict[str, Any]) -> str:
   <div class="box" style="background:#fff;"><h2>Note complète</h2><div>{avis_html}</div></div>
   <div class="box" style="background:#fff;">
     <h2>Transparence méthodologique : Formules de calcul &amp; Sources statistiques</h2>
-    <p class="muted"><strong>Sources de cadrage du secteur actif :</strong> {src_sec_h}. Algorithmes déterministes auditables (zéro boîte noire).</p>
+    <p class="muted"><strong>Sources secteur actif :</strong> Marché/Bilans : {src_sec_h} | Exposition métiers IA : {src_ia_e} | Adoption IA : {src_ia_a}.</p>
     <table><thead><tr><th>Bloc</th><th>Formule exacte</th><th>Règle prudentielle / Seuil</th></tr></thead><tbody>{rows_form}</tbody></table>
     <table><thead><tr><th>Données</th><th>Sources publiques</th><th>Statut &amp; Clause de transparence</th></tr></thead><tbody>{rows_src}</tbody></table>
   </div>
@@ -1915,10 +1977,9 @@ if vue_active == "Référentiel, Formules & Sources":
             rows_ref.append({
                 "Secteur": sec_k,
                 "Poids (Ma/Mo/Pi/Fi/IA)": f"{int(pw['marche']*100)}/{int(pw['modele']*100)}/{int(pw['pipeline']*100)}/{int(pw['financement']*100)}/{int(pw['ia']*100)}%",
-                "Justification": sm["justification_poids"],
-                "EBITDA (%)": sm["ebitda_median_pct"],
-                "Gearing (x)": sm["gearing_median_x"],
-                "Sources statistiques": sm["source_stat"],
+                "Adoption IA (%)": sm["taux_adoption_ia_filiere_pct"],
+                "Sources Marché/Bilans": sm["source_stat"],
+                "Sources IA (Exposition & Adoption)": f"{sm['source_ia_exposition']} | {sm['source_ia_adoption']}",
             })
     st.dataframe(pd.DataFrame(rows_ref), use_container_width=True)
 
@@ -2015,6 +2076,7 @@ else:
             d["filiere_autofin_subv_ke"] = float(sm0["autofin_subv_type_ke"])
             d["filiere_fp_moyen_ke"] = float(sm0["fp_moyen_ke"])
             d["filiere_dette_moyenne_ke"] = float(sm0["dette_moyenne_ke"])
+            d["taux_adoption_ia_filiere_pct"] = float(sm0["taux_adoption_ia_filiere_pct"])
             d["poids_personnalises"] = False
             st.rerun()
 
@@ -2030,6 +2092,7 @@ else:
             d["filiere_autofin_subv_ke"] = float(sm_n["autofin_subv_type_ke"])
             d["filiere_fp_moyen_ke"] = float(sm_n["fp_moyen_ke"])
             d["filiere_dette_moyenne_ke"] = float(sm_n["dette_moyenne_ke"])
+            d["taux_adoption_ia_filiere_pct"] = float(sm_n["taux_adoption_ia_filiere_pct"])
             d["poids_personnalises"] = False
             st.rerun()
 
@@ -2217,10 +2280,16 @@ else:
         d["commentaire_financement"] = st.text_area("Commentaire Financement & Modèles :", value=str(d["commentaire_financement"]), height=70, key=f"s2_cf_{d['id']}")
 
     # -------------------------------------------------------------------------
-    # ONGLET 3 : PROSPECTIVE IA (ÉCHELLE FILIÈRE VS ÉCHELLE CIBLE)
+    # ONGLET 3 : PROSPECTIVE IA (SOURCES EXPLICITES + TAUX D'ADOPTION EN MODE 2)
     # -------------------------------------------------------------------------
     with t3:
-        st.subheader("Prospective IA à 3–5 ans" + (" — Emplois de la Filière" if mode_fil else " — Équipes de la Cible"))
+        s_meta_3 = SECTEURS_REFERENTIEL[d["famille_cible"]][d["secteur"]]
+        st.subheader("Prospective IA à 3–5 ans" + (" — Emplois & Maturité de la Filière" if mode_fil else " — Équipes de la Cible"))
+        st.info(
+            f"**Sources exposition métiers & coûts (partie haute) :** {s_meta_3['source_ia_exposition']}.  \n"
+            f"**Sources adoption IA sectorielle :** {s_meta_3['source_ia_adoption']}."
+        )
+
         if mode_fil:
             ia1, ia2, ia3 = st.columns(3)
             d["etp_totaux_filiere"] = ia1.number_input("Effectif total estimé de la filière sur la zone (ETP)", 10, 1000000, int(d["etp_totaux_filiere"]), 200, key=f"s3_etpf_{d['id']}")
@@ -2235,9 +2304,25 @@ else:
 
         scen_list = list(SCENARIOS_IA.keys())
         d["scenario_ia"] = st.radio("Scénario prospectif à 3–5 ans :", scen_list, index=scen_list.index(d["scenario_ia"]), key=f"s3_scen_{d['id']}")
-        opts_ia = [x[0] for x in PALIERS_SECTORIELS["maturite_ia"]]
-        sel_ia = st.selectbox("Maturité actuelle face à l'IA :", opts_ia, index=int(d["palier_ia_idx"]), key=f"s3_pia_{d['id']}")
-        d["palier_ia_idx"] = opts_ia.index(sel_ia)
+
+        if mode_fil:
+            ad1, ad2 = st.columns([1.4, 1.2])
+            d["taux_adoption_ia_filiere_pct"] = ad1.slider(
+                f"Taux d'adoption IA observé dans la filière (%) — pré-rempli : {s_meta_3['taux_adoption_ia_filiere_pct']:.0f} %",
+                0.0,
+                90.0,
+                float(d["taux_adoption_ia_filiere_pct"]),
+                1.0,
+                help=f"Source : {s_meta_3['source_ia_adoption']}. Détermine automatiquement le niveau de maturité IA de la filière.",
+                key=f"s3_adp_{d['id']}",
+            )
+            _, lbl_adp, pts_adp = maturite_ia_depuis_adoption(float(d["taux_adoption_ia_filiere_pct"]))
+            ad2.metric("Maturité IA déduite automatiquement", lbl_adp.split(" — ")[0], f"{lbl_adp.split(' — ')[1]} ({pts_adp:.0f} pts)", delta_color="off")
+        else:
+            opts_ia = [x[0] for x in PALIERS_SECTORIELS["maturite_ia"]]
+            sel_ia = st.selectbox("Maturité actuelle de la cible face à l'IA (constatée en audit) :", opts_ia, index=int(d["palier_ia_idx"]), key=f"s3_pia_{d['id']}")
+            d["palier_ia_idx"] = opts_ia.index(sel_ia)
+
         d["ia_souveraine_conformite_ok"] = st.checkbox("Cadre IA souveraine, RGPD, AI Act & supervision humaine intégré", value=bool(d["ia_souveraine_conformite_ok"]), key=f"s3_souv_{d['id']}")
 
         b_ia = evaluer_etude_sectorielle(d)
@@ -2267,7 +2352,7 @@ else:
             k1.metric("Score Attractivité Filière", f"{b['score_final']:.1f} / 100", f"{b['ecart_seuil']:+.1f} pt vs seuil 65")
             k2.metric("Equity Gap Agrégé Filière", f"{b['equity_gap_filiere_me']:.1f} M€", f"{b['gap_unit_retenu_ke']:.0f} k€/struct. (a priori {b['besoin_apriori_ke']:.0f})", delta_color="off")
             k3.metric("Enveloppe Potentielle CDC", f"{b['enveloppe_cdc_me']:.1f} M€", f"+ {b['enveloppe_coinv_me']:.1f} M€ co-investisseurs", delta_color="off")
-            k4.metric("Besoin Adaptation IA Filière", f"{b['investissement_total_ia_me']:.1f} M€", f"{int(b['etp_exposes_ia'])} ETP exposés", delta_color="off")
+            k4.metric("Besoin Adaptation IA Filière", f"{b['investissement_total_ia_me']:.1f} M€", f"Adoption {d['taux_adoption_ia_filiere_pct']:.0f}% • {int(b['etp_exposes_ia'])} ETP", delta_color="off")
 
             with st.expander("Transparence des calculs, Seuils & Sources (Cliquer pour afficher en comité)"):
                 st.dataframe(pd.DataFrame(TABLE_SEUILS_FILIERE), use_container_width=True)
