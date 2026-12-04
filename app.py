@@ -2046,29 +2046,67 @@ if vue_active == "Référentiel, Formules & Sources":
 
 
 # =============================================================================
-# VUE 2 : PORTEFEUILLE
+# VUE 2 : PORTEFEUILLE (SÉPARÉ EN 2 TABLEAUX HOMOGÈNES : CIBLES VS FILIÈRES)
 # =============================================================================
 elif vue_active == "Vue Portefeuille (Cibles & Filières)":
-    render_archetype_banner(f"{NOM_SOLUTION} — Portefeuille", "Consolidation de vos études de cibles (BDC 1-2) et études de filières (BDC 3).")
-    rows_pf = []
+    render_archetype_banner(
+        f"{NOM_SOLUTION} — Vue Portefeuille",
+        "Comparaison homogène de vos dossiers enregistrés, séparés entre Entités Cibles (en k€) et Études de Filières (en M€).",
+    )
+    st.info(
+        "**Mode d'emploi de la Vue Portefeuille :** cette page regroupe toutes les études présentes dans votre session "
+        "(les dossiers d'exemple pré-chargés + ceux que vous créez dans la barre latérale). "
+        "Les deux modes sont séparés ci-dessous car leurs unités (**k€** pour une cible unique vs **M€** pour une filière) "
+        "et leurs critères de décision diffèrent."
+    )
+
+    rows_cibles = []
+    rows_filieres = []
     for i, it in enumerate(st.session_state.etudes_sect):
         ds = sanitize_etude(it, i + 1)
         ev = evaluer_etude_sectorielle(ds)
-        rows_pf.append({
-            "Étude": ds["nom_etude"],
-            "Mode": "Filière (BDC 3)" if ev["mode_filiere"] else "Entité Cible",
-            "Secteur": ds["secteur"],
-            "Région": ds["region"],
-            "Besoin non servi": f"{ev['equity_gap_filiere_me']:.1f} M€ (agrégé)" if ev["mode_filiere"] else f"{ev['gap_non_servi_ke']:.0f} k€",
-            "Score (/100)": ev["score_final"],
-            "Orientation": ev["statut"],
-        })
-    df_pf = pd.DataFrame(rows_pf)
-    st.dataframe(df_pf, use_container_width=True)
-    if not df_pf.empty:
-        st.bar_chart(df_pf.set_index("Étude")[["Score (/100)"]])
+        if ev["mode_filiere"]:
+            rows_filieres.append({
+                "Étude de Filière (BDC 3)": ds["nom_etude"],
+                "Secteur": ds["secteur"],
+                "Région": ds["region"],
+                "SAM (M€)": ds["sam_adressable_me"],
+                "Equity Gap agrégé (M€)": ev["equity_gap_filiere_me"],
+                "Enveloppe CDC estimée (M€)": ev["enveloppe_cdc_me"],
+                "Budget IA filière (M€)": ev["investissement_total_ia_me"],
+                "Score (/100)": ev["score_final"],
+                "Doctrine": ev["statut"],
+            })
+        else:
+            rows_cibles.append({
+                "Entité Cible (BDC 1-2 / Privé)": ds["nom_etude"],
+                "Secteur": ds["secteur"],
+                "Région": ds["region"],
+                "Finalité": ds["nature_investissement"].split(" (")[0],
+                "PdM cible (%)": ev["pdm_cible_pct"],
+                "Gap non servi (k€)": ev["gap_non_servi_ke"],
+                "Gearing post-op (x)": ev["gearing_apres_op_x"],
+                "Budget IA (k€)": ev["investissement_total_ia_ke"],
+                "Score (/100)": ev["score_final"],
+                "Avis": ev["statut"],
+            })
 
+    st.subheader("1. Portefeuille des Entités Cibles — Mode 1 (en k€)")
+    if rows_cibles:
+        df_cib = pd.DataFrame(rows_cibles)
+        st.dataframe(df_cib, use_container_width=True)
+        st.bar_chart(df_cib.set_index("Entité Cible (BDC 1-2 / Privé)")[["Score (/100)"]])
+    else:
+        st.caption("Aucune étude en Mode 1 (Entité Cible) dans la session.")
 
+    st.markdown("---")
+    st.subheader("2. Portefeuille des Études de Filières — Mode 2 (en M€)")
+    if rows_filieres:
+        df_fil = pd.DataFrame(rows_filieres)
+        st.dataframe(df_fil, use_container_width=True)
+        st.bar_chart(df_fil.set_index("Étude de Filière (BDC 3)")[["Score (/100)"]])
+    else:
+        st.caption("Aucune étude en Mode 2 (Étude Stratégique de Filière) dans la session.")
 # =============================================================================
 # VUE 1 : DOUBLE MOTEUR DYNAMIQUE (4 ONGLETS ADAPTÉS AU MODE CHOISI)
 # =============================================================================
