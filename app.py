@@ -150,6 +150,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "gearing_median_x": 0.65,
             "recurrence_mediane_pct": 62.0,
             "concentration_top3_median_pct": 38.0,
+            "projet_type_ke": 750.0,
+            "autofin_subv_type_ke": 180.0,
+            "fp_moyen_ke": 320.0,
+            "dette_moyenne_ke": 120.0,
             "exposition_ia_admin_pct": 22.0,
             "exposition_ia_coeur_pct": 18.0,
             "cout_form_ia_etp_ke": 1.4,
@@ -181,6 +185,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "gearing_median_x": 0.75,
             "recurrence_mediane_pct": 55.0,
             "concentration_top3_median_pct": 34.0,
+            "projet_type_ke": 1000.0,
+            "autofin_subv_type_ke": 220.0,
+            "fp_moyen_ke": 450.0,
+            "dette_moyenne_ke": 160.0,
             "exposition_ia_admin_pct": 35.0,
             "exposition_ia_coeur_pct": 45.0,
             "cout_form_ia_etp_ke": 2.2,
@@ -212,6 +220,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "gearing_median_x": 1.10,
             "recurrence_mediane_pct": 58.0,
             "concentration_top3_median_pct": 30.0,
+            "projet_type_ke": 950.0,
+            "autofin_subv_type_ke": 250.0,
+            "fp_moyen_ke": 300.0,
+            "dette_moyenne_ke": 130.0,
             "exposition_ia_admin_pct": 28.0,
             "exposition_ia_coeur_pct": 22.0,
             "cout_form_ia_etp_ke": 1.3,
@@ -243,6 +255,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "gearing_median_x": 0.95,
             "recurrence_mediane_pct": 78.0,
             "concentration_top3_median_pct": 42.0,
+            "projet_type_ke": 850.0,
+            "autofin_subv_type_ke": 240.0,
+            "fp_moyen_ke": 350.0,
+            "dette_moyenne_ke": 150.0,
             "exposition_ia_admin_pct": 25.0,
             "exposition_ia_coeur_pct": 12.0,
             "cout_form_ia_etp_ke": 1.1,
@@ -273,6 +289,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "gearing_median_x": 1.75,
             "recurrence_mediane_pct": 88.0,
             "concentration_top3_median_pct": 22.0,
+            "projet_type_ke": 2200.0,
+            "autofin_subv_type_ke": 350.0,
+            "fp_moyen_ke": 950.0,
+            "dette_moyenne_ke": 850.0,
             "exposition_ia_admin_pct": 30.0,
             "exposition_ia_coeur_pct": 15.0,
             "cout_form_ia_etp_ke": 1.5,
@@ -305,6 +325,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "gearing_median_x": 0.90,
             "recurrence_mediane_pct": 48.0,
             "concentration_top3_median_pct": 36.0,
+            "projet_type_ke": 1500.0,
+            "autofin_subv_type_ke": 300.0,
+            "fp_moyen_ke": 950.0,
+            "dette_moyenne_ke": 450.0,
             "exposition_ia_admin_pct": 32.0,
             "exposition_ia_coeur_pct": 26.0,
             "cout_form_ia_etp_ke": 1.8,
@@ -335,6 +359,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "gearing_median_x": 0.55,
             "recurrence_mediane_pct": 60.0,
             "concentration_top3_median_pct": 32.0,
+            "projet_type_ke": 800.0,
+            "autofin_subv_type_ke": 180.0,
+            "fp_moyen_ke": 520.0,
+            "dette_moyenne_ke": 140.0,
             "exposition_ia_admin_pct": 45.0,
             "exposition_ia_coeur_pct": 55.0,
             "cout_form_ia_etp_ke": 2.6,
@@ -367,6 +395,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "gearing_median_x": 1.60,
             "recurrence_mediane_pct": 82.0,
             "concentration_top3_median_pct": 25.0,
+            "projet_type_ke": 2500.0,
+            "autofin_subv_type_ke": 400.0,
+            "fp_moyen_ke": 1100.0,
+            "dette_moyenne_ke": 900.0,
             "exposition_ia_admin_pct": 28.0,
             "exposition_ia_coeur_pct": 16.0,
             "cout_form_ia_etp_ke": 1.3,
@@ -397,6 +429,10 @@ SECTEURS_REFERENTIEL: Dict[str, Dict[str, Dict[str, Any]]] = {
             "gearing_median_x": 1.45,
             "recurrence_mediane_pct": 38.0,
             "concentration_top3_median_pct": 28.0,
+            "projet_type_ke": 1800.0,
+            "autofin_subv_type_ke": 350.0,
+            "fp_moyen_ke": 850.0,
+            "dette_moyenne_ke": 650.0,
             "exposition_ia_admin_pct": 34.0,
             "exposition_ia_coeur_pct": 24.0,
             "cout_form_ia_etp_ke": 1.2,
@@ -507,9 +543,9 @@ TABLE_FORMULES_CALCUL = [
     },
     {
         "Bloc": "3 bis. Financement (Mode Filière)",
-        "Indicateur": "Equity Gap agrégé & Enveloppe CDC",
-        "Formule exacte": "Equity Gap (M€) = (Nb structures finançables × Besoin moyen non servi en k€) / 1 000 ; Enveloppe CDC = Equity Gap × Part pari-passu CDC",
-        "Règle / Seuil": "Permet de dimensionner la thèse d'investissement territoriale et l'effet de levier co-investisseurs (BDC 3).",
+        "Indicateur": "Besoin a priori (Bilanciel) & Pondération Benchmark",
+        "Formule exacte": "Cap. bancaire = max(0, FP moy. × Gearing - Dette moy.) ; Besoin a priori = max(50, Projet type - Autofin./Subv. - Cap. bancaire) ; Besoin retenu = Besoin a priori × (1 + Pondération benchmark %)",
+        "Règle / Seuil": "Equity Gap (M€) = (Nb structures × Besoin retenu k€) / 1 000 ; Enveloppe CDC = Equity Gap × Part pari-passu CDC.",
     },
     {
         "Bloc": "4. Prospective IA (3-5 ans)",
@@ -537,9 +573,9 @@ TABLE_SOURCES_STATISTIQUES = [
         "Statut méthodologique & Clause de transparence": "Clé macro-économique officielle pour territorialiser les tailles de marché nationales.",
     },
     {
-        "Bloc de données": "Ratios sectoriels & Tailles nationales",
+        "Bloc de données": "Ratios sectoriels & Bilan moyen (Source n° 2)",
         "Sources publiques de référence": "Banque de France (FIBEN), INSEE (Ésane), DARES (IAE/Formation), DREES (Médico-social), France Compétences, CNAF, ESS France, France Tiers-Lieux, Atout France",
-        "Statut méthodologique & Clause de transparence": "Ordres de grandeur médians de cadrage. Lors d'une instruction BDC réelle, l'analyste peut actualiser chaque paramètre avec le millésime le plus récent et ses entretiens terrain.",
+        "Statut méthodologique & Clause de transparence": "Ordres de grandeur médians de cadrage servant au calcul a priori du besoin non servi, pondérable selon le benchmark terrain.",
     },
     {
         "Bloc de données": "Exposition métiers & Coûts IA",
@@ -555,14 +591,14 @@ LEXIQUE_SECTORIEL: List[Tuple[str, str, str]] = [
         "À retenir : les deux modes partagent les mêmes bases statistiques françaises mais adaptent intégralement leurs indicateurs et leurs livrables.",
     ),
     (
+        "Besoin moyen non servi a priori (Approche bilancielle) & Pondération Benchmark",
+        "En Mode 2, l'outil estime d'abord un besoin non servi a priori à partir du bilan moyen sectoriel (Projet type - Autofinancement/Subventions - Capacité bancaire résiduelle liée au gearing), puis vous appliquez un coefficient de pondération (-50 % à +50 %) issu de votre benchmark terrain.",
+        "À retenir : cette double étape rend le chiffrage de l'Equity Gap traçable et défendable devant le comité d'engagement.",
+    ),
+    (
         "Renouvellement de l'appareil de production vs Conquête de nouveaux marchés",
         "En Mode 1, un investissement peut viser à moderniser un outil vieillissant (taux d'usure = amortissements cumulés / immobilisations brutes > 70 %) ou à conquérir de nouveaux marchés. Financer une conquête commerciale sur un outil obsolète sans budget de renouvellement déclenche une alerte de fuite en avant.",
         "À retenir : pour un projet de modernisation, l'outil neutralise l'exigence de forte croissance du CA et juge la sécurisation de la marge (EBITDA).",
-    ),
-    (
-        "Equity Gap agrégé de la filière (Mode 2)",
-        "Estimation macro-économique du déficit total de haut de bilan sur le territoire étudié : Nombre de structures finançables à 3-5 ans × Besoin moyen non servi par les banques par structure.",
-        "À retenir : donne à la Banque des Territoires et à ses co-investisseurs l'ordre de grandeur de l'enveloppe d'investissement mobilisable sur la filière.",
     ),
     (
         "Fondement et justification des coefficients de pondération",
@@ -839,7 +875,7 @@ def requete_api_entreprises_cachee(
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "Mozilla/5.0 ArchetypeSectoriel-Analytics/2.3", "Accept": "application/json"},
+                headers={"User-Agent": "Mozilla/5.0 ArchetypeSectoriel-Analytics/2.4", "Accept": "application/json"},
             )
             with urllib.request.urlopen(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
@@ -942,6 +978,7 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d["total_open_data_zone"] = s_int(d.get("total_open_data_zone"), 0)
     d.setdefault("commentaire_marche", "")
 
+    # Mode 1 (Cible)
     d["ca_actuel_ke"] = s_float(d.get("ca_actuel_ke"), 1250.0)
     d["ca_cible_horizon_ke"] = s_float(d.get("ca_cible_horizon_ke"), 2100.0)
     tar_med = float(s_meta["tarif_median_fr"])
@@ -969,16 +1006,25 @@ def sanitize_etude(raw: Dict[str, Any], idx: int = 1) -> Dict[str, Any]:
     d["co_investisseur_pari_passu_ke"] = s_float(d.get("co_investisseur_pari_passu_ke"), 250.0)
     d.setdefault("commentaire_financement", "")
 
+    # Mode 2 (Filière — Approche bilancielle a priori + Pondération benchmark)
     d["palier_maturite_filiere_idx"] = max(0, min(4, s_int(d.get("palier_maturite_filiere_idx"), 3)))
     d["nb_structures_financables_filiere"] = max(1, s_int(d.get("nb_structures_financables_filiere"), 35))
-    d["besoin_moyen_non_servi_par_structure_ke"] = s_float(d.get("besoin_moyen_non_servi_par_structure_ke"), 450.0)
     d["part_cible_cdc_filiere_pct"] = s_float(d.get("part_cible_cdc_filiere_pct"), 35.0)
     d["gearing_soutenable_filiere_x"] = s_float(d.get("gearing_soutenable_filiere_x"), float(s_meta["gearing_median_x"]))
+
+    d["filiere_projet_type_ke"] = s_float(d.get("filiere_projet_type_ke"), float(s_meta["projet_type_ke"]))
+    d["filiere_autofin_subv_ke"] = s_float(d.get("filiere_autofin_subv_ke"), float(s_meta["autofin_subv_type_ke"]))
+    d["filiere_fp_moyen_ke"] = s_float(d.get("filiere_fp_moyen_ke"), float(s_meta["fp_moyen_ke"]))
+    d["filiere_dette_moyenne_ke"] = s_float(d.get("filiere_dette_moyenne_ke"), float(s_meta["dette_moyenne_ke"]))
+    d["filiere_ponderation_bench_pct"] = s_float(d.get("filiere_ponderation_bench_pct"), 0.0)
+    d.setdefault("motif_ponderation_bench", "")
+
     if not isinstance(d.get("vehicules_recommandes"), list) or not d["vehicules_recommandes"]:
         d["vehicules_recommandes"] = [VEHICULES_FILIERE[0], VEHICULES_FILIERE[1]]
     etp_fil_def = max(200, int(round(s_meta.get("etp_national_filiere", 100000) * POIDS_REGIONS_INSEE.get(d["region"], 0.05))))
     d["etp_totaux_filiere"] = max(10, s_int(d.get("etp_totaux_filiere"), etp_fil_def))
 
+    # IA
     d["etp_totaux"] = s_float(d.get("etp_totaux"), 32.0)
     d["masse_salariale_ke_an"] = s_float(d.get("masse_salariale_ke_an"), 1150.0)
     d["part_etp_admin_support_pct"] = s_float(d.get("part_etp_admin_support_pct"), float(s_meta["exposition_ia_admin_pct"]))
@@ -1016,9 +1062,9 @@ def default_etudes_sectorielles() -> List[Dict[str, Any]]:
             "sam_adressable_me": 365.0,
             "palier_maturite_filiere_idx": 3,
             "nb_structures_financables_filiere": 40,
-            "besoin_moyen_non_servi_par_structure_ke": 550.0,
             "part_cible_cdc_filiere_pct": 35.0,
             "gearing_soutenable_filiere_x": 0.85,
+            "filiere_ponderation_bench_pct": 0.0,
             "etp_totaux_filiere": 14800,
             "palier_ia_idx": 3,
             "commentaire_marche": "Forte tension sur les compétences industrielles décarbonées ; consolidation en cours des petits organismes.",
@@ -1195,12 +1241,24 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         croiss_m = s_float(d["croissance_marche_locale_pct"])
         pts_mat_fil = palier_pts("maturite_filiere", d["palier_maturite_filiere_idx"])
         nb_str = max(1, s_int(d["nb_structures_financables_filiere"], 30))
-        gap_unit_ke = max(50.0, s_float(d["besoin_moyen_non_servi_par_structure_ke"], 400.0))
+        gear_fil = s_float(d["gearing_soutenable_filiere_x"], float(s_meta["gearing_median_x"]))
+
+        # Source n° 2 : Approche bilancielle Top-Down -> Valeur a priori
+        proj_t = max(50.0, s_float(d["filiere_projet_type_ke"], float(s_meta["projet_type_ke"])))
+        autof_t = max(0.0, s_float(d["filiere_autofin_subv_ke"], float(s_meta["autofin_subv_type_ke"])))
+        fp_m = max(0.0, s_float(d["filiere_fp_moyen_ke"], float(s_meta["fp_moyen_ke"])))
+        det_m = max(0.0, s_float(d["filiere_dette_moyenne_ke"], float(s_meta["dette_moyenne_ke"])))
+        cap_banque_res_ke = round(max(0.0, fp_m * gear_fil - det_m), 1)
+        besoin_apriori_ke = round(max(50.0, proj_t - autof_t - cap_banque_res_ke), 1)
+
+        # Pondération par le benchmark terrain
+        pond_bench_pct = s_float(d["filiere_ponderation_bench_pct"], 0.0)
+        gap_unit_ke = round(max(50.0, besoin_apriori_ke * (1.0 + pond_bench_pct / 100.0)), 1)
+
         equity_gap_filiere_me = round((nb_str * gap_unit_ke) / 1000.0, 2)
         part_cdc_pct = s_float(d["part_cible_cdc_filiere_pct"], 35.0)
         enveloppe_cdc_me = round(equity_gap_filiere_me * (part_cdc_pct / 100.0), 2)
         enveloppe_coinv_me = round(equity_gap_filiere_me - enveloppe_cdc_me, 2)
-        gear_fil = s_float(d["gearing_soutenable_filiere_x"], float(s_meta["gearing_median_x"]))
 
         etp_fil = max(10, s_int(d["etp_totaux_filiere"], 5000))
         etp_exposes_ia = round(etp_fil * min(0.95, (part_adm + part_coeur * 0.75) * float(sc_ia["mult_adoption"])), 0)
@@ -1267,7 +1325,7 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             {"Axe stratégique": f"1. Dynamique & Profondeur de la Filière ({int(round(poids['marche']*100))} %)", "Indicateurs clés": f"TAM {d['tam_zone_me']:.0f} M€, SAM {d['sam_adressable_me']:.0f} M€, croissance +{croiss_m:.1f}%/an", "Dossier (/100)": axe_marche, "Médiane pairs (/100)": mediane_vals[0], "Top 10% (/100)": etalon_vals[0], "Écart vs Pairs": f"{axe_marche - mediane_vals[0]:+.1f} pt"},
             {"Axe stratégique": f"2. Maturité & Réplicabilité des Modèles ({int(round(poids['modele']*100))} %)", "Indicateurs clés": f"Palier maturité N{d['palier_maturite_filiere_idx']+1}, {len(s_meta['modeles_types'])} archétypes benchmarkés", "Dossier (/100)": axe_modele, "Médiane pairs (/100)": mediane_vals[1], "Top 10% (/100)": etalon_vals[1], "Écart vs Pairs": f"{axe_modele - mediane_vals[1]:+.1f} pt"},
             {"Axe stratégique": f"3. Résilience & Stabilité des Financements ({int(round(poids['pipeline']*100))} %)", "Indicateurs clés": f"Récurrence sectorielle {s_meta['recurrence_mediane_pct']:.0f}%, EBITDA médian {s_meta['ebitda_median_pct']}%", "Dossier (/100)": axe_pipeline, "Médiane pairs (/100)": mediane_vals[2], "Top 10% (/100)": etalon_vals[2], "Écart vs Pairs": f"{axe_pipeline - mediane_vals[2]:+.1f} pt"},
-            {"Axe stratégique": f"4. Profondeur de l'Equity Gap & Véhicules ({int(round(poids['financement']*100))} %)", "Indicateurs clés": f"Equity gap {equity_gap_filiere_me:.1f} M€ ({nb_str} structures), gearing soutenable {gear_fil:.2f}x", "Dossier (/100)": axe_financement, "Médiane pairs (/100)": mediane_vals[3], "Top 10% (/100)": etalon_vals[3], "Écart vs Pairs": f"{axe_financement - mediane_vals[3]:+.1f} pt"},
+            {"Axe stratégique": f"4. Profondeur de l'Equity Gap & Véhicules ({int(round(poids['financement']*100))} %)", "Indicateurs clés": f"Equity gap {equity_gap_filiere_me:.1f} M€ (a priori {besoin_apriori_ke:.0f} k€ {pond_bench_pct:+.0f}% bench.)", "Dossier (/100)": axe_financement, "Médiane pairs (/100)": mediane_vals[3], "Top 10% (/100)": etalon_vals[3], "Écart vs Pairs": f"{axe_financement - mediane_vals[3]:+.1f} pt"},
             {"Axe stratégique": f"5. Transition Emplois & Compétences IA ({int(round(poids['ia']*100))} %)", "Indicateurs clés": f"{int(etp_exposes_ia)} ETP exposés ({pct_etp_exposes:.0f}%), budget filière {investissement_total_ia_me:.1f} M€", "Dossier (/100)": axe_ia, "Médiane pairs (/100)": mediane_vals[4], "Top 10% (/100)": etalon_vals[4], "Écart vs Pairs": f"{axe_ia - mediane_vals[4]:+.1f} pt"},
         ]
 
@@ -1294,15 +1352,17 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
         veh_txt = " ; ".join(d["vehicules_recommandes"])
         synthese_retenir = (
             f"• THÈSE DE FILIÈRE : « {d['nom_etude']} » ({d['secteur']} • {d['region']}) représente un marché adressable (SAM) de {d['sam_adressable_me']:.0f} M€ en croissance de +{croiss_m:.1f} %/an.\n"
-            f"• EQUITY GAP AGRÉGÉ : Sur {nb_str} structures finançables identifiées à {horizon} ans (besoin moyen non servi de {gap_unit_ke:.0f} k€), le déficit global de haut de bilan atteint {equity_gap_filiere_me:.1f} M€ — soit une enveloppe potentielle de {enveloppe_cdc_me:.1f} M€ pour la CDC aux côtés de {enveloppe_coinv_me:.1f} M€ de co-investisseurs (gearing soutenable : {gear_fil:.2f}x).\n"
+            f"• EQUITY GAP AGRÉGÉ (BILANCIEL + BENCHMARK) : Besoin non servi a priori calculé à {besoin_apriori_ke:.0f} k€/structure (pondération benchmark : {pond_bench_pct:+.0f} % -> {gap_unit_ke:.0f} k€ retenus). Sur {nb_str} structures finançables, l'Equity Gap atteint {equity_gap_filiere_me:.1f} M€ (enveloppe CDC : {enveloppe_cdc_me:.1f} M€ + {enveloppe_coinv_me:.1f} M€ co-investisseurs).\n"
             f"• PROSPECTIVE EMPLOIS & IA : Sur {etp_fil} ETP dans la filière, {int(etp_exposes_ia)} ETP ({pct_etp_exposes:.0f} %) verront leurs compétences évoluer, nécessitant {investissement_total_ia_me:.1f} M€ (formation {budget_form_ia_me:.1f} M€ + outillage {budget_equip_ia_me:.1f} M€).\n"
             f"• DOCTRINE RECOMMANDÉE : « {statut} » ({score_final:.1f}/100) — Véhicules prioritaires : {veh_txt}."
         )
 
+        motif_b = str(d.get("motif_ponderation_bench") or "").strip()
+        ligne_b = f" ({motif_b})" if motif_b else ""
         diag_defaut = (
             f"- Périmètre filière : {d['secteur']} sur {d['zone_chalandise']} ({d['region']}). Sources : {s_meta['source_stat']}.\n"
             f"- Dynamique & Modèles : TAM {d['tam_zone_me']:.0f} M€, SAM {d['sam_adressable_me']:.0f} M€, maturité Palier N{d['palier_maturite_filiere_idx']+1}. Note marché : {c_mar}\n"
-            f"- Besoins de financement non servis : {nb_str} structures × {gap_unit_ke:.0f} k€ = {equity_gap_filiere_me:.1f} M€ d'equity gap (part CDC : {enveloppe_cdc_me:.1f} M€). Gearing soutenable : {gear_fil:.2f}x. Note financement : {c_fin}\n"
+            f"- Besoins de financement non servis : approche bilancielle a priori = {besoin_apriori_ke:.0f} k€ (cap. bancaire {cap_banque_res_ke:.0f} k€), pondération benchmark {pond_bench_pct:+.0f}%{ligne_b} -> {gap_unit_ke:.0f} k€ × {nb_str} structures = {equity_gap_filiere_me:.1f} M€ (part CDC : {enveloppe_cdc_me:.1f} M€). Note financement : {c_fin}\n"
             f"- Impact IA filière ({d['scenario_ia']}) : {int(etp_exposes_ia)} ETP exposés, besoin global de {investissement_total_ia_me:.1f} M€. Note IA : {c_ia}"
         )
         recos_defaut = (
@@ -1331,6 +1391,9 @@ def evaluer_etude_sectorielle(d: Dict[str, Any]) -> Dict[str, Any]:
             "poids_resume": poids_resume,
             "score_median_pairs": score_median_pairs,
             "ecart_pairs": ecart_pairs,
+            "cap_banque_res_ke": cap_banque_res_ke,
+            "besoin_apriori_ke": besoin_apriori_ke,
+            "gap_unit_retenu_ke": gap_unit_ke,
             "equity_gap_filiere_me": equity_gap_filiere_me,
             "enveloppe_cdc_me": enveloppe_cdc_me,
             "enveloppe_coinv_me": enveloppe_coinv_me,
@@ -1631,6 +1694,9 @@ def build_excel_sectoriel(d: Dict[str, Any], b: Dict[str, Any]) -> bytes:
             "Région": d["region"],
             "SAM Filière (M€)": d["sam_adressable_me"],
             "Structures finançables": d["nb_structures_financables_filiere"],
+            "Besoin a priori bilanciel (k€)": b["besoin_apriori_ke"],
+            "Pondération benchmark (%)": d["filiere_ponderation_bench_pct"],
+            "Besoin retenu / structure (k€)": b["gap_unit_retenu_ke"],
             "Equity Gap agrégé (M€)": b["equity_gap_filiere_me"],
             "Enveloppe CDC estimée (M€)": b["enveloppe_cdc_me"],
             "Gearing soutenable (x)": b["gearing_soutenable_filiere_x"],
@@ -1814,7 +1880,7 @@ st.sidebar.caption(MENTION_IDENTITE)
 
 
 # =============================================================================
-# VUE 3 : RÉFÉRENTIEL, FORMULES EXACTES & SOURCES (ANTI-CONTESTATION CDC)
+# VUE 3 : RÉFÉRENTIEL, FORMULES EXACTES & SOURCES
 # =============================================================================
 if vue_active == "Référentiel, Formules & Sources":
     render_archetype_banner(
@@ -1945,6 +2011,10 @@ else:
             d["code_naf"] = sm0["naf_defaut"]
             d["tarif_concurrent_ref"] = float(sm0["tarif_median_fr"])
             d["tarif_client_unitaire"] = float(sm0["tarif_median_fr"])
+            d["filiere_projet_type_ke"] = float(sm0["projet_type_ke"])
+            d["filiere_autofin_subv_ke"] = float(sm0["autofin_subv_type_ke"])
+            d["filiere_fp_moyen_ke"] = float(sm0["fp_moyen_ke"])
+            d["filiere_dette_moyenne_ke"] = float(sm0["dette_moyenne_ke"])
             d["poids_personnalises"] = False
             st.rerun()
 
@@ -1956,6 +2026,10 @@ else:
             d["code_naf"] = sm_n["naf_defaut"]
             d["tarif_concurrent_ref"] = float(sm_n["tarif_median_fr"])
             d["tarif_client_unitaire"] = float(sm_n["tarif_median_fr"])
+            d["filiere_projet_type_ke"] = float(sm_n["projet_type_ke"])
+            d["filiere_autofin_subv_ke"] = float(sm_n["autofin_subv_type_ke"])
+            d["filiere_fp_moyen_ke"] = float(sm_n["fp_moyen_ke"])
+            d["filiere_dette_moyenne_ke"] = float(sm_n["dette_moyenne_ke"])
             d["poids_personnalises"] = False
             st.rerun()
 
@@ -2051,7 +2125,7 @@ else:
         d["commentaire_marche"] = st.text_area("Observations Marché :", value=str(d["commentaire_marche"]), height=70, key=f"s1_cm_{d['id']}")
 
     # -------------------------------------------------------------------------
-    # ONGLET 2 : CONDITIONNEL (EQUITY GAP FILIÈRE VS OUTIL & GEARING CIBLE)
+    # ONGLET 2 : CONDITIONNEL (EQUITY GAP FILIÈRE A PRIORI + BENCHMARK VS CIBLE)
     # -------------------------------------------------------------------------
     with t2:
         s_meta_2 = SECTEURS_REFERENTIEL[d["famille_cible"]][d["secteur"]]
@@ -2060,13 +2134,38 @@ else:
         st.markdown("---")
 
         if mode_fil:
-            st.subheader("2. Simulateur d'Equity Gap agrégé à l'échelle de la filière (Besoins non servis)")
-            st.caption("Estime le volume global de fonds propres / quasi-fonds propres manquants sur le territoire pour calibrer une enveloppe d'investissement.")
+            st.subheader("2. Simulateur d'Equity Gap agrégé — Valeur a priori (Source bilancielle) & Pondération Benchmark")
+            st.caption(
+                f"Calculé a priori à partir du bilan moyen sectoriel ({s_meta_2['source_stat']}), puis pondéré par votre benchmark terrain."
+            )
+
+            with st.expander("Affiner les paramètres du bilan moyen sectoriel (Source n° 2 — Top-Down)"):
+                bm1, bm2, bm3, bm4 = st.columns(4)
+                d["filiere_projet_type_ke"] = bm1.number_input("Coût projet type (k€)", 50.0, 20000.0, float(d["filiere_projet_type_ke"]), 50.0, key=f"s2_fpt_{d['id']}")
+                d["filiere_autofin_subv_ke"] = bm2.number_input("Autofin. & subventions (k€)", 0.0, 10000.0, float(d["filiere_autofin_subv_ke"]), 25.0, key=f"s2_fas_{d['id']}")
+                d["filiere_fp_moyen_ke"] = bm3.number_input("Fonds propres moyens (k€)", 0.0, 10000.0, float(d["filiere_fp_moyen_ke"]), 50.0, key=f"s2_ffp_{d['id']}")
+                d["filiere_dette_moyenne_ke"] = bm4.number_input("Dette MLT moyenne (k€)", 0.0, 10000.0, float(d["filiere_dette_moyenne_ke"]), 50.0, key=f"s2_fdt_{d['id']}")
+
             ef1, ef2, ef3, ef4 = st.columns(4)
             d["nb_structures_financables_filiere"] = ef1.number_input("Nb de structures finançables à 3-5 ans", 1, 2000, int(d["nb_structures_financables_filiere"]), 5, key=f"s2_nbsf_{d['id']}")
-            d["besoin_moyen_non_servi_par_structure_ke"] = ef2.number_input("Besoin moyen non servi / structure (k€)", 50.0, 5000.0, float(d["besoin_moyen_non_servi_par_structure_ke"]), 50.0, key=f"s2_bms_{d['id']}")
-            d["part_cible_cdc_filiere_pct"] = ef3.slider("Part cible CDC en pari-passu (%)", 10.0, 50.0, float(d["part_cible_cdc_filiere_pct"]), 5.0, key=f"s2_pcdc_{d['id']}")
-            d["gearing_soutenable_filiere_x"] = ef4.number_input("Gearing soutenable moyen filière (x)", 0.1, 3.0, float(d["gearing_soutenable_filiere_x"]), 0.1, key=f"s2_gsf_{d['id']}")
+            d["gearing_soutenable_filiere_x"] = ef2.number_input("Gearing soutenable filière (x)", 0.1, 3.0, float(d["gearing_soutenable_filiere_x"]), 0.1, key=f"s2_gsf_{d['id']}")
+            d["filiere_ponderation_bench_pct"] = ef3.slider(
+                "Pondération benchmark terrain (%)",
+                -50.0,
+                50.0,
+                float(d["filiere_ponderation_bench_pct"]),
+                5.0,
+                help="Ajuste la valeur bilancielle a priori selon les constats de votre panel benchmark.",
+                key=f"s2_fpon_{d['id']}",
+            )
+            d["part_cible_cdc_filiere_pct"] = ef4.slider("Part cible CDC en pari-passu (%)", 10.0, 50.0, float(d["part_cible_cdc_filiere_pct"]), 5.0, key=f"s2_pcdc_{d['id']}")
+
+            d["motif_ponderation_bench"] = st.text_input(
+                "Justification de la pondération benchmark (optionnel, repris dans les livrables) :",
+                value=str(d.get("motif_ponderation_bench", "")),
+                placeholder="Ex. +15 % car le benchmark terrain montre un BFR de montée en charge supérieur à la moyenne bilancielle…",
+                key=f"s2_mpb_{d['id']}",
+            )
 
             d["vehicules_recommandes"] = st.multiselect(
                 "Véhicules financiers recommandés pour cette filière :",
@@ -2075,10 +2174,11 @@ else:
                 key=f"s2_veh_{d['id']}",
             )
             b_f2 = evaluer_etude_sectorielle(d)
-            kf1, kf2, kf3 = st.columns(3)
-            kf1.metric("Equity Gap agrégé filière", f"{b_f2['equity_gap_filiere_me']:.1f} M€", f"{d['nb_structures_financables_filiere']} structures × {d['besoin_moyen_non_servi_par_structure_ke']:.0f} k€", delta_color="off")
-            kf2.metric("Enveloppe potentielle CDC", f"{b_f2['enveloppe_cdc_me']:.1f} M€", f"Part de {d['part_cible_cdc_filiere_pct']:.0f} %", delta_color="off")
-            kf3.metric("Co-investisseurs à mobiliser", f"{b_f2['enveloppe_coinv_me']:.1f} M€", "Effet de levier pari-passu", delta_color="off")
+            kf1, kf2, kf3, kf4 = st.columns(4)
+            kf1.metric("Besoin a priori (Bilanciel)", f"{b_f2['besoin_apriori_ke']:.0f} k€", f"Cap. bancaire : {b_f2['cap_banque_res_ke']:.0f} k€", delta_color="off")
+            kf2.metric("Besoin retenu (après bench.)", f"{b_f2['gap_unit_retenu_ke']:.0f} k€", f"Pondération : {d['filiere_ponderation_bench_pct']:+.0f} %", delta_color="off")
+            kf3.metric("Equity Gap agrégé filière", f"{b_f2['equity_gap_filiere_me']:.1f} M€", f"{d['nb_structures_financables_filiere']} structures", delta_color="off")
+            kf4.metric("Enveloppe potentielle CDC", f"{b_f2['enveloppe_cdc_me']:.1f} M€", f"+ {b_f2['enveloppe_coinv_me']:.1f} M€ co-inv.", delta_color="off")
         else:
             st.subheader("2. Nature de l'investissement, État de l'outil productif & Modèle de la cible")
             ni1, ni2, ni3 = st.columns([1.3, 1.0, 1.0])
@@ -2165,7 +2265,7 @@ else:
         if mode_fil:
             k1, k2, k3, k4 = st.columns(4)
             k1.metric("Score Attractivité Filière", f"{b['score_final']:.1f} / 100", f"{b['ecart_seuil']:+.1f} pt vs seuil 65")
-            k2.metric("Equity Gap Agrégé Filière", f"{b['equity_gap_filiere_me']:.1f} M€", f"{d['nb_structures_financables_filiere']} structures cibles", delta_color="off")
+            k2.metric("Equity Gap Agrégé Filière", f"{b['equity_gap_filiere_me']:.1f} M€", f"{b['gap_unit_retenu_ke']:.0f} k€/struct. (a priori {b['besoin_apriori_ke']:.0f})", delta_color="off")
             k3.metric("Enveloppe Potentielle CDC", f"{b['enveloppe_cdc_me']:.1f} M€", f"+ {b['enveloppe_coinv_me']:.1f} M€ co-investisseurs", delta_color="off")
             k4.metric("Besoin Adaptation IA Filière", f"{b['investissement_total_ia_me']:.1f} M€", f"{int(b['etp_exposes_ia'])} ETP exposés", delta_color="off")
 
